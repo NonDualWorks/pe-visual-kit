@@ -103,6 +103,104 @@ function life(s: k.Style, put: Put, link: Link, o: Life) {
 
 // ---------------------------------------------------------------------------------------------
 export const INSIDERS: Record<string, Scene> = {
+  // How routing works hop by hop, and what happens when a service drops the key.
+  "ins-mesh-hops": (s, put, link) => {
+    T(s, put, "Every hop checks the header", 0, 0, 22);
+    put(k.testSuite(s, "E01", "e2e", true), 0, 60);
+    put(k.ingressGateway(s), 200, 70);
+    put(k.service(s, "platform"), 420, 78);
+    put(k.service(s, "app", "a04′", true), 650, 78);
+    put(k.service(s, "platform", "p02"), 880, 78);
+    put(k.service(s, "app", "a05"), 1110, 78);
+    link("requestTagged", 122, 110, 196, 110, null);
+    link("requestTagged", 352, 110, 416, 110, null);
+    link("requestTagged", 582, 110, 646, 110, null);
+    link("requestTagged", 812, 110, 876, 110, null);
+    link("requestTagged", 1042, 110, 1106, 110, null);
+    put(k.badge(s, "ok", "sandbox=pr-482 rides along every call"), 420, 170);
+    put(k.badge(s, "neutral", "no rule for p02, a05 → baseline as usual"), 880, 170);
+    T(s, put, "One service forgets to pass it on", 0, 270, 22);
+    put(k.testSuite(s, "E01", "e2e", true), 0, 330);
+    put(k.ingressGateway(s), 200, 340);
+    put(k.service(s, "platform"), 420, 348, { label: "p01 ✗" });
+    put(k.service(s, "app"), 650, 348);
+    put(k.service(s, "platform", "p02"), 880, 348);
+    link("requestTagged", 122, 380, 196, 380, null);
+    link("requestTagged", 352, 380, 416, 380, null);
+    link("request", 582, 380, 646, 380, null);
+    link("request", 812, 380, 876, 380, null);
+    put(k.badge(s, "warn", "p01 drops the key: the PR's a04′ is never reached"), 420, 440);
+    put(k.badge(s, "neutral", "the mesh can't fix this: only the app links its incoming and outgoing calls"), 0, 520);
+  },
+
+  // Sidecar vs ambient: where the proxies live.
+  "ins-ambient": (s, put) => {
+    T(s, put, "Sidecar mode: a proxy in every pod", 0, 0, 22);
+    put(k.nsBaseline(s), 0, 50, { w: 560, h: 260 });
+    put(k.serviceWithSidecar(s, "platform"), 30, 110);
+    put(k.serviceWithSidecar(s, "app"), 300, 110);
+    put(k.serviceWithSidecar(s, "platform", "p02"), 30, 210);
+    put(k.nsSandbox(s), 0, 340, { w: 560, h: 150 });
+    put(k.serviceWithSidecar(s, "app", "a04′", true), 30, 400);
+    put(k.badge(s, "warn", "~1,000 sandboxes → ~1,000 more proxies"), 0, 520);
+    put(k.badge(s, "warn", "every rule pushed to every sidecar"), 0, 565);
+    put(k.badge(s, "warn", "test Jobs wait on their sidecar"), 0, 610);
+    T(s, put, "Ambient mode: shared proxies", 700, 0, 22);
+    put(k.nsBaseline(s), 700, 50, { w: 640, h: 260 });
+    put(k.service(s, "platform"), 730, 110);
+    put(k.service(s, "app"), 930, 110);
+    put(k.service(s, "platform", "p02"), 730, 210);
+    put(k.waypoint(s), 1120, 110);
+    put(k.httpRoute(s, "pr-482"), 1060, 200);
+    put(k.nsSandbox(s), 700, 340, { w: 640, h: 150 });
+    put(k.service(s, "app", "a04′", true), 730, 400);
+    put(k.badge(s, "ok", "namespace label only"), 930, 415);
+    put(k.ztunnel(s, 640), 700, 520);
+    put(k.badge(s, "ok", "L4 everywhere, L7 only at the baseline waypoint"), 700, 590);
+  },
+
+  // Inner loop: the developer's laptop stands in for a04, for one key only.
+  "ins-inner-loop": (s, put, link) => {
+    put(k.cluster(s), 0, 0, { w: 980, h: 420 });
+    put(k.nsBaseline(s), 40, 60, { w: 900, h: 320 });
+    put(k.service(s, "platform"), 80, 160);
+    put(k.service(s, "app"), 400, 120);
+    put(k.service(s, "platform", "p02"), 720, 120);
+    link("request", 242, 182, 396, 152, null);
+    link("request", 562, 152, 716, 152, null);
+    put(k.laptopAsService(s), 1120, 200);
+    link("requestTagged", 242, 210, 1116, 240, "sandbox=dev-phani");
+    link("requestTagged", 1116, 300, 820, 190, null);
+    T(s, put, "its calls come back in", 980, 330, 15, k.C.app.stroke);
+    put(k.badge(s, "neutral", "everyone else still gets baseline a04"), 400, 300);
+    put(k.badge(s, "ok", "save → test in seconds, breakpoints in the IDE"), 1060, 380);
+  },
+
+  // Agents use the same path.
+  "ins-agents": (s, put, link) => {
+    T(s, put, "1 · Through the pipeline (works today)", 0, 0, 22);
+    put(k.cloudAgent(s), 0, 50);
+    put(k.pullRequest(s, "531", "a04", "agent/FEAT-140"), 280, 50);
+    put(k.job(s, "create sandbox infra", "succeeded", 210), 560, 76);
+    put(k.job(s, "deploy a04′", "succeeded", 150), 800, 76);
+    put(k.job(s, "T01 · T02 · E01", "failed", 170), 980, 76);
+    link("push", 202, 98, 276, 98, null);
+    link("deploy", 502, 98, 556, 98, null);
+    link("request", 770, 98, 796, 98, null);
+    link("request", 950, 98, 976, 98, null);
+    link("syncPull", 1065, 122, 1065, 190, null);
+    link("syncPull", 1065, 196, 104, 196, "results: JUnit · logs & traces by key · PR status");
+    link("syncPull", 100, 196, 100, 150, null);
+    put(k.badge(s, "neutral", "agent pushes again: same re-push loop as a person, ~15 min a cycle"), 280, 245);
+    T(s, put, "2 · Inner loop (fast, needs scoped access)", 0, 320, 22);
+    put(k.cloudAgent(s), 0, 370);
+    put(k.nsSandbox(s), 300, 360, { w: 420, h: 130, label: "ns: pr-531 · sandbox" });
+    put(k.service(s, "app", "a04′", true), 330, 410);
+    link("requestTagged", 202, 418, 326, 440, null);
+    put(k.badge(s, "warn", "credentials scoped to its own sandbox · TTL · per-author limits"), 760, 400);
+    put(k.badge(s, "ok", "seconds per try, like a laptop"), 760, 445);
+  },
+
   // End state: one baseline, request-routed PR sandboxes, tests inside, e2e outside.
   "ins-end-state": (s, put, link) => life(s, put, link, { stage: 7, pipeline: false }),
 

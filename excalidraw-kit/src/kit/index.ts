@@ -4,7 +4,8 @@ import { region, cluster, nsBaseline, nsSandbox, envCard, ENVS } from "./places.
 import { service, serviceWithSidecar, serviceStack } from "./workloads.js";
 import { database, schema, taggedRows, messageLog, message, snsTopic, sqsQueue } from "./data.js";
 import { mainLine, branch, commit, gitTag, laptop, pullRequest } from "./git.js";
-import { meshBoundary, controlPlane, routingRule, ingressGateway } from "./network.js";
+import { meshBoundary, controlPlane, routingRule, ingressGateway, ztunnel, waypoint, httpRoute } from "./network.js";
+import { laptopAsService, cloudAgent } from "./dev.js";
 import { manifest, MANIFESTS, release, compose, resolveStep } from "./artifacts.js";
 import { flow, cdSystem } from "./flow.js";
 import { gate, thresholdBar, sandboxInfra, ttl } from "./control.js";
@@ -24,6 +25,7 @@ export * from "./control.js";
 export * from "./annotations.js";
 export * from "./testing.js";
 export * from "./ci.js";
+export * from "./dev.js";
 
 type Item = [string, (s: Style) => El[]];
 const states = ["pending", "passed", "blocked"] as const;
@@ -63,6 +65,12 @@ export const COMPONENTS: Item[] = [
   ["Network · Ingress gateway", ingressGateway],
   ["Network · Routing rule · PR sandbox", (s) => routingRule(s)],
   ["Network · Routing rule · service candidate", (s) => routingRule(s, "route=a04-candidate", "a04 v2 (ns baseline)")],
+  ["Network · Ambient · ztunnel (per node)", (s) => ztunnel(s)],
+  ["Network · Ambient · Waypoint", (s) => waypoint(s)],
+  ["Network · Ambient · HTTPRoute per PR", (s) => httpRoute(s)],
+  // Dev: people and agents
+  ["Dev · Laptop as a service (inner loop)", (s) => laptopAsService(s)],
+  ["Dev · Cloud agent", (s) => cloudAgent(s)],
   // Artifacts
   ...MANIFESTS.map(([n, m]): Item => [`Artifacts · Manifest · ${n}`, (s) => manifest(s, m)]),
   ["Artifacts · Release (tagged)", release],

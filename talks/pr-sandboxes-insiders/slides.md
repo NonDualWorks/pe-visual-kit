@@ -37,9 +37,11 @@ The open questions at the end are the real point of this session.
 5. Test suites are components
 6. Transition for developers
 7. Concourse: the developer's harness
-8. Will it scale?
-9. Keeping it safe
-10. Open questions
+8. Inner loop: people and agents
+9. Will it scale?
+10. The mesh: sidecar or ambient?
+11. Keeping it safe
+12. Open questions
 
 </v-clicks>
 </div>
@@ -386,7 +388,87 @@ The PR DB lives outside the cluster, so deleting the namespace doesn't remove it
 layout: section
 ---
 
-# 8 · Will it scale?
+# 8 · Inner loop: people and agents
+
+---
+
+# Outer loop vs inner loop
+
+<v-clicks>
+
+- **Outer loop:** push → pipeline → sandbox → results. Minutes per try. Right for proof, slow for debugging
+- **Inner loop:** save → test against the real system in seconds, breakpoints in the IDE
+- Tools for this appeared with Kubernetes, not with the first microservices wave: Telepresence started in 2017
+
+</v-clicks>
+
+---
+
+# Your laptop as `a04′`
+
+<img src="/images/ins-inner-loop.svg" class="w-full max-h-95 object-contain mx-auto" />
+
+<!--
+Same routing key, one more destination. Requests carrying your personal key reach the process on your laptop; everything else, and everyone else, stays on the baseline.
+Catches: the tools' network interface can clash with a corporate VPN, and each developer needs cluster credentials.
+-->
+
+---
+
+# Tools and cost
+
+<div class="text-sm">
+
+| Tool | What it does | Cost |
+|---|---|---|
+| **Telepresence** | Laptop joins the cluster; CNCF Sandbox since 2018 | Free, Apache 2.0 (commercial line moved into Gravitee's Blackbird) |
+| **mirrord** | Runs a local process as if it were a pod | OSS free (MIT); Team ~$40–50 per seat per month |
+| **Gefyra** | Local container on the cluster network | Free, open source |
+| **Skaffold · Tilt · DevSpace** | Rebuild and sync into the cluster on save | Free, open source |
+| **Signadot** | PR sandboxes + local override as a platform | Commercial |
+
+</div>
+
+<div class="text-xs opacity-60 mt-2">Prices as listed in late 2026; check before buying. Routing only your own requests needs header filtering: confirm it in the free versions.</div>
+
+---
+
+# Agents use the same path
+
+<img src="/images/ins-agents.svg" class="w-full max-h-95 object-contain mx-auto" />
+
+<!--
+A cloud coding agent works in its own small container; it can't run 100 services either.
+Option 1 needs nothing new: it opens a PR and reads the results, same as a person.
+Option 2 is the inner loop for agents: fast, but it needs credentials scoped to its own sandbox.
+-->
+
+---
+
+# What agents need from us
+
+<v-clicks>
+
+- **A verifiable "done":** suites green in the PR's sandbox is the contract for delegated work
+- **Machine-readable results:** JUnit, logs and traces filtered by the routing key, the PR status
+- **Guardrails:** validated routing key, TTL, per-author limits, access to its own namespace only
+- **Cheap sandboxes:** agents multiply PR volume, which is one more reason for one service plus a route
+
+</v-clicks>
+
+---
+
+# Our call on the inner loop
+
+- Try **mirrord OSS** and **Telepresence OSS** in the PoC, against the same baseline
+- Check VPN conflicts and how developers get scoped credentials, early
+- Agents start with option 1 (through the pipeline); option 2 once credentials are scoped
+
+---
+layout: section
+---
+
+# 9 · Will it scale?
 
 ---
 
@@ -416,7 +498,7 @@ The baseline's capacity is not the problem. The number of things each PR creates
 - **PR DBs:** one Aurora cluster per PR hits the default quota of 40 clusters per region → **one PR DB cluster per domain, a schema per PR**
 - **Idle sandboxes:** scale to zero after a few hours, back up on the next push (cuts compute 3–5×)
 - **Concourse:** trigger PR pipelines by webhook, not polling; load-test early
-- **Istio:** ~1,000 routing rules → limit which sidecars receive each one
+- **Istio:** ~1,000 routing rules pushed to every sidecar → see section 10 (ambient mode)
 
 </v-clicks>
 
@@ -462,7 +544,86 @@ The plan step is a router: it classifies the change by the paths it touches and 
 layout: section
 ---
 
-# 9 · Keeping it safe
+# 10 · The mesh: sidecar or ambient?
+
+---
+
+# Routing happens hop by hop
+
+<img src="/images/ins-mesh-hops.svg" class="w-full max-h-95 object-contain mx-auto" />
+
+<!--
+No component "knows" the sandbox. Each call is checked against the header; a rule exists only for the service a PR changed.
+The catch is propagation: a service that doesn't pass the key on breaks the chain, and the mesh can't fix that.
+-->
+
+---
+
+# What sidecar mode costs at our scale
+
+<v-clicks>
+
+- A proxy in **every pod**: ~1,000 sandboxes means ~1,000 more proxies
+- **Every rule pushed to every sidecar**, on every sandbox create and teardown
+- **Test Jobs** wait on their sidecar to finish (native sidecars help on newer versions)
+- One VirtualService per service, edited by many pipelines → we'd need a **controller**
+
+</v-clicks>
+
+---
+
+# Ambient: the sidecar split in two
+
+<img src="/images/ins-ambient.svg" class="w-full max-h-95 object-contain mx-auto" />
+
+<!--
+ztunnel, one per node, does layer 4: mTLS, identity, simple allow and deny. It can't read headers.
+The waypoint, a Gateway API Gateway with class istio-waypoint, does layer 7. One for the baseline; sandboxes need none.
+-->
+
+---
+
+# What changes for us
+
+<v-clicks>
+
+- **One small HTTPRoute per PR**, attached to the service it overrides → no controller
+- A new sandbox is **a namespace label**, nothing injected
+- **Jobs finish normally**: no sidecar to shut down
+- Rules reach a few waypoints, not thousands of sidecars
+- **Unchanged:** every service must still pass the routing key on
+
+</v-clicks>
+
+---
+
+# Catches, and our call
+
+<div class="grid grid-cols-2 gap-8">
+<div>
+
+**Catches**
+- An extra hop through the waypoint; it needs replicas
+- Multi-cluster ambient is less mature; some EnvoyFilters unsupported
+- ztunnel upgrades touch every pod on a node
+- Unlabelled namespaces silently bypass the mesh
+- Check the EKS CNI and the Istio version
+
+</div>
+<div>
+
+**Our call**
+- Prove it in the PoC: kind + Istio ambient, one waypoint, an HTTPRoute per PR
+- Decide sidecar vs ambient from the PoC, not from slides
+
+</div>
+</div>
+
+---
+layout: section
+---
+
+# 11 · Keeping it safe
 
 ---
 
@@ -496,7 +657,7 @@ A failed candidate is rejected: removed, and main is reverted or fixed fast.
 
 | Case | Approach |
 |---|---|
-| Calls must carry the key | Shared platform library on **OpenTelemetry baggage** (Java + Python); flag requests without it |
+| Calls must carry the key | **OpenTelemetry agents** carry `baggage` over HTTP; a platform library later for work that isn't a request; flag requests without the key |
 | Cron and batch jobs | PR's job sets its own key; batch reads the key from tagged rows |
 | DLQ retries · webhooks | Key in message attributes · in the callback URL or a correlation ID |
 | Caches · S3 | Prefix keys / paths with the sandbox ID; S3 lifecycle rule expires them |
@@ -506,7 +667,7 @@ A failed candidate is rejected: removed, and main is reverted or fixed fast.
 layout: section
 ---
 
-# 10 · Open questions
+# 12 · Open questions
 
 ---
 
@@ -521,7 +682,7 @@ layout: section
 5. **External dependencies:** vendor sandboxes and API keys shared across all PRs
 6. **Baseline moving mid-test:** pause, retry, or accept?
 7. **After the baseline:** pre-prod, UAT and perf stay as they are, right?
-8. **Inner loop:** route a sandbox's requests to a laptop (mirrord, Telepresence)?
+8. **Mesh today:** sidecar or ambient, which Istio version, which EKS CNI?
 9. **Agent-opened PRs:** limits on live sandboxes per key and per author, a shorter TTL, and what to do with PRs that have no valid key
 
 </div>

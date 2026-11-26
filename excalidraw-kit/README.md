@@ -32,7 +32,7 @@ Tips:
 | Ephemeral (sandbox, Aurora Serverless, overlay) | Dashed outline |
 | Flow | Solid = promote/deploy, dashed = sync (amber forced, green pull), dotted = back-merge |
 
-## Components (86), by category
+## Components (91), by category
 
 Item names are "Category · Subcategory · Name", so they stay grouped in the Library panel.
 
@@ -40,7 +40,8 @@ Item names are "Category · Subcategory · Name", so they stay grouped in the Li
 - **Workloads:** Platform service `p01` · App service `a04` · PR version `a04′` (dashed) · + envoy · service stacks
 - **Data · Relational:** Baseline DB (RDS Aurora) · PR DB (Aurora Serverless) · Schema · Schema per PR · Tagged rows
 - **Data · Messages:** Topic · Topic per PR · Message (plain, tagged) · SNS topic · SQS queue (baseline, PR) with filter policy
-- **Network:** Mesh boundary · istiod control plane · Ingress gateway · Routing rule (PR sandbox, service candidate)
+- **Network:** Mesh boundary · istiod control plane · Ingress gateway · Routing rule (PR sandbox, service candidate) · Ambient: ztunnel, Waypoint, HTTPRoute per PR
+- **Dev:** Laptop as a service (inner loop) · Cloud agent
 - **Artifacts:** Manifest (platform, app, overlay) · Release (tagged) · Compose (+) · Resolve · pin · tag
 - **Flow:** Promote · Sync (forced) · Sync (pull) · Back-merge · Deploy · Request (plain, tagged) · git push · CD system
 - **Git:** Main line · Feature branch · Commit · Merge commit · Tag · Dev laptop · Pull request
@@ -61,7 +62,7 @@ In `dist/examples/`, each in sketchy and clean. They're built only from kit comp
 - `manifest-composition`: platform + app manifests → resolve · pin · tag → release → CD → feature env
 - `git-*`: the git metaphor for today's environments
 - `data-*`, `pr-sandbox-*`: Data Isolation Strategy and the two PR sandbox variants
-- `ins-*` (21 scenes, in `src/insiders.ts`): the insiders deck: end state, life of a PR step by step, tiers, Tier 2/3, transition, linked PRs, Concourse harness, PR DBs by domain, service candidate. Build just these with `ONLY=ins- npm run examples`.
+- `ins-*` (25 scenes, in `src/insiders.ts`): the insiders deck: end state, life of a PR step by step, tiers, Tier 2/3, transition, linked PRs, Concourse harness, PR DBs by domain, service candidate. Build just these with `ONLY=ins- npm run examples`.
 
 ![example scenes](example.png)
 

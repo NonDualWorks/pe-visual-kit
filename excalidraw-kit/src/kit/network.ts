@@ -26,3 +26,21 @@ export function ingressGateway(s: Style) {
   const box = rect(0, 0, 150, 80, s, { strokeColor: C.mesh.stroke, backgroundColor: C.mesh.bg });
   return [box, label(box, "istio\ningress gateway", 15, s)];
 }
+
+// Ambient mode. ztunnel: layer-4 proxy, one per node (DaemonSet). Draw it as a bar under the pods of a node.
+export function ztunnel(s: Style, w = 420) {
+  const box = rect(0, 0, w, 40, s, { strokeColor: C.neutral.stroke, backgroundColor: C.neutral.bg, strokeStyle: "dashed" });
+  return [box, label(box, "ztunnel · L4 · per node", 15, s)];
+}
+
+// Waypoint: layer-7 proxy (Gateway API Gateway, class istio-waypoint). One per namespace by default.
+export function waypoint(s: Style, ns = "baseline") {
+  const box = rect(0, 0, 190, 70, s, { strokeColor: C.mesh.stroke, backgroundColor: C.mesh.light });
+  return [box, label(box, `waypoint · L7\nns ${ns}`, 15, s)];
+}
+
+// HTTPRoute: one per PR in ambient mode, attached to the service it overrides.
+export function httpRoute(s: Style, pr = "pr-482", svc = "a04") {
+  const box = rect(0, 0, 270, 62, s, { strokeColor: C.app.stroke, backgroundColor: C.app.light, strokeStyle: "dashed" });
+  return [box, label(box, `HTTPRoute ${pr} → ${svc}\nbaggage ~ sandbox=${pr}`, 14, s, "center", { fontFamily: s.monoFamily })];
+}
