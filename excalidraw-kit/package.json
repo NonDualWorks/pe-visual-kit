@@ -4,7 +4,9 @@
   "type": "module",
   "scripts": {
     "build": "tsx src/generate.ts",
-    "examples": "tsx src/examples.ts"
+    "examples": "tsx src/examples.ts",
+    "examples:kolam": "PALETTE=kolam tsx src/examples.ts",
+    "preview": "tsx src/preview.ts"
   },
   "devDependencies": {
     "tsx": "^4.19.2",

@@ -8,7 +8,7 @@ type Put = (els: k.El[], x: number, y: number, opts?: { w?: number; h?: number; 
 type Link = (kind: k.FlowKind, x1: number, y1: number, x2: number, y2: number, caption?: string | null) => void;
 export type Scene = (s: k.Style, put: Put, link: Link) => void;
 
-const T = (s: k.Style, put: Put, str: string, x: number, y: number, size = 18, color = "#1e1e1e") =>
+const T = (s: k.Style, put: Put, str: string, x: number, y: number, size = 18, color = k.C.ink) =>
   put([k.text(str, 0, 0, size, s, { strokeColor: color })], x, y);
 // Elbow arrow through absolute points (for paths that must go around things).
 const path = (s: k.Style, put: Put, pts: number[][], color = k.C.app.stroke) => {

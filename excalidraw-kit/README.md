@@ -1,9 +1,13 @@
 # Excalidraw kit
 
-Platform-engineering components for Excalidraw, in two styles:
+Platform-engineering components for Excalidraw, in two styles and two palettes:
 
-- `dist/pe-kit-sketchy.excalidrawlib` (hand-drawn)
-- `dist/pe-kit-clean.excalidrawlib` (straight lines, normal font)
+| | classic (Excalidraw's colours) | kolam (warm, matches the kolam slides and blog) |
+|---|---|---|
+| sketchy (hand-drawn) | `dist/pe-kit-sketchy.excalidrawlib` | `dist/pe-kit-sketchy-kolam.excalidrawlib` |
+| clean (straight lines) | `dist/pe-kit-clean.excalidrawlib` | `dist/pe-kit-clean-kolam.excalidrawlib` |
+
+Same shapes, same names, same meanings in all four; only the colours differ.
 
 ![preview](preview.png)
 
@@ -75,8 +79,42 @@ npm run examples   # rewrites dist/examples/*.excalidraw
 ```
 
 Components live in `src/kit/`, one file per category. `src/generate.ts` packages them and `src/examples.ts` composes the scenes:
-- Colors and styles are in `src/kit/core.ts` (`C`, `STYLES`).
+- Colors and styles are in `src/kit/core.ts` (`C`, `STYLES`). Components name a colour **role** (`C.platform`, `C.blocked`, `C.surface`), never a hex.
 - To add a component, write a function in the right category file (copy `controlPlane` in `network.ts` as a starting point), then add one line to `COMPONENTS` in `src/kit/index.ts`.
 - To add a scene, add a function to `SCENES` in `src/examples.ts`. `put()` places a component, `link()` draws a flow arrow.
 
 Seeds are deterministic, so re-running produces identical files and clean git diffs.
+
+## Palettes
+
+Colour means who owns a thing or what state it's in; shape means what it is. Each palette maps the same roles to colours:
+
+| Role | Used for | classic | kolam |
+|---|---|---|---|
+| `platform` | platform-owned things | teal | leaf green |
+| `app` | app-owned things | purple | plum |
+| `mesh` | mesh-owned things | blue | dusty blue |
+| `neutral`, `frame`, `muted` | shared things, outlines, captions | greys | kolam's ink greys |
+| `ink`, `inkStrong` | default strokes and text | near-black | kolam ink |
+| `surface` | fills that would otherwise be white | white | raised paper |
+| `warm`, `blush` | test suites, inbox, messages | amber, pink | amber, blush |
+| `pending`, `passed`, `blocked` | states | orange, green, red | amber, bright green, brick |
+
+Concourse job and resource colours stay Concourse's own in both palettes, so CI pictures look like what developers see.
+
+**classic** lives in `src/kit/core.ts`. **kolam** is never copied here: it's read from kolam's built tokens (`excalidraw-palette.json`, its `diagram` roles), found in this order:
+
+1. `KOLAM_PALETTE=/path/to/excalidraw-palette.json`
+2. the `@nondualworks/kolam-tokens` package, if installed
+3. a kolam checkout next to this repo (`../kolam`), the usual setup in `~/projects`
+
+Without any of these, `npm run build` still builds classic and says it skipped kolam. To change a kolam colour, change it in kolam (`packages/tokens/src/tokens.json`), build kolam's tokens, then `npm run build` here.
+
+```
+npm run build            # all four libraries
+npm run examples:kolam   # the example scenes in kolam colours (…-kolam.excalidraw)
+npm run preview          # dist/palette-preview.html: every component, classic beside kolam
+```
+
+Adding a palette: add an entry to `PALETTES` in `src/kit/core.ts` that returns the same roles. Components never change.
+

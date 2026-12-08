@@ -10,6 +10,6 @@ export function badge(s: Style, tone: "neutral" | "ok" | "warn", str: string) {
 
 // Step number: a filled circle for walkthroughs (①②③). Double-click to change the number.
 export function step(s: Style, n = 1) {
-  const c = base("ellipse", 0, 0, 38, 38, s, { strokeColor: "#1e1e1e", backgroundColor: "#343a40" });
-  return [c, label(c, String(n), 18, s, "center", { strokeColor: "#ffffff" })];
+  const c = base("ellipse", 0, 0, 38, 38, s, { strokeColor: C.ink, backgroundColor: C.inkStrong });
+  return [c, label(c, String(n), 18, s, "center", { strokeColor: C.surface })];
 }

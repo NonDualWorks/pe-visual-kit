@@ -1,7 +1,7 @@
 // Testing: what checks a change. Amber hexagon = a test suite (diamonds are already gates).
 import { C, Style, State, base, line, rect, text, label, group } from "./core.js";
 
-const AMBER = { stroke: "#e67700", bg: "#ffe8a3" };
+const AMBER = C.warm; // test suites are amber in every palette
 
 // Test suite: hexagon with a short id (T01…) and its kind. Lives in the PR namespace.
 // e2e = true: an end-to-end suite that runs outside the cluster (dashed, like a real client).
@@ -14,7 +14,7 @@ export function testSuite(s: Style, id = "T01", kind = "api", e2e = false) {
   return group([
     hex,
     text(id, w / 2 - id.length * 6.6, 24, 22, s, { strokeColor: AMBER.stroke }),
-    text(kind, w / 2 - kind.length * 4.2, 58, 14, s, { strokeColor: "#1e1e1e" }),
+    text(kind, w / 2 - kind.length * 4.2, 58, 14, s, { strokeColor: C.ink }),
   ]);
 }
 

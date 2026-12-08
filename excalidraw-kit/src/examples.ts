@@ -248,6 +248,9 @@ function prSandbox(s: k.Style, put: Put, link: Link, ddl: boolean) {
 mkdirSync("dist/examples", { recursive: true });
 const ALL: Record<string, Scene> = { ...SCENES, ...INSIDERS };
 const only = process.env.ONLY; // e.g. ONLY=ins- to build just the insiders scenes
+// PALETTE=kolam npm run examples  → the same scenes in kolam colours, written as <name>-<style>-kolam.excalidraw
+const palette = process.env.PALETTE ?? "classic";
+if (!k.usePalette(palette)) throw new Error(`palette "${palette}" is not available (see README, "Palettes")`);
 for (const [name, scene] of Object.entries(ALL).filter(([n]) => !only || n.startsWith(only))) {
   for (const s of k.STYLES) {
     const elements: k.El[] = [];
@@ -270,8 +273,9 @@ for (const [name, scene] of Object.entries(ALL).filter(([n]) => !only || n.start
       put(caption === undefined ? k.flow(s, kind, x2 - x1, y2 - y1) : k.flow(s, kind, x2 - x1, y2 - y1, caption), x1, y1);
     scene(s, put, link);
     const file = { type: "excalidraw", version: 2, source: "https://excalidraw.com", elements,
-      appState: { viewBackgroundColor: "#ffffff", gridSize: null }, files: {} };
-    writeFileSync(`dist/examples/${name}-${s.name}.excalidraw`, JSON.stringify(file, null, 2));
-    console.log(`dist/examples/${name}-${s.name}.excalidraw  (${elements.length} elements)`);
+      appState: { viewBackgroundColor: k.C.canvas, gridSize: null }, files: {} };
+    const out = `dist/examples/${name}-${s.name}${k.paletteSuffix(palette)}.excalidraw`;
+    writeFileSync(out, JSON.stringify(file, null, 2));
+    console.log(`${out}  (${elements.length} elements)`);
   }
 }

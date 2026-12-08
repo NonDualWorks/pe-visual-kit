@@ -20,7 +20,7 @@ export function database(s: Style, title: string, ephemeral: boolean) {
 
 // Schema: a box that sits inside/under a database. Dashed = per-PR (ephemeral).
 export function schema(s: Style, name: string, ephemeral = false) {
-  const b = rect(0, 0, 150, 40, s, { strokeColor: C.neutral.stroke, backgroundColor: "#ffffff",
+  const b = rect(0, 0, 150, 40, s, { strokeColor: C.neutral.stroke, backgroundColor: C.surface,
     strokeStyle: ephemeral ? "dashed" : "solid", strokeWidth: 1.5 });
   return [b, label(b, name, 15, s)];
 }
@@ -31,8 +31,8 @@ export function taggedRows(s: Style) {
   return group(rows.flatMap(([a, b], i) => {
     const pr = b === "pr-482";
     const r = rect(0, i * 26, 170, 26, s, { roundness: null, strokeWidth: 1, strokeColor: C.neutral.stroke,
-      backgroundColor: i === 0 ? C.neutral.bg : pr ? C.app.bg : "#ffffff" });
-    return [r, text(a, 10, i * 26 + 4, 14, s, { fontFamily: s.monoFamily }), text(b, 90, i * 26 + 4, 14, s, { fontFamily: s.monoFamily, strokeColor: pr ? C.app.stroke : "#1e1e1e" })];
+      backgroundColor: i === 0 ? C.neutral.bg : pr ? C.app.bg : C.surface });
+    return [r, text(a, 10, i * 26 + 4, 14, s, { fontFamily: s.monoFamily }), text(b, 90, i * 26 + 4, 14, s, { fontFamily: s.monoFamily, strokeColor: pr ? C.app.stroke : C.ink })];
   }));
 }
 
@@ -42,13 +42,13 @@ export function taggedRows(s: Style) {
 export function messageLog(s: Style, name: string, ephemeral = false) {
   const st = { strokeColor: C.neutral.stroke, strokeStyle: ephemeral ? "dashed" : "solid" };
   const box = rect(0, 0, Math.max(200, 120 + name.length * 9), 44, s, { ...st, backgroundColor: C.neutral.light, roundness: { type: 3 } });
-  const slots = [0, 1, 2, 3].map((i) => rect(12 + i * 22, 10, 16, 24, s, { strokeColor: C.neutral.stroke, strokeWidth: 1, backgroundColor: "#ffffff", roundness: null }));
+  const slots = [0, 1, 2, 3].map((i) => rect(12 + i * 22, 10, 16, 24, s, { strokeColor: C.neutral.stroke, strokeWidth: 1, backgroundColor: C.surface, roundness: null }));
   return group([box, ...slots, text(name, 108, 13, 15, s, { fontFamily: s.monoFamily })]);
 }
 
 // Message: an envelope with an optional routing tag (pr-482).
 export function message(s: Style, tag?: string) {
-  const env = rect(0, 0, 54, 36, s, { strokeColor: C.neutral.stroke, backgroundColor: "#ffffff", roundness: null });
+  const env = rect(0, 0, 54, 36, s, { strokeColor: C.neutral.stroke, backgroundColor: C.surface, roundness: null });
   const flap = line(0, 0, [[0, 0], [27, 18], [54, 0]], s, { strokeColor: C.neutral.stroke, strokeWidth: 1.5 });
   if (!tag) return group([env, flap]);
   const t = rect(40, -14, tag.length * 9 + 16, 24, s, { strokeColor: C.app.stroke, backgroundColor: C.app.bg, strokeWidth: 1 });
@@ -57,7 +57,7 @@ export function message(s: Style, tag?: string) {
 
 // SNS topic: one shared topic, fans out to queues.
 export function snsTopic(s: Style, name = "orders") {
-  const e = base("ellipse", 0, 0, 170, 70, s, { strokeColor: C.neutral.stroke, backgroundColor: "#fff0f6" });
+  const e = base("ellipse", 0, 0, 170, 70, s, { strokeColor: C.neutral.stroke, backgroundColor: C.blush.bg });
   return [e, label(e, `SNS topic\n${name}`, 16, s)];
 }
 
@@ -65,6 +65,6 @@ export function snsTopic(s: Style, name = "orders") {
 export function sqsQueue(s: Style, name: string, filter: string, ephemeral = false) {
   const q = messageLog(s, name, ephemeral);
   const f = rect(0, 52, Math.max(200, filter.length * 8.4 + 24), 28, s, {
-    strokeColor: ephemeral ? C.app.stroke : C.neutral.stroke, backgroundColor: "#ffffff", strokeWidth: 1, strokeStyle: "dotted" });
+    strokeColor: ephemeral ? C.app.stroke : C.neutral.stroke, backgroundColor: C.surface, strokeWidth: 1, strokeStyle: "dotted" });
   return group([...q, f, label(f, filter, 13, s, "center", { fontFamily: s.monoFamily })]);
 }
