@@ -93,7 +93,7 @@ Colour means who owns a thing or what state it's in; shape means what it is. Eac
 |---|---|---|---|
 | `platform` | platform-owned things | teal | leaf green |
 | `app` | app-owned things | purple | plum |
-| `mesh` | mesh-owned things | blue | dusty blue |
+| `mesh` | mesh-owned things (`wash`: the see-through mesh boundary) | blue | dusty blue, with a stronger wash |
 | `neutral`, `frame`, `muted` | shared things, outlines, captions | greys | kolam's ink greys |
 | `ink`, `inkStrong` | default strokes and text | near-black | kolam ink |
 | `surface` | fills that would otherwise be white | white | raised paper |

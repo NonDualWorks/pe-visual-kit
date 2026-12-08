@@ -21,7 +21,7 @@ export type Palette = {
   platform: { stroke: string; bg: string; light: string };
   app: { stroke: string; bg: string; light: string };
   neutral: { stroke: string; bg: string; light: string };
-  mesh: { stroke: string; bg: string; light: string };
+  mesh: { stroke: string; bg: string; light: string; wash: string }; // wash: the see-through mesh boundary
   frame: { stroke: string; bg: string };
   warm: { stroke: string; bg: string; soft: string };
   blush: { bg: string };
@@ -35,7 +35,7 @@ const CLASSIC: Palette = {
   platform: { stroke: "#0c8599", bg: "#c3fae8", light: "#e6fcf5" }, // teal
   app:      { stroke: "#6741d9", bg: "#e5dbff", light: "#f3f0ff" }, // purple
   neutral:  { stroke: "#495057", bg: "#f1f3f5", light: "#f8f9fa" }, // gray
-  mesh:     { stroke: "#1971c2", bg: "#a5d8ff", light: "#e7f5ff" }, // blue: mesh-owned things
+  mesh:     { stroke: "#1971c2", bg: "#a5d8ff", light: "#e7f5ff", wash: "#a5d8ff" }, // blue: mesh-owned things
   frame:    { stroke: "#868e96", bg: "transparent" },
   warm:     { stroke: "#e67700", bg: "#ffe8a3", soft: "#fff4e6" },  // amber: test suites, inbox, labels
   blush:    { bg: "#fff0f6" },                                      // messages
@@ -65,7 +65,7 @@ function loadKolam(): Palette | null {
   if (!d) return null;
   return {
     ink: d.ink, inkStrong: d["ink-strong"], muted: d.muted, surface: d.surface, canvas: d.canvas,
-    platform: d.platform, app: d.app, neutral: d.neutral, mesh: d.mesh,
+    platform: d.platform, app: d.app, neutral: d.neutral, mesh: { ...d.mesh, wash: d.mesh.wash ?? d.mesh.bg },
     frame: { stroke: d.frame.stroke, bg: "transparent" },
     warm: d.warm, blush: d.blush, pending: d.pending, passed: d.passed, blocked: d.blocked,
   };
