@@ -1,0 +1,41 @@
+# "two regions, active-active: Route 53 in front, each region an EKS cluster with the
+#  checkout service in the mesh, and Aurora replicating from east to west"
+title: Multi-region EKS, active-active
+nodes:
+  - id: east
+    is: Places.AWS.Region
+    label: us-east-1
+    layout: column
+    contains:
+      - id: east-eks
+        is: Places.EKS.Cluster
+        label: eks-east
+        contains:
+          - id: east-mesh
+            is: Network.Mesh.Boundary
+            contains:
+              - { id: east-gw, is: Network.Istio.IngressGateway }
+              - { id: east-checkout, is: Workloads.Service, label: checkout, owner: app, envoy: true }
+      - { id: east-db, is: Data.RDS.Aurora, label: "orders DB\nAurora (writer)" }
+  - id: dns
+    is: Network.AWS.Route53
+    label: Route 53 · latency
+  - id: west
+    is: Places.AWS.Region
+    label: us-west-1
+    layout: column
+    contains:
+      - id: west-eks
+        is: Places.EKS.Cluster
+        label: eks-west
+        contains:
+          - id: west-mesh
+            is: Network.Mesh.Boundary
+            contains:
+              - { id: west-gw, is: Network.Istio.IngressGateway }
+              - { id: west-checkout, is: Workloads.Service, label: checkout, owner: app, envoy: true }
+      - { id: west-db, is: Data.RDS.Aurora, label: "orders DB\nAurora (reader)" }
+links:
+  - { from: dns, to: east-gw, kind: request, label: null }
+  - { from: dns, to: west-gw, kind: request, label: null }
+  - { from: east-db, to: west-db, kind: sync-pull, label: replication }

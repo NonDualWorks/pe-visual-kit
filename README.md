@@ -4,10 +4,25 @@ Visual language for platform engineering and software delivery: static diagrams 
 
 | Folder | Status | What |
 |---|---|---|
-| `excalidraw-kit/` | v0.2 | Excalidraw component libraries (sketchy + clean) and their generator |
+| `excalidraw-kit/` | v0.4 | Excalidraw component libraries (sketchy + clean, classic + kolam palettes), their generator, and scene drawing from a description |
+| `skills/storyboard-artist/` | v0.1 | Agent skill: describe a diagram in words, get it drawn with the kit |
 | `talks/` | started | Slidev decks; `env-strategy-2026/` is the full environments pitch, `pr-sandboxes-insiders/` the long-term design for insiders |
 | `animator/` | planned | GSAP toolkit for animated scenes |
 | `concepts/` | planned | Reference diagrams: topologies, glossary |
+
+## The storyboard-artist skill
+
+Say what you want to see ("a multi-region EKS cluster in us-east-1 and us-west-1") and an agent drafts the scene, draws it with the kit, checks the result and hands you an SVG plus an editable `.excalidraw` file. It reads `excalidraw-kit/CATALOG.md` for the parts it may use and reports anything the kit doesn't have yet.
+
+Install it once for Claude Code (a link, so it updates with the repo):
+
+```bash
+mkdir -p ~/.claude/skills
+ln -s ~/projects/pe-visual-kit/skills/storyboard-artist ~/.claude/skills/storyboard-artist
+cd ~/projects/pe-visual-kit/excalidraw-kit && npm install
+```
+
+Then type `/storyboard-artist`, or just ask for a drawing. Other agents: point them at `skills/storyboard-artist/SKILL.md`.
 
 ## Glossary
 

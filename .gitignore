@@ -2,3 +2,5 @@ node_modules/
 .DS_Store
 _to_delete/
 excalidraw-kit/dist/palette-preview.html
+excalidraw-kit/.cache/
+excalidraw-kit/dist/scenes/

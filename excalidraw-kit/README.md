@@ -70,6 +70,31 @@ In `dist/examples/`, each in sketchy and clean. They're built only from kit comp
 
 ![example scenes](example.png)
 
+## Draw from a description
+
+Write what's in the picture, not where it goes, and the kit lays it out and draws it:
+
+```yaml
+# scenes/multi-region-eks.yaml
+nodes:
+  - { id: east, is: Places.AWS.Region, label: us-east-1, contains: [ { is: Places.EKS.Cluster, label: eks-east } ] }
+  - { id: west, is: Places.AWS.Region, label: us-west-1, contains: [ { is: Places.EKS.Cluster, label: eks-west } ] }
+```
+
+```
+npm run draw -- scenes/multi-region-eks.yaml          # → dist/scenes/multi-region-eks.excalidraw + .svg
+npm run draw -- scenes/x.yaml --out ../talks/my-talk/public/figures --style clean --palette classic
+npm run catalog                                       # rewrites CATALOG.md from src/scene/catalog.ts
+```
+
+- Parts are named `Category.Type.Subtype` (`Places.EKS.Cluster`); the full list with options is in [CATALOG.md](CATALOG.md).
+- Containers (region, cluster, namespace, mesh) size themselves around what they hold. Links bind to both ends and avoid crossing other parts.
+- The SVG comes from Excalidraw's own exporter (fonts and the scene embedded, background off), run in your installed Google Chrome. The first run builds the exporter into `.cache/`. Set `CHROME_PATH` if Chrome lives somewhere else.
+- An id that isn't in the catalogue is drawn as a dashed placeholder and listed as missing, so the kit grows only when a real picture needs a new part.
+- The format is described in [../skills/storyboard-artist/references/scene-format.md](../skills/storyboard-artist/references/scene-format.md); `scenes/` has examples.
+
+Code: `src/scene/catalog.ts` (parts and their options), `compose.ts` (layout and links), `export.ts` (SVG), `draw.ts` (the command).
+
 ## Change or add components
 
 ```
