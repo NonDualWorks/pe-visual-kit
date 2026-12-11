@@ -1,0 +1,17 @@
+:root { color-scheme: light; }
+body {
+  margin: 0; min-height: 100vh; display: grid; place-items: center; gap: 16px; padding: 24px;
+  background: var(--kl-bg, #f4efe6); color: var(--kl-diagram-ink, #1e1e1e);
+  font-family: var(--kl-font-family-body, "IBM Plex Sans", system-ui, sans-serif);
+}
+.frame { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; background: var(--kl-surface, #fbf8f2); border-radius: 12px; }
+#stage { position: absolute; inset: 24px 24px 96px; }
+#captions { position: absolute; left: 0; right: 0; bottom: 24px; display: grid; place-items: center; pointer-events: none; }
+/* Every caption sits in the same grid cell, so a new one can cross-fade over the old. */
+.caption {
+  grid-area: 1 / 1; padding: 10px 18px; border-radius: 8px; font-size: 22px;
+  background: var(--kl-diagram-ink, #1e1e1e); color: var(--kl-surface, #fbf8f2);
+}
+.player { display: flex; gap: 12px; align-items: center; width: min(1100px, 100%); font-family: var(--kl-font-family-mono, "IBM Plex Mono", monospace); }
+.player button { min-width: 88px; min-height: 40px; font: inherit; }
+.player input { flex: 1; }

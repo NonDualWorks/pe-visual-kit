@@ -1,0 +1,23 @@
+# Lesson 01 picture: a release waiting in dev, about to go to qa.
+title: Lesson 01 · dev and qa
+nodes:
+  - id: release
+    is: Artifacts.Release.Tag
+    label: product/v5.3.0
+  - id: dev
+    is: Places.Env.Card
+    label: dev
+    kind: shared env
+    contents: 50 svcs + DB
+    status: v5.3.0 deployed
+    owner: shared
+  - id: qa
+    is: Places.Env.Card
+    label: qa
+    kind: shared env
+    contents: 50 svcs + DB
+    status: v5.2.1
+    owner: shared
+links:
+  - { from: release, to: dev, kind: deploy, label: null }
+  - { from: dev, to: qa, kind: promote, label: null }
