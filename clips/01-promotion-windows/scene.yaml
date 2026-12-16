@@ -1,0 +1,100 @@
+# Promotion windows: one canvas the camera zooms into (see story.md for the three levels).
+# No motion here; clip.ts moves these actors. Columns run left to right:
+#   build and deploy (tinted zone) | queue | the door | deploy only (tinted zone):
+#   CI (+ main, manifest) | QA | perf, DB schema, staging side by side | UAT | prod
+# The hotfix lane runs under the pipeline from hf1 into staging (path: elbow); a hotfix syncs from staging's tag.
+# Level 0 shows every env compact (name + tag). Level 1 detail (queue, batch commits b1 b2, manifest)
+# and level 2 detail (f05--expanded, below the landscape) are drawn here and revealed by verbs.
+title: Promotion windows
+layout: column
+nodes:
+  - id: landscape
+    is: Layout.Column
+    layout: row
+    contains:
+      - id: col-build
+        is: Layout.Column
+        label: "build and deploy"
+        header: strong
+        zone: tint
+        layout: column
+        contains:
+          - { id: f01, is: Places.Env, view: compact, label: f01, tag: "orders, payments", owner: app }
+          - { id: f03, is: Places.Env, view: compact, label: f03, tag: "catalog, search", owner: app }
+          - { id: f05, is: Places.Env, view: compact, label: f05, tag: "orders, users", owner: app }
+          - { id: more-envs, is: Annotations.Badge, label: "⋮ 46 more" }
+          - { id: f50, is: Places.Env, view: compact, label: f50, tag: "identity" }
+          - { id: hf1, is: Places.Env, view: compact, label: hf1, tag: "hotfix · tag #5" }
+      - id: col-queue
+        is: Layout.Column
+        label: queue
+        layout: column
+        contains:
+          - { id: q1, is: Annotations.Badge, label: "1 · f01" }
+          - { id: q2, is: Annotations.Badge, label: "2 · f03" }
+          - { id: q3, is: Annotations.Badge, label: "3 · f05", tone: warn }
+      - id: col-window
+        is: Layout.Column
+        label: the door
+        layout: column
+        contains:
+          - { id: window, is: Bespoke.Door, state: open, left: 0.7, label: window, note: "1h 05m left" }
+      - id: zone-deploy
+        is: Layout.Column
+        label: "deploy only"
+        header: strong
+        zone: tint
+        layout: row
+        contains:
+          - id: col-ci
+            is: Layout.Column
+            layout: column
+            contains:
+              - { id: ci, is: Places.Env, view: compact, label: CI, tag: "tag #8 (new)" }
+              - id: main
+                is: Git.Main
+                label: main
+                contains:
+                  - { id: m1, is: Git.Commit }
+                  - { id: m2, is: Git.Commit }
+                  - { id: b1, is: Git.Commit, kind: merge }
+                  - { id: b2, is: Git.Commit, kind: merge }
+              - { id: manifest, is: Artifacts.Manifest, label: "manifest · tag #8", lines: "orders: 4.2.0, payments: 2.8.1, catalog: 3.1.0, search: 1.9.4", owner: app }
+          - { id: col-qa, is: Layout.Column, layout: column, contains: [ { id: qa, is: Places.Env, view: compact, label: QA, tag: "tag #7" } ] }
+          - id: col-staging
+            is: Layout.Column
+            layout: column
+            contains:
+              - { id: perf, is: Places.Env, view: compact, label: perf, tag: "tag #6" }
+              - { id: dbschema, is: Places.Env, view: compact, label: DB schema, tag: "compatibility" }
+              - { id: staging, is: Places.Env, view: compact, label: staging, tag: "tag #5" }
+          - { id: col-uat, is: Layout.Column, layout: column, contains: [ { id: uat, is: Places.Env, view: compact, label: UAT, tag: "tag #4" } ] }
+          - { id: col-prod, is: Layout.Column, layout: column, contains: [ { id: prod, is: Places.Env, view: compact, label: prod, tag: "tag #3" } ] }
+  - id: level-2
+    is: Layout.Column
+    label: "level 2 · f05 up close"
+    layout: row
+    contains:
+      - id: f05--expanded
+        is: Places.Namespace
+        label: "f05 · product line: orders"
+        contains:
+          - { id: f05-orders, is: Workloads.Service, label: orders, owner: app }
+          - { id: f05-users, is: Workloads.Service, label: users, owner: app }
+          - { id: f05-db, is: Data.Database.Aurora, label: orders-db }
+      - id: f05-branch
+        is: Git.Branch
+        label: f05
+        contains:
+          - { id: f05-c1, is: Git.Commit }
+          - { id: f05-c2, is: Git.Commit }
+          - { id: f05-c3, is: Git.Commit }
+links:
+  - { from: ci, to: qa, kind: promote, label: null }
+  - { from: qa, to: perf, kind: promote, label: null }
+  - { from: qa, to: dbschema, kind: promote, label: null }
+  - { from: qa, to: staging, kind: promote, label: null }
+  - { from: staging, to: uat, kind: promote, label: null }
+  - { from: uat, to: prod, kind: promote, label: null }
+  - { from: hf1, to: staging, kind: promote, label: "hotfix lane · into staging", path: elbow }
+

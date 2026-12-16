@@ -1,0 +1,39 @@
+{
+  "name": "@nondualworks/pe-nouns",
+  "version": "0.5.0",
+  "private": true,
+  "type": "module",
+  "description": "The nouns of the PE visual language: catalogue, parts, Excalidraw libraries, and scene YAML \u2192 SVG with ids.",
+  "bin": {
+    "pe-draw": "bin/pe-draw.mjs"
+  },
+  "exports": {
+    ".": "./src/kit/index.ts",
+    "./scene": "./src/scene/compose.ts",
+    "./catalog": "./src/scene/catalog.ts",
+    "./CATALOG.md": "./CATALOG.md",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsx src/generate.ts",
+    "examples": "tsx src/examples.ts",
+    "examples:kolam": "PALETTE=kolam tsx src/examples.ts",
+    "preview": "tsx src/preview.ts",
+    "draw": "tsx src/scene/draw.ts",
+    "catalog": "tsx src/scene/catalog-md.ts"
+  },
+  "dependencies": {
+    "tsx": "^4.19.2",
+    "@excalidraw/excalidraw": "0.18.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "esbuild": "^0.25.0",
+    "playwright-core": "^1.49.0",
+    "yaml": "^2.6.0",
+    "@nondualworks/kolam-tokens": "file:../../../kolam/packages/tokens"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "@types/node": "^22.10.0"
+  }
+}

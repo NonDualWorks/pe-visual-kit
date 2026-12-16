@@ -1,0 +1,15 @@
+{
+  "name": "@nondualworks/slidev-addon-pe-clips",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The Slidev stage: <PeClip> plays a pe-visual-kit clip on a slide, one beat per click.",
+  "keywords": ["slidev-addon", "slidev"],
+  "dependencies": {
+    "@nondualworks/pe-verbs": "*",
+    "gsap": "^3.13.0"
+  },
+  "peerDependencies": {
+    "@slidev/client": "*"
+  }
+}

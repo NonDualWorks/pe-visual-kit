@@ -1,0 +1,74 @@
+# Episode 01, slide 7: every feature environment branches from one main, like every Git branch comes from
+# origin/main. Each card has its branch beside it. No lines: the shared layout shows the common origin.
+title: One main
+layout: row
+nodes:
+  - id: col-build
+    is: Layout.Column
+    layout: column
+    label: "build and deploy"
+    header: strong
+    zone: tint
+    contains:
+      - id: f01-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f01, is: Places.Env, view: compact, label: f01, tag: "orders, payments", owner: app }
+          - id: f01-branch
+            is: Git.Branch
+            label: "branch: f01"
+            view: compact
+            contains:
+              - { id: f01-c1, is: Git.Commit }
+              - { id: f01-c2, is: Git.Commit }
+      - id: f03-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f03, is: Places.Env, view: compact, label: f03, tag: "catalog, search", owner: app }
+          - id: f03-branch
+            is: Git.Branch
+            label: "branch: f03"
+            view: compact
+            contains:
+              - { id: f03-c1, is: Git.Commit }
+              - { id: f03-c2, is: Git.Commit }
+      - id: f05-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f05, is: Places.Env, view: compact, label: f05, tag: "orders, users", owner: app }
+          - id: f05-branch
+            is: Git.Branch
+            label: "branch: f05"
+            view: compact
+            contains:
+              - { id: f05-c1, is: Git.Commit }
+              - { id: f05-c2, is: Git.Commit }
+      - { id: more-envs, is: Annotations.Badge, label: "⋮ 46 more" }
+      - id: f50-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f50, is: Places.Env, view: compact, label: f50, tag: "identity" }
+          - id: f50-branch
+            is: Git.Branch
+            label: "branch: f50"
+            view: compact
+            contains:
+              - { id: f50-c1, is: Git.Commit }
+  - id: col-ci
+    is: Layout.Column
+    layout: column
+    label: "deploy only"
+    header: strong
+    zone: tint
+    contains:
+      - { id: ci, is: Places.Env, view: compact, label: CI, tag: "tag #7" }
+      - id: main
+        is: Git.Main
+        label: main
+        contains:
+          - { id: m1, is: Git.Commit }
+          - { id: m2, is: Git.Commit }

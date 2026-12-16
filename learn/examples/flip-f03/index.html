@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Example · Flip f03 compact ↔ expanded</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 40px; background: #fbfaf6; }
+  #stage { position: relative; height: 320px; }
+  .view { position: absolute; left: 0; top: 0; }
+  .view svg { display: block; }          /* keep each picture at its natural size */
+  #expanded { display: none; }
+  button { margin-top: 16px; padding: 6px 14px; font: inherit; }
+</style></head>
+<body>
+  <div id="stage">
+    <div class="view" id="compact"  data-flip-id="f03"></div>
+    <div class="view" id="expanded" data-flip-id="f03"></div>
+  </div>
+  <button id="toggle">Expand f03</button>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

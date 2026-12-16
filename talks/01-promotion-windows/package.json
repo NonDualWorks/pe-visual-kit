@@ -1,0 +1,20 @@
+{
+  "name": "pe-talk-01-promotion-windows",
+  "private": true,
+  "type": "module",
+  "description": "Promotion windows: how environments reach CI today. The kolam deck for clip 01, recorded as short clips.",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base ./",
+    "export": "slidev export",
+    "timing": "kolam-timing slides.md"
+  },
+  "dependencies": {
+    "slidev-theme-kolam": "file:../../../kolam/packages/slidev-theme",
+    "@nondualworks/slidev-addon-pe-clips": "*",
+    "pe-clip-01-promotion-windows": "*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0"
+  }
+}

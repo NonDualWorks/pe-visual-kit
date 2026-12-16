@@ -1,0 +1,10 @@
+# hello: the cast and layout. Draw it with `npm run draw` (→ out/scene.svg). No motion here.
+title: quickstart
+nodes:
+  - id: main
+    is: Git.Main
+    label: main
+    contains:
+      - { id: c1, is: Git.Commit }
+      - { id: c2, is: Git.Commit }
+  - { id: gate, is: Control.Gate, label: tests pass }

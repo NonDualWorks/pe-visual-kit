@@ -7,16 +7,16 @@ title: Multi-region EKS, active-active     # for people; not drawn
 layout: row                                # top-level parts side by side (default) or column
 nodes:
   - id: east                               # your name for it; links refer to it
-    is: Places.AWS.Region                  # a catalogue id
+    is: Places.Region.AWS                  # a catalogue id
     label: us-east-1                       # the text on it (each part has a default)
     layout: column                         # how its children are arranged: row (default) | column
     contains:                              # containers only (📦 in CATALOG.md)
       - id: east-eks
-        is: Places.EKS.Cluster
+        is: Places.Cluster.EKS
         label: eks-east
         contains:
           - { id: east-checkout, is: Workloads.Service, label: checkout, owner: app, envoy: true }
-      - { id: east-db, is: Data.RDS.Aurora, label: "orders DB\nAurora (writer)" }
+      - { id: east-db, is: Data.Database.Aurora, label: "orders DB\nAurora (writer)" }
   - { id: dns, is: Network.AWS.Route53, label: Route 53 }     # not in the kit: placeholder, reported
 links:
   - { from: dns, to: east-checkout, kind: request, label: null }   # label: null hides the caption
@@ -36,8 +36,8 @@ links:
 ## Running it
 
 ```bash
-cd ~/projects/pe-visual-kit/excalidraw-kit
-npm run draw -- path/to/scene.yaml --out ~/projects/talks/my-talk/public/figures
+cd ~/projects/pe-visual-kit
+npx pe-draw path/to/scene.yaml --out ~/projects/talks/my-talk/public/figures
 ```
 
 It prints the files it wrote, then any **missing parts** and **warnings** (unknown link ids, contents given to a part that can't hold them). Read them before showing the picture.

@@ -1,0 +1,8 @@
+# Promotion windows clip: the door in both states, and feature envs carrying several repos each.
+title: Promotion window parts
+nodes:
+  - { id: window, is: Bespoke.Door, state: open, left: 0.7 }
+  - { id: window-closed, is: Bespoke.Door, state: closed }
+  - { id: f01, is: Places.Env, label: f01, kind: feature env · app, contents: "repos: orders, payments", status: ready, owner: app }
+  - { id: f03, is: Places.Env, label: f03, kind: feature env · app, contents: "repos: catalog, search", status: ready, owner: app }
+  - { id: f05, is: Places.Env, label: f05, kind: feature env · app, contents: "repos: orders, users", status: ready, owner: app }

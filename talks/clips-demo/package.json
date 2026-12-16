@@ -1,0 +1,19 @@
+{
+  "name": "pe-talk-clips-demo",
+  "private": true,
+  "type": "module",
+  "description": "A two-slide deck that plays the promotion-windows clip through the Slidev stage.",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base ./",
+    "export": "slidev export"
+  },
+  "dependencies": {
+    "@nondualworks/slidev-addon-pe-clips": "*",
+    "pe-clip-01-promotion-windows": "*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0",
+    "@slidev/theme-default": "0.25.0"
+  }
+}

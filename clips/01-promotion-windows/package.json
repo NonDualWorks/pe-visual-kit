@@ -1,0 +1,24 @@
+{
+  "name": "pe-clip-01-promotion-windows",
+  "private": true,
+  "type": "module",
+  "description": "Clip 01, current system: promotion windows, the queue, the batch, and the pain points.",
+  "scripts": {
+    "draw": "pe-draw scene.yaml --out out",
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "@nondualworks/pe-nouns": "*",
+    "@nondualworks/pe-verbs": "*",
+    "gsap": "^3.13.0"
+  },
+  "exports": {
+    ".": "./clip.ts",
+    "./picture": "./out/scene.svg",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

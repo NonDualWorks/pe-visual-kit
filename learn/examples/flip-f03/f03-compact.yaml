@@ -1,0 +1,10 @@
+# Flip example, before: f03 as a card, the view you'd use in an overview.
+title: f03 compact
+nodes:
+  - id: f03
+    is: Places.Env
+    label: f03
+    kind: feature env
+    contents: 2 svcs + DB
+    status: healthy
+    owner: app

@@ -1,0 +1,54 @@
+# The delivery nouns, tried on two real cases:
+#  1. a team builds an image and pushes it to Artifactory (extra scans) and to ECR (runtime serves from it)
+#  2. a library pipeline builds a jar and pushes it to Artifactory; nothing is deployed
+title: delivery nouns
+layout: row
+nodes:
+  - id: concourse
+    is: Automation.Platform.Concourse
+    label: CI
+  - id: app-pipeline
+    is: Automation.Pipeline
+    kind: ci
+    label: orders
+    layout: column
+    contains:
+      - { id: src, is: Automation.Resource, label: "git: orders" }
+      - { id: build, is: Automation.Job, label: build orders }
+      - { id: img, is: Artifacts.Image, label: "orders:4.2.0" }
+  - id: lib-pipeline
+    is: Automation.Pipeline
+    kind: ci
+    label: ledger-client
+    layout: column
+    contains:
+      - { id: lib-build, is: Automation.Job, label: build ledger-client }
+      - { id: jar, is: Artifacts.Package, kind: jar, label: "ledger-client@2.5.1" }
+  - id: onprem
+    is: Places.Boundary.DataCenter
+    label: data centre
+    layout: column
+    contains:
+      - { id: artifactory, is: Places.Registry.Artifactory, label: "docker-local · libs-release" }
+      - { id: img-in-artifactory, is: Artifacts.Image, label: "orders:4.2.0" }
+  - id: aws
+    is: Places.Boundary.AWS
+    label: AWS
+    layout: column
+    contains:
+      - { id: ecr, is: Places.Registry.ECR, label: orders }
+      - { id: img-in-ecr, is: Artifacts.Image, label: "orders:4.2.0" }
+      - id: platform
+        is: Workloads.Group
+        view: expanded
+        owner: platform
+        label: platform services
+        contains:
+          - { id: ledger, is: Workloads.Service, owner: platform, label: ledger }
+          - { id: identity, is: Workloads.Service, owner: platform, label: identity }
+      - { id: apps, is: Workloads.Group, view: collapsed, owner: app, label: "+47 app services" }
+      - { id: rel, is: Artifacts.Manifest, label: "manifest · #5", lines: "orders: 4.2.0, ledger: 2.5.1" }
+links:
+  - { from: img, to: img-in-artifactory, kind: push, label: "push (scans)" }
+  - { from: img, to: img-in-ecr, kind: push, label: "push (runtime)" }
+  - { from: jar, to: artifactory, kind: push, label: push }

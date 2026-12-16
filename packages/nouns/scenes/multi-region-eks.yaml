@@ -1,0 +1,17 @@
+# "draw a multi region EKS cluster with one in us-east-1 and another in us-west-1"
+title: Multi-region EKS
+nodes:
+  - id: east
+    is: Places.Region.AWS
+    label: us-east-1
+    contains:
+      - id: east-eks
+        is: Places.Cluster.EKS
+        label: eks-east
+  - id: west
+    is: Places.Region.AWS
+    label: us-west-1
+    contains:
+      - id: west-eks
+        is: Places.Cluster.EKS
+        label: eks-west

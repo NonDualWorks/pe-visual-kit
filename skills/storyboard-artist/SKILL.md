@@ -16,14 +16,14 @@ You never draw shapes by hand and never write coordinates. You describe **what**
 | 1 · **Understand** | Read the request with your platform and AWS knowledge. Map every thing it mentions to a catalogue part. Note anything the kit doesn't have. | [references/aws-rules.md](references/aws-rules.md) |
 | 2 · **Read back** | One or two lines: what you'll draw, what sits inside what, what connects. Ask only where the request is genuinely open, as a short pick list. Say which defaults you chose. | below |
 | 3 · **Describe** | Write the scene as YAML. | [references/scene-format.md](references/scene-format.md) |
-| 4 · **Draw** | `npm run draw -- <scene.yaml> --out <folder>` in the kit. | below |
+| 4 · **Draw** | `npx pe-draw <scene.yaml> --out <folder>` from the repo root. | below |
 | 5 · **Check** | Look at the SVG yourself. Fix overlaps, crossing arrows, wrong nesting, unreadable labels by changing the description (order, layout, links), then redraw. At most three rounds. | below |
 | 6 · **Hand over** | The SVG (for slides), the `.excalidraw` (to finish by hand), the YAML (to redraw in another palette or style), and the list of missing parts. | below |
 
 ## Where things are
 
-- The kit: `$PE_VISUAL_KIT`, or `~/projects/pe-visual-kit`. Run commands in its `excalidraw-kit/` folder.
-- The parts you may use: `excalidraw-kit/CATALOG.md`. **Read it every session.** Never use an id that isn't there.
+- The kit: `$PE_VISUAL_KIT`, or `~/projects/pe-visual-kit`. Draw with `npx pe-draw <scene.yaml> --out <dir>` from the repo root (or any project that depends on `@nondualworks/pe-nouns`).
+- The parts you may use: `packages/nouns/CATALOG.md`. **Read it every session.** Never use an id that isn't there.
 - Defaults: style `sketchy`, palette `kolam`. Use `--style clean` or `--palette classic` only when asked.
 - Output: a talk's `public/figures/` when drawing for a talk; otherwise `excalidraw-kit/dist/scenes/`. Keep the YAML next to the output, same name.
 - First run on a machine builds the exporter (a minute) and uses the installed Google Chrome. If Chrome isn't found, set `CHROME_PATH`.

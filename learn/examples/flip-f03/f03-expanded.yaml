@@ -1,0 +1,11 @@
+# Flip example, after: f03 opened up as its namespace.
+title: f03 expanded
+nodes:
+  - id: f03
+    is: Places.Namespace
+    label: f03
+    layout: row
+    contains:
+      - { id: f03-orders, is: Workloads.Service, label: orders }
+      - { id: f03-payments, is: Workloads.Service, label: payments }
+      - { id: f03-db, is: Data.Database.Aurora, label: orders-db }

@@ -1,0 +1,80 @@
+# Episode 01, slide 8: when main moves, every environment follows. f01 is promoted into CI and merged into main;
+# main syncs back into every other environment's branch (dotted: the back-merge convention). By design.
+title: When main moves
+layout: row
+nodes:
+  - id: col-build
+    is: Layout.Column
+    layout: column
+    label: "build and deploy"
+    header: strong
+    zone: tint
+    contains:
+      - id: f01-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f01, is: Places.Env, view: compact, label: f01, tag: "orders, payments", owner: app }
+          - id: f01-branch
+            is: Git.Branch
+            label: "branch: f01"
+            view: compact
+            contains:
+              - { id: f01-c1, is: Git.Commit }
+              - { id: f01-c2, is: Git.Commit }
+      - id: f03-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f03, is: Places.Env, view: compact, label: f03, tag: "redeploying…", owner: app }
+          - id: f03-branch
+            is: Git.Branch
+            label: "branch: f03"
+            view: compact
+            contains:
+              - { id: f03-c1, is: Git.Commit }
+              - { id: f03-c2, is: Git.Commit }
+      - id: f05-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f05, is: Places.Env, view: compact, label: f05, tag: "redeploying…", owner: app }
+          - id: f05-branch
+            is: Git.Branch
+            label: "branch: f05"
+            view: compact
+            contains:
+              - { id: f05-c1, is: Git.Commit }
+              - { id: f05-c2, is: Git.Commit }
+      - { id: more-envs, is: Annotations.Badge, label: "⋮ 46 more, redeploying" }
+      - id: f50-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f50, is: Places.Env, view: compact, label: f50, tag: "redeploying…" }
+          - id: f50-branch
+            is: Git.Branch
+            label: "branch: f50"
+            view: compact
+            contains:
+              - { id: f50-c1, is: Git.Commit }
+  - id: col-ci
+    is: Layout.Column
+    layout: column
+    label: "deploy only"
+    header: strong
+    zone: tint
+    contains:
+      - { id: ci, is: Places.Env, view: compact, label: CI, tag: "f01 merged" }
+      - id: main
+        is: Git.Main
+        label: main
+        contains:
+          - { id: m1, is: Git.Commit }
+          - { id: m2, is: Git.Commit }
+          - { id: m3, is: Git.Commit, kind: merge }
+links:
+  - { from: f01-branch, to: ci, kind: promote, label: promote }
+  - { from: main, to: f03-branch, kind: back-merge, label: sync }
+  - { from: main, to: f05-branch, kind: back-merge, label: null }
+  - { from: main, to: f50-branch, kind: back-merge, label: null }

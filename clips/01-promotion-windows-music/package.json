@@ -1,0 +1,23 @@
+{
+  "name": "pe-clip-01-promotion-windows-music",
+  "private": true,
+  "type": "module",
+  "description": "Clip 01 with a score generated in code (Tone.js), cued to the clip's beat labels. Same picture, same timeline.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "pe-clip-01-promotion-windows": "*",
+    "@nondualworks/pe-verbs": "*",
+    "gsap": "^3.13.0",
+    "tone": "^15.1.22"
+  },
+  "exports": {
+    ".": "./score.ts",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

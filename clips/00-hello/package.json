@@ -1,0 +1,14 @@
+{
+  "name": "pe-clip-00-hello",
+  "private": true,
+  "type": "module",
+  "description": "The smallest complete clip, built the intended way. It is the reference check that the whole chain works.",
+  "scripts": {
+    "draw": "pe-draw scene.yaml --out out"
+  },
+  "dependencies": {
+    "@nondualworks/pe-nouns": "*",
+    "@nondualworks/pe-verbs": "*",
+    "gsap": "^3.13.0"
+  }
+}

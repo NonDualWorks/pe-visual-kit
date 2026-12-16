@@ -1,0 +1,32 @@
+{
+  "name": "pe-visual-kit",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "learn",
+    "clips/*",
+    "talks/clips-demo",
+    "talks/01-promotion-windows"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "draw": "pe-draw",
+    "catalog": "npm run catalog -w @nondualworks/pe-nouns",
+    "build:nouns": "npm run build -w @nondualworks/pe-nouns",
+    "lesson:01": "npm run lesson:01 -w pe-visual-kit-learn",
+    "lesson:02": "npm run lesson:02 -w pe-visual-kit-learn",
+    "example:flip": "npm run example:flip -w pe-visual-kit-learn",
+    "clip:01:web": "npm run dev -w pe-clip-01-promotion-windows",
+    "clip:01:build": "npm run build -w pe-clip-01-promotion-windows",
+    "clip:01:draw": "npm run draw -w pe-clip-01-promotion-windows",
+    "clip:01:slides": "npm run dev -w pe-talk-clips-demo",
+    "clip:01:music": "npm run dev -w pe-clip-01-promotion-windows-music",
+    "talk:01": "npm run dev -w pe-talk-01-promotion-windows",
+    "talk:01:export": "node scripts/export-talk.mjs talks/01-promotion-windows"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0",
+    "jsdom": "^26.0.0"
+  }
+}

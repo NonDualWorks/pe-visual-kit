@@ -13,4 +13,4 @@ npm run export     # PDF (needs: npm i -D playwright-chromium)
 ```
 
 Pictures are in `public/images/`: Excalidraw SVGs with the scene embedded, so you can open one in Excalidraw, edit, and export again with "Embed scene" on.
-Their sources are the `ins-*` scenes in `excalidraw-kit/src/insiders.ts`.
+Their sources are the `ins-*` scenes in `packages/nouns/src/insiders.ts`.

@@ -13,16 +13,16 @@ Your own knowledge of AWS, Kubernetes and delivery does the understanding. These
 
 | They say | Draw |
 |---|---|
-| "multi-region", "two regions", "us-east-1 and us-west-1" | One `Places.AWS.Region` per region, side by side, label = region code. Same internals in each unless told otherwise. |
-| "an EKS cluster" | `Places.EKS.Cluster` inside its region. Label: the name if given, else `eks-<region short>` |
+| "multi-region", "two regions", "us-east-1 and us-west-1" | One `Places.Region.AWS` per region, side by side, label = region code. Same internals in each unless told otherwise. |
+| "an EKS cluster" | `Places.Cluster.EKS` inside its region. Label: the name if given, else `eks-<region short>` |
 | "active-active" | Traffic into both regions (a `request` link to each); data replicating both ways or writer→reader |
 | "active-passive", "DR", "failover" | Second region's parts as they are, traffic only into the first; replication link to the second; label the second region's note `standby` with an `Annotations.Badge` |
-| "service mesh", "istio" | `Network.Mesh.Boundary` inside the cluster, holding the namespaces or workloads; `Network.Istio.IngressGateway` inside it when traffic enters from outside |
-| "ambient mode" | `Network.Ambient.Ztunnel` under the workloads, `Network.Ambient.Waypoint` per namespace that needs L7 |
-| "a PR sandbox", "preview environment" | A `Places.K8s.Namespace` with `variant: sandbox` beside the baseline namespace; a `Network.Istio.RoutingRule` with the routing key |
-| "Aurora", "RDS", "Postgres on RDS" | `Data.RDS.Aurora` in the region (managed service, outside the cluster) |
-| "SNS", "SQS", "topic", "queue" | `Data.SNS.Topic`, `Data.SQS.Queue`, or `Data.Messages.Topic` for a stream log |
-| "environments", "dev, staging, prod" | `Places.Env.Card` per environment, in promotion order, linked by `promote` |
+| "service mesh", "istio" | `Network.Mesh` inside the cluster, holding the namespaces or workloads; `Network.Gateway.Istio` inside it when traffic enters from outside |
+| "ambient mode" | `Network.Ztunnel` under the workloads, `Network.Waypoint` per namespace that needs L7 |
+| "a PR sandbox", "preview environment" | A `Places.Namespace` with `variant: sandbox` beside the baseline namespace; a `Network.RoutingRule.Istio` with the routing key |
+| "Aurora", "RDS", "Postgres on RDS" | `Data.Database.Aurora` in the region (managed service, outside the cluster) |
+| "SNS", "SQS", "topic", "queue" | `Data.Topic.SNS`, `Data.Queue.SQS`, or `Data.Topic` for a stream log |
+| "environments", "dev, staging, prod" | `Places.Env` per environment, in promotion order, linked by `promote` |
 
 ## Defaults when they don't say
 

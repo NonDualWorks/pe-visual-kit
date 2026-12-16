@@ -1,6 +1,11 @@
 node_modules/
 .DS_Store
 _to_delete/
-excalidraw-kit/dist/palette-preview.html
-excalidraw-kit/.cache/
-excalidraw-kit/dist/scenes/
+.cache/
+packages/nouns/dist/palette-preview.html
+packages/nouns/dist/scenes/
+packages/nouns/out/
+learn/package-lock.json
+clips/*/dist/
+talks/*/dist/
+talks/*/export/

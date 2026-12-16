@@ -1,0 +1,65 @@
+# Episode 01, slide 16: the hotfix lane. A hotfix environment syncs from staging's tag (not main),
+# is promoted to staging (not straight to prod), then goes on to UAT and prod the usual deliberate way.
+# Every hotfix is also backported to main, through the promotion window like any feature.
+title: The hotfix lane
+layout: row
+nodes:
+  - id: col-build
+    is: Layout.Column
+    layout: column
+    label: "build and deploy"
+    header: strong
+    zone: tint
+    contains:
+      - id: f01-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f01, is: Places.Env, view: compact, label: f01, tag: "orders, payments", owner: app }
+          - id: f01-branch
+            is: Git.Branch
+            label: "branch: f01"
+            view: compact
+            contains:
+              - { id: f01-c1, is: Git.Commit }
+              - { id: f01-c2, is: Git.Commit }
+      - { id: more-envs, is: Annotations.Badge, label: "⋮ more feature environments" }
+      - id: hf-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: hotfix, is: Places.Env, view: compact, label: hotfix, tag: "on staging's tag", owner: app }
+          - id: hf-branch
+            is: Git.Branch
+            label: "branch: hotfix"
+            view: compact
+            contains:
+              - { id: hf-c1, is: Git.Commit }
+  - id: col-deploy
+    is: Layout.Column
+    layout: row
+    label: "deploy only"
+    header: strong
+    zone: tint
+    contains:
+      - { id: ci, is: Places.Env, view: compact, label: CI, tag: "promotion window" }
+      - { id: qa, is: Places.Env, view: compact, label: QA }
+      - id: after-qa
+        is: Layout.Column
+        layout: column
+        contains:
+          - { id: perf, is: Places.Env, view: compact, label: perf }
+          - { id: dbcompat, is: Places.Env, view: compact, label: DB schema, tag: "compatibility" }
+          - { id: staging, is: Places.Env, view: compact, label: staging, tag: "hotfix lands here" }
+      - { id: uat, is: Places.Env, view: compact, label: UAT }
+      - { id: prod, is: Places.Env, view: compact, label: prod }
+links:
+  - { from: f01-branch, to: ci, kind: promote, label: promote }
+  - { from: ci, to: qa, kind: deploy, label: null }
+  - { from: qa, to: staging, kind: deploy, label: null }
+  - { from: qa, to: perf, kind: deploy, label: null }
+  - { from: qa, to: dbcompat, kind: deploy, label: null }
+  - { from: staging, to: uat, kind: deploy, label: null }
+  - { from: uat, to: prod, kind: deploy, label: null }
+  - { from: hf-branch, to: staging, kind: promote, label: "promote to staging" }
+  - { from: hf-branch, to: ci, kind: promote, label: backport }

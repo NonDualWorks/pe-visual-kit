@@ -1,0 +1,10 @@
+# Quickstart: main with two commits, and a gate. The README shows this file; `npm test` draws it.
+title: quickstart
+nodes:
+  - id: main
+    is: Git.Main
+    label: main
+    contains:
+      - { id: c1, is: Git.Commit }
+      - { id: c2, is: Git.Commit }
+  - { id: gate, is: Control.Gate, label: tests pass }

@@ -1,0 +1,18 @@
+{
+  "name": "@nondualworks/pe-verbs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The verbs of the PE visual language: GSAP timelines that act on the nouns' ids. Plus the picture loader and a dev player.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

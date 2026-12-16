@@ -1,0 +1,43 @@
+# Episode 01, slide 5: where we build vs where we deploy. A still of clip 01's landscape:
+# the same cards and order, grouped into the two zones. Chapter 2's animation brings this picture to life.
+title: Where we build, where we deploy
+layout: row
+nodes:
+  - id: zone-build
+    is: Layout.Column
+    layout: column
+    label: "build and deploy"
+    header: strong
+    zone: tint
+    contains:
+      - { id: f01, is: Places.Env, view: compact, label: f01, tag: "orders, payments", owner: app }
+      - { id: f03, is: Places.Env, view: compact, label: f03, tag: "catalog, search", owner: app }
+      - { id: f05, is: Places.Env, view: compact, label: f05, tag: "orders, users", owner: app }
+      - { id: more-envs, is: Annotations.Badge, label: "⋮ 46 more" }
+      - { id: f50, is: Places.Env, view: compact, label: f50, tag: "identity" }
+      - { id: hf1, is: Places.Env, view: compact, label: hf1, tag: "hotfix · tag #5" }
+  - id: zone-deploy
+    is: Layout.Column
+    layout: row
+    label: "deploy only"
+    header: strong
+    zone: tint
+    contains:
+      - { id: ci, is: Places.Env, view: compact, label: CI, tag: "tag #8" }
+      - { id: qa, is: Places.Env, view: compact, label: QA, tag: "tag #7" }
+      - id: after-qa
+        is: Layout.Column
+        layout: column
+        contains:
+          - { id: perf, is: Places.Env, view: compact, label: perf, tag: "tag #6" }
+          - { id: dbcompat, is: Places.Env, view: compact, label: DB schema, tag: "compatibility" }
+          - { id: staging, is: Places.Env, view: compact, label: staging, tag: "tag #5" }
+      - { id: uat, is: Places.Env, view: compact, label: UAT, tag: "tag #4" }
+      - { id: prod, is: Places.Env, view: compact, label: prod, tag: "tag #3" }
+links:
+  - { from: ci, to: qa, kind: promote, label: null }
+  - { from: qa, to: staging, kind: promote, label: null }
+  - { from: qa, to: perf, kind: promote, label: null }
+  - { from: qa, to: dbcompat, kind: promote, label: null }
+  - { from: staging, to: uat, kind: promote, label: null }
+  - { from: uat, to: prod, kind: promote, label: null }

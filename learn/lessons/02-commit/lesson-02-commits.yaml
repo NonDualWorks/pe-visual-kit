@@ -1,0 +1,18 @@
+# Lesson 02 picture: main and one feature branch, with commits to pop in.
+title: Lesson 02 · commits on a branch
+layout: column
+nodes:
+  - id: main
+    is: Git.Main
+    label: main
+    contains:
+      - { id: m1, is: Git.Commit }
+      - { id: m2, is: Git.Commit }
+  - id: f01
+    is: Git.Branch
+    label: f01
+    contains:
+      - { id: c1, is: Git.Commit }
+      - { id: c2, is: Git.Commit }
+      - { id: c3, is: Git.Commit }
+      - { id: c4, is: Git.Commit, kind: fix }

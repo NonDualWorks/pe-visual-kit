@@ -1,0 +1,54 @@
+# Episode 01, chapter 1 still: the Git analogy. Git's unit is a branch; ours is a whole environment.
+# The right half reuses clip 01's own cards (f03, CI, main), so the viewer meets the same picture again when it moves.
+title: The Git analogy
+layout: row
+nodes:
+  - id: col-git
+    is: Layout.Column
+    layout: column
+    label: "Git · the unit is a branch"
+    contains:
+      - id: feat
+        is: Git.Branch
+        label: feat-482
+        contains:
+          - { id: b1, is: Git.Commit }
+          - { id: b2, is: Git.Commit }
+      - id: main-git
+        is: Git.Main
+        label: main
+        contains:
+          - { id: g1, is: Git.Commit }
+          - { id: g2, is: Git.Commit }
+  - id: col-build
+    is: Layout.Column
+    layout: column
+    label: "build and deploy"
+    contains:
+      - id: f03-row
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: f03, is: Places.Env, view: compact, label: f03, tag: "catalog, search", owner: app }
+          - id: f03-branch
+            is: Git.Branch
+            label: "branch: f03"
+            view: compact
+            contains:
+              - { id: f03-c1, is: Git.Commit }
+              - { id: f03-c2, is: Git.Commit }
+  - id: col-ci
+    is: Layout.Column
+    layout: column
+    label: "deploy only"
+    contains:
+      - { id: ci, is: Places.Env, view: compact, label: CI, tag: "tag #7" }
+      - id: main
+        is: Git.Main
+        label: main
+        contains:
+          - { id: m1, is: Git.Commit }
+          - { id: m2, is: Git.Commit }
+links:
+  - { from: feat, to: main-git, kind: push, label: git push }
+  - { from: f03-branch, to: ci, kind: promote, label: promote }
