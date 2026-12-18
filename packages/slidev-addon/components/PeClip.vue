@@ -59,6 +59,8 @@ onBeforeUnmount(() => result?.master.kill());
 .pe-clip { position: absolute; inset: 0; }
 .pe-clip-picture { position: absolute; inset: 0; }
 .pe-clip-picture svg { width: 100%; height: 100%; display: block; }
+/* Dark mode: the same treatment kolam gives still figures, so dark ink turns light and the stills and clips match. */
+html.dark .pe-clip-picture svg { filter: invert(0.9) hue-rotate(180deg); }
 .pe-clip-captions { position: absolute; left: 0; right: 0; bottom: 5%; display: grid; justify-items: center; pointer-events: none; }
 .pe-clip-captions .caption { grid-area: 1 / 1; max-width: 80%; padding: .4em .9em; border-radius: 8px;
   background: rgba(43, 38, 32, .88); color: #fbf8f2; font-size: 1.1rem; text-align: center; }

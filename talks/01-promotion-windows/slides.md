@@ -92,7 +92,7 @@ caption: "Nothing is built on the right; tagged manifests are deployed."
 marks:
   only: circle
 figure: /images/zones.svg
-alt: On the left, the build-and-deploy zone, a column of feature environments (f01, f03, f05, 46 more, f50) and a hotfix environment. On the right, the deploy-only zone: CI, then QA, then staging, performance and DB schema compatibility in parallel, then UAT and prod.
+alt: "On the left, the build-and-deploy zone, a column of feature environments (f01, f03, f05, 46 more, f50) and a hotfix environment. On the right, the deploy-only zone: CI, then QA, then staging, performance and DB schema compatibility in parallel, then UAT and prod."
 ---
 
 # Build and deploy in one place, deploy only in all the others
@@ -111,7 +111,7 @@ Remember this picture: it's the one that starts moving in chapter two. The rest 
 layout: figure
 kicker: 01 · Where we build
 figure: /images/git-analogy.svg
-alt: On the left, Git, a branch feat-482 with two commits and a git push into main. On the right, our environments, feature environment f03 promoting into CI, where main lives.
+alt: "On the left, Git, a branch feat-482 with two commits and a git push into main. On the right, our environments, feature environment f03 promoting into CI, where main lives."
 caption: "A feature environment works like a branch, across many repos."
 marks:
   unit of promotion: underline
@@ -135,7 +135,7 @@ The moves are the same. What's different is the size of the unit. A Git rebase t
 layout: figure
 kicker: 01 · Where we build
 figure: /images/one-main.svg
-alt: The build-and-deploy column of feature environments (f01, f03, f05, 46 more, f50) beside the deploy-only zone, where main sits under CI. No lines yet: all of them share this one main.
+alt: "The build-and-deploy column of feature environments (f01, f03, f05, 46 more, f50) beside the deploy-only zone, where main sits under CI. No lines yet: all of them share this one main."
 caption: "Fifty environments, one origin, like every Git branch comes from origin/main."
 ---
 
@@ -151,7 +151,7 @@ Every feature environment branches from the same main, the way every Git branch 
 layout: figure
 kicker: 01 · Where we build
 figure: /images/main-moves.svg
-alt: The same picture. f01 is promoted into CI, where it is merged into main; dotted sync lines run from main back into f03, f05, f50 and 46 more, all redeploying.
+alt: "The same picture. f01 is promoted into CI, where it is merged into main; dotted sync lines run from main back into f03, f05, f50 and 46 more, all redeploying."
 caption: "By design: every environment gets continuous feedback from main."
 ---
 
@@ -222,15 +222,15 @@ So we made two changes. Promotion windows: instead of one at a time, environment
 Both served us really well. But they've aged. Which is why we're here again.
 -->
 ---
-layout: default
+layout: concept
 kicker: 02 · Getting into main
+items:
+  - { label: "conflict", title: "Many ready at once", text: "Many environments are ready together, and some touch the same repos" }
+  - { label: "queue", title: "Someone has to decide", text: "Who goes into CI, and in what order" }
+  - { label: "merge queue", title: "Our answer", text: "A merge queue, where the unit is a whole environment" }
 ---
 
 # Many are ready, one main: who goes in?
-
-- Many environments are ready at once, and they can conflict
-- Something has to decide who goes into CI
-- Our answer: a merge queue, where the unit is a whole environment
 
 <!--
 On any given day, many environments are ready at the same time. And some of them touch the same repos, so they can conflict.
@@ -265,17 +265,17 @@ Here's the same picture, now moving.
 -->
 
 ---
-layout: default
+layout: concept
 kicker: 02 · Getting into main
+items:
+  - { label: "≥ 1.5 h", title: "The window is open", text: "Long enough for teams across regions to get their environments in" }
+  - { label: "~ 1.5 h", title: "CI runs on the batch", text: "The full suite, on everything that got in" }
+  - { label: "8 rounds", title: "At most a day", text: "No limit on what a round carries; only a conflict keeps an environment out" }
 marks:
   eight a day: highlight
 ---
 
 # Three hours a round, eight a day
-
-- A window stays open for at least an hour and a half
-- Then CI runs on the batch for about an hour and a half
-- So one round takes about three hours: at most eight manifests a day
 
 <!--
 Here are the numbers behind the window.
@@ -284,23 +284,25 @@ A window stays open for at least an hour and a half. That gives the teams across
 
 When it closes, CI runs on the whole batch. That takes about another hour and a half.
 
-So one round, from window open to a green batch in main, is about three hours. Twenty-four hours, three hours a round: at most eight manifests a day.
+So one round, from window open to a green batch in main, is about three hours. Twenty-four hours, three hours a round: at most eight rounds a day.
 
-[pause] That's the ceiling, no matter how many environments are ready.
+There's no limit on what a round carries. Any number of environments can go in together, each touching as many services as it needs. The only thing that keeps an environment out is a conflict with one that signed up first.
+
+So one environment that touches every service, and fifty environments that each touch a different one, are the same round: the same amount of change through the door.
+
+[pause] Eight rounds a day is the ceiling, no matter how many environments are ready.
 -->
 
 ---
-layout: default
+layout: concept
 kicker: 02 · Getting into main
-marks:
-  deployed deliberately: underline
+items:
+  - { label: "manifest", title: "Tagged on green", text: "Each green batch in main produces a tagged manifest" }
+  - { label: "certified", title: "A person picks", text: "A release manager picks a certified manifest" }
+  - { label: "deliberate", title: "Deployed on purpose", text: "It goes to the next environment when someone decides" }
 ---
 
 # Every round leaves a tagged manifest
-
-- Each green batch in main produces a tagged manifest
-- A release manager picks a certified one
-- It is deployed deliberately to the next environment
 
 <!--
 Every round ends with something we can ship. When the batch is green in main, it produces a manifest: the exact versions of everything in it, with a tag.
@@ -450,40 +452,44 @@ Third, the rollback. One environment fails in CI, and the whole batch goes back,
 -->
 
 ---
-layout: default
+layout: concept
 kicker: 03 · When it goes wrong
+items:
+  - { label: "more PRs", title: "AI-assisted development", text: "More changes, produced faster" }
+  - { label: "8 rounds", title: "The same door", text: "Still eight rounds a day; rounds don't grow with the changes" }
+  - { label: "conflicts", title: "More overlap", text: "More changes touch the same repos, so more environments miss the round" }
 marks:
   all queue here: underline
 ---
 
 # AI is raising the number of PRs, and they all queue here
 
-- AI-assisted development means more changes, more often
-- Every one of them goes through the same window
-- The window still allows at most eight manifests a day
-
 <!--
 So why talk about this now?
 
 Because the number of PRs has gone up. With AI-assisted development, teams are producing more changes, and producing them faster.
 
-But every one of those changes still has to go through the same window. And the window hasn't grown: it's still three hours a round, at most eight manifests a day.
+But every one of those changes still goes through the same window, and the window hasn't grown: still three hours a round, eight rounds a day. The same as before we batched.
 
-[pause] More changes, same door.
+A round has no limit on how much it carries. What keeps an environment out is a conflict. And the more changes there are, the more of them touch the same repos, so the more environments miss the round and wait three hours for the next one.
+
+[pause] More changes, same door, more collisions.
 -->
 
 ---
 layout: punch
 ---
 
-# One door: everyone catches up, nobody gets through.
+# One door: one batch gets in, everyone else catches up.
 
 <!--
 LANDING · end of chapter 3 · the take-away
 
-So here's where we are. One door. Every merge into main means everyone syncs and catches up. Every rollback means everyone waits for the next window.
+So here's where we are. One door. Each round, one batch gets in. Everyone else misses the train.
 
-[pause] Teams spend their time catching up, instead of getting their changes through to QA.
+Some weren't ready in time. Others signed up for the window, but someone touching the same repo had signed up first.
+
+[pause] Either way, they wait for the next window, and spend the time catching up with main instead of getting their changes to QA.
 -->
 
 ---

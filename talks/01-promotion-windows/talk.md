@@ -19,7 +19,7 @@ From the promotion windows doc and the director's own words in conversation; not
 - Goals: environments that are a full copy of the product, and a controlled way into CI.
 - Familiar patterns: like git push and pull, and like a merge queue; the unit is a whole environment.
 - Build environments (feature and hotfix) and deploy-only environments (CI, QA, staging, UAT, prod). The only way into CI is the door: the promotion window. Back-ports also go through a feature environment and the door.
-- A window is open for at least 1.5 hours, then CI runs for about 1.5 hours: a three-hour round trip, so at most 8 manifests a day.
+- A window is open for at least 1.5 hours, then CI runs for about 1.5 hours: a three-hour round trip, so at most 8 rounds a day (the same before batching). A round has no limit on what it carries, neither how many environments nor how many services each touches; only a conflict keeps an environment out. More changes mean more conflicts, so more environments miss the round.
 - First come, first served. A repo-level conflict rejects the later environment; it re-syncs and queues again. Environments without conflicts promote together as a batch.
 - Every manifest gets a tag. A release manager picks a certified manifest and deploys it deliberately to the next environment.
 - Pain points: the regression suite runs twice; flaky end-to-end tests make teams miss windows; a CI-only failure rolls back the whole batch, with database clean-up, and CI is down meanwhile; product lines drift apart on tags.
@@ -75,6 +75,19 @@ Someone who already knows how we build can skip to chapter 2.
 20. end: take-away, and where to find the proposal
 
 ## Progress
-Stage 3 done · all 25 slides written · chapter 1 reviewed ✓ · clips on 13 (from "open") and 19 (from "rollback") ✓, clip 01 updated to match the stills (zones, perf and DB schema, hotfix into staging, captions say main) · next: review chapters 2–4 on the real slides, then Wrap · open: slide 9 has three underlines (kept for now); slide 6 mark left for the director to change
+Ready to record · all 25 slides written and reviewed · 13:09 at 140 words/min · open: slide 9 has three underlines (kept); slide 6 mark set by the director
 Export: when the slides are final, `npm run talk:01:export` writes each animated clip the deck uses to export/<clip>/ (player/ = standalone scrubbable web player, picture.svg = the still). Not committed.
 Review: at the end of each chapter, build the deck and review that chapter's real slides (screenshots) before moving on.
+
+## Recording checklist
+One video, chapters as YouTube chapters. Presenter view (P or /presenter) shows the notes as the script.
+
+| Chapter | Slides | Time | Lands on |
+| --- | --- | --- | --- |
+| Opening | 1–2 | 0:44 | Most of them are waiting. |
+| 01 · Where we build | 3–9 | 3:17 | Many environments in parallel, one main that is always releasable. |
+| 02 · Getting into main | 10–17 | 4:42 | One window, one batch, one tagged manifest. |
+| 03 · When it goes wrong | 18–23 | 3:53 | One door: one batch gets in, everyone else catches up. |
+| 04 · The question | 24–25 | 0:33 | One door. Let's open more. |
+
+Clips: slide 13 plays 3 beats (open, queue, batch), slide 19 plays 4 (rollback, expand, resync, missed); press → for each.
