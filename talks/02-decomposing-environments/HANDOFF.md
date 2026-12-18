@@ -6,7 +6,7 @@ Start here in a new session: read this file, then run the assistant-director ski
 
 The proposal: decomposing environments. Episode 01 ("Current state", `talks/01-promotion-windows/`) ends on the question *"How do we get changes to QA in smaller pieces, more often?"* and the close *"One door. Let's open more."* Episode 02 answers it.
 
-- The proposal itself: [Decomposing environments: the proposal](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg) (a Claude doc). Read it first; it is the source of truth for the content.
+- The proposal itself: `proposal.md` in this folder, exported from the Claude doc [Decomposing environments: the proposal](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg). Read it first; it is the source of truth for the content. If the doc changes, re-export it here.
 - Main points from it: no choice of tests (green means merge); small CIs per group or domain instead of one door; aggregate back into one full manifest before QA; the continuous delivery contract stays intact. The main sell: fewer competitors at each door, so the system rewards pushing small changes. The differ is a separate enhancement, not part of this episode.
 - Opening idea already agreed: the one big door from episode 01 splits into smaller doors, on the same scene, so it reads as the same picture changing.
 
@@ -16,7 +16,7 @@ The proposal: decomposing environments. Episode 01 ("Current state", `talks/01-p
 2. Episode 02 · decomposition (this one): the unit shrinks to a domain or group.
 3. Episode 03 · PR sandboxes on a shared baseline: the unit shrinks to one PR. Still a vision; it needs the PoC first (`pr-sandboxes-poc`).
 4. Later · local development against the shared baseline (Telepresence or mirrord), after the sandbox PoC.
-- The release journey ([doc](https://claude.ai/artifact/HbGm5CwzAPB7b2bVUh4EqN)) is a side episode, not in this line.
+- The release journey (`talks/side-release-journey/release-journey.md`, exported from its [doc](https://claude.ai/artifact/HbGm5CwzAPB7b2bVUh4EqN)) is a side episode, not in this line.
 
 ## Read before writing
 
