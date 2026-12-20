@@ -1,6 +1,8 @@
 # Episode 02 · handoff
 
-Start here in a new session: read this file, then run the assistant-director skill from stage 1 (Story) for episode 02.
+Start here in a new session: read this file, then run the assistant-director skill (`~/projects/assistant-director/skills/assistant-director/SKILL.md`) from stage 1 (Story) for episode 02.
+
+**Slides first.** Skip the skill's stage 3 (Draft): no `post.md` for this episode. Run Story → Screenplay → Cinematography → Wrap, as in episode 01; the speaker notes are the transcript. Files stay side by side in this folder: `talk.md`, `slides.md`, `public/`.
 
 ## What episode 02 is
 
@@ -23,7 +25,8 @@ The proposal: decomposing environments. Episode 01 ("Current state", `talks/01-p
 - `talks/01-promotion-windows/talk.md`: episode 01's brief, the director's raw thinking, and the workflow facts. Reuse the facts, don't re-ask them.
 - `talks/01-promotion-windows/slides.md`: the finished deck, as the model for tone, kickers, notes and layouts.
 - `LANGUAGE.md`: the shared vocabulary (episode, chapter, clip; continuous delivery, deliberate deployment; intent, certified).
-- kolam `packages/slidev-theme/`: `INDEX.md`, `AUTHORING.md`, and the skill at `skills/assistant-director/`.
+- kolam `packages/slidev-theme/`: `INDEX.md`, `AUTHORING.md`, `example.md` (the slide menu and rules).
+- The skill: `~/projects/assistant-director/skills/assistant-director/` (`SKILL.md` and one reference per stage). It moved out of kolam on 20 Dec.
 
 ## Facts already settled (from episode 01)
 

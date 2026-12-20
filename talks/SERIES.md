@@ -12,7 +12,9 @@ One story across episodes: **the unit of promotion keeps shrinking**, so changes
 
 Order matters for 01 to 04: each episode opens on the picture the previous one ended on. The release journey is a lateral improvement, so it can go anywhere after 01.
 
-To start any episode in a new session: connect the `pe-visual-kit` and `projects` folders, then say "read `talks/<folder>/HANDOFF.md` and start episode <NN>". Every handoff assumes the assistant-director skill in kolam (`packages/slidev-theme/skills/assistant-director/`), starting at stage 1.
+To start any episode in a new session: connect the `pe-visual-kit`, `kolam` and `assistant-director` folders (all under `~/projects`), then say "read `talks/<folder>/HANDOFF.md` and start episode <NN>". Every handoff assumes the assistant-director skill, now its own repo (`~/projects/assistant-director/skills/assistant-director/`), starting at stage 1. kolam supplies the look (`packages/slidev-theme/`: `INDEX.md`, `AUTHORING.md`).
+
+Slides first, for this series. The skill is post first (Story → Screenplay → Draft → Cinematography → Wrap), but these episodes skip stage 3, Draft: Story → Screenplay → Cinematography → Wrap, with the speaker notes as the transcript. A post can be cut from a finished deck later, in the Writing project.
 
 Shared for all episodes:
 - Episode 01's `talk.md` holds the settled workflow facts; `02-decomposing-environments/HANDOFF.md` lists them, plus how the director works and the conventions that bit us.
