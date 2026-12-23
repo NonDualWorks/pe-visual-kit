@@ -125,6 +125,7 @@ Fetch knows what, not how (the deep option of the two designed). Given environme
 Every verb reads it: it turns names into places. Found by `--config`, else by walking up from the current folder, as git does; it lives at the root of the repo that holds the indexes, so in Concourse it arrives with that clone. The shared file is committed and reviewed, like the test map; a user file can only add local settings (such as the cache folder), never change sources.
 
 ```yaml
+# manifold.yaml, at the root of the manifests repo
 version: 1                 # the config format; bumped only on a breaking change
 requires: ">= 1.4.3"      # the oldest manifold binary that understands this file
 
@@ -133,28 +134,26 @@ defaults:
   workspace: acme
   token_env: BITBUCKET_TOKEN
 
-sources:                   # one source = one Git repo of indexes
-  manifests: { repo: manifests }
+sources:                   # one source = one Git repo
+  manifests: { repo: manifests }   # this repo: ci/, environments/, plans/
 
-groups:                    # names used in index pointers; each names its source
-  platform: { source: manifests }
-  payments: { source: manifests }
+ci:                        # sync points; files at ci/<name>/index.yaml
+  platform: {}             # on the command line: platform-ci
+  payments: {}             # payments-ci; versions are tags payments-ci/<tag>
 
-environments:              # source, branch (default: the repo's default branch), index (default: index.yaml)
-  payments-env3: { source: manifests, index: payments/env3.yaml }
-  payments-ci:   { source: manifests, index: payments/ci.yaml }
-  platform-ci:   { source: manifests, index: platform/ci.yaml }
-  qa:            { source: manifests, index: qa.yaml }
-  staging:       { source: manifests, index: staging.yaml }
+environments:              # places that run; files at environments/<name>/
+  payments-env3: {}        # a build environment: index.yaml (working index)
+  qa: {}                   # deploy-only: intent.yaml and certified.yaml
+  staging: {}
 
-platform_from: qa          # the environment whose certified platform tag ready checks against
+platform_from: qa          # whose certified platform tag ready checks against
 
-services:                  # code repos; convention: the repo is named like the service, in the default workspace
+services:                  # code repos; convention: repo named like the service, in the default workspace
   invoicing: { repo: invoicing-svc }
   billing:   { repo: billing, workspace: acme-old, token_env: OLD_BITBUCKET_TOKEN }
 ```
 
-- **Layout is the repos’ choice, not the tool’s.** An environment can differ by branch or by index file; one repo for everything or one per group both work.
+- **Paths follow the manifests repo layout by convention.** An entry lists nothing unless it differs: \`path\`, \`branch\` or \`source\` can override the convention, for example a CI index kept in another repo.
 - **Defaults are manifold’s own rule**, applied in code after loading, not YAML anchors or merge keys. Any entry takes the same fields and fills the rest from `defaults`.
 - **Services follow a convention**: only exceptions are listed, so 100 services may need three lines. If a repo is not found, manifold fails loudly; `manifold config` prints every applied default, so the hidden rules are visible.
 - **Strict parsing:** unknown fields are rejected, so a typo like `toke_env` fails at once, with a hint to upgrade manifold if the key may be newer than the binary.
