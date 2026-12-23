@@ -1,51 +1,31 @@
-# Slide 9/10 picture (pe-draw). Split from the earlier funnel-channels scene.
-title: 'Flow, not batches: today'
+# Slide 9 picture (pe-draw): today, every environment fans in to one door.
+title: "Flow, not batches: today"
 layout: column
 nodes:
-- id: col-funnel
-  is: Layout.Column
-  label: today
-  header: strong
-  zone: tint
-  layout: row
-  contains:
-  - id: envs-all
+  - id: col-today
     is: Layout.Column
+    label: today
+    header: strong
+    zone: tint
     layout: row
+    align: center
+    gap: 220
     contains:
-    - id: a1
-      is: Places.Env
-      view: compact
-      label: p1
-      owner: platform
-    - id: a2
-      is: Places.Env
-      view: compact
-      label: p2
-      owner: platform
-    - id: a3
-      is: Places.Env
-      view: compact
-      label: pay-1
-      owner: app
-    - id: a4
-      is: Places.Env
-      view: compact
-      label: pay-2
-      owner: app
-    - id: a5
-      is: Places.Env
-      view: compact
-      label: pay-3
-      owner: app
-    - id: a6
-      is: Places.Env
-      view: compact
-      label: cat-1
-      owner: app
-  - id: one-door
-    is: Bespoke.Door
-    state: open
-    left: 0.3
-    label: one door
-    note: six compete
+      - id: envs-all
+        is: Layout.Column
+        layout: column
+        contains:
+          - { id: a1, is: Places.Env, view: compact, label: p1, owner: platform }
+          - { id: a2, is: Places.Env, view: compact, label: p2, owner: platform }
+          - { id: a3, is: Places.Env, view: compact, label: pay-1, owner: app }
+          - { id: a4, is: Places.Env, view: compact, label: pay-2, owner: app }
+          - { id: a5, is: Places.Env, view: compact, label: pay-3, owner: app }
+          - { id: a6, is: Places.Env, view: compact, label: cat-1, owner: app }
+      - { id: one-door, is: Bespoke.Door, state: open, left: 0.3, label: "one door", note: "six compete" }
+links:
+  - { from: a1, to: one-door, kind: promote, label: null }
+  - { from: a2, to: one-door, kind: promote, label: null }
+  - { from: a3, to: one-door, kind: promote, label: null }
+  - { from: a4, to: one-door, kind: promote, label: null }
+  - { from: a5, to: one-door, kind: promote, label: null }
+  - { from: a6, to: one-door, kind: promote, label: null }

@@ -1,4 +1,4 @@
-# Slide 9/10 picture (pe-draw). Split from the earlier funnel-channels scene.
+# Slide 10 picture (pe-draw): tomorrow, each domain fans in to its own door.
 title: 'Flow, not batches: tomorrow'
 layout: column
 nodes:
@@ -34,6 +34,8 @@ nodes:
       left: 0.8
       label: door
       note: two compete
+    align: center
+    gap: 160
   - id: ch-payments
     is: Layout.Column
     label: payments
@@ -64,6 +66,8 @@ nodes:
       left: 0.8
       label: door
       note: three compete
+    align: center
+    gap: 160
   - id: ch-catalog
     is: Layout.Column
     label: catalog
@@ -74,3 +78,24 @@ nodes:
       view: compact
       label: cat-1
       owner: app
+links:
+- from: b1
+  to: door-p
+  kind: promote
+  label: null
+- from: b2
+  to: door-p
+  kind: promote
+  label: null
+- from: b3
+  to: door-pay
+  kind: promote
+  label: null
+- from: b4
+  to: door-pay
+  kind: promote
+  label: null
+- from: b5
+  to: door-pay
+  kind: promote
+  label: null

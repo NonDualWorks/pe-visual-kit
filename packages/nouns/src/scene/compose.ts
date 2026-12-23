@@ -7,13 +7,13 @@
 import * as k from "../kit/index.js";
 import { partById, LINK_KINDS, Opts } from "./catalog.js";
 
-export type SceneNode = { id?: string; is: string; label?: string; layout?: "row" | "column"; contains?: SceneNode[] } & Opts;
+export type SceneNode = { id?: string; is: string; label?: string; layout?: "row" | "column"; align?: "start" | "center"; gap?: number; contains?: SceneNode[] } & Opts;
 export type SceneLink = { from: string; to: string; kind?: string; label?: string | null; path?: "straight" | "elbow" };
 export type Scene = { title?: string; layout?: "row" | "column"; nodes: SceneNode[]; links?: SceneLink[] };
 export type Report = { missing: { id: string; is: string }[]; warnings: string[] };
 
 const PAD_X = 40, PAD_TOP = 64, PAD_BOTTOM = 40, GAP = 48, TOP_GAP = 160;
-const RESERVED = new Set(["id", "is", "label", "layout", "contains"]);
+const RESERVED = new Set(["id", "is", "label", "layout", "align", "gap", "contains"]);
 
 type Box = { x: number; y: number; w: number; h: number; main: k.El };
 type Laid = { w: number; h: number; draw: (x: number, y: number) => k.El[] };
@@ -62,7 +62,7 @@ export function compose(scene: Scene, s: k.Style): { elements: k.El[]; report: R
 
     const inside: Within = n.id ? [...parents, { name: n.id, kit: part.id }] : parents;
     const kids = (n.contains ?? []).map((c) => measure(c, inside));
-    const inner = row(kids, n.layout ?? "row", 0, 0, GAP);
+    const inner = row(kids, n.layout ?? "row", 0, 0, n.gap ?? GAP, n.align);
     const [minW, minH] = (typeof part.min === "function" ? part.min(o) : part.min) ?? [300, 180];
     const [padX, padTop, padBottom] = (typeof part.pad === "function" ? part.pad(o, label ?? "") : part.pad) ?? [PAD_X, PAD_TOP, PAD_BOTTOM];
     const w = Math.max(minW, inner.w + 2 * padX), h = Math.max(minH, inner.h + padTop + padBottom);
@@ -76,8 +76,9 @@ export function compose(scene: Scene, s: k.Style): { elements: k.El[]; report: R
     };
   }
 
-  // Lay out siblings in a row or column, top- or left-aligned.
-  function row(items: Laid[], dir: "row" | "column", _x: number, _y: number, gap: number): Laid {
+  // Lay out siblings in a row or column, top- or left-aligned; `align: center` centres them across
+  // the row (a door beside a column of environments sits at its middle, so arrows fan in).
+  function row(items: Laid[], dir: "row" | "column", _x: number, _y: number, gap: number, align: "start" | "center" = "start"): Laid {
     if (!items.length) return { w: 0, h: 0, draw: () => [] };
     const w = dir === "row" ? items.reduce((a, i) => a + i.w, 0) + gap * (items.length - 1) : Math.max(...items.map((i) => i.w));
     const h = dir === "row" ? Math.max(...items.map((i) => i.h)) : items.reduce((a, i) => a + i.h, 0) + gap * (items.length - 1);
@@ -87,7 +88,9 @@ export function compose(scene: Scene, s: k.Style): { elements: k.El[]; report: R
         const out: k.El[] = [];
         let cx = x, cy = y;
         for (const i of items) {
-          out.push(...i.draw(cx, cy));
+          const ax = align === "center" && dir === "column" ? (w - i.w) / 2 : 0;
+          const ay = align === "center" && dir === "row" ? (h - i.h) / 2 : 0;
+          out.push(...i.draw(cx + ax, cy + ay));
           if (dir === "row") cx += i.w + gap; else cy += i.h + gap;
         }
         return out;
