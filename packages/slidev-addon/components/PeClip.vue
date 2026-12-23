@@ -34,8 +34,22 @@ const { $clicks } = useSlideContext();
 let result: ClipResult | null = null;
 let offset = 0;   // beats skipped before `from`: click n plays the clip's beat offset + n
 
+// Slidev mounts slides ahead of time, hidden. A hidden SVG measures as zero (getBBox), and the
+// clip's focus and framing are worked out from those measurements, so a clip built then shows nothing.
+// Wait until the stage is actually on screen with a size before building.
+function whenVisible(el: HTMLElement): Promise<void> {
+  if (el.offsetWidth > 0 && el.offsetHeight > 0) return Promise.resolve();
+  return new Promise((done) => {
+    const watcher = new ResizeObserver(() => {
+      if (el.offsetWidth > 0 && el.offsetHeight > 0) { watcher.disconnect(); done(); }
+    });
+    watcher.observe(el);
+  });
+}
+
 onMounted(async () => {
   const svg = await loadPicture(props.picture, stage.value!);
+  await whenVisible(stage.value!);
   result = props.clip.build(svg, { captions: captions.value });
   checkClip(result);
   if (props.from) {
