@@ -1,0 +1,105 @@
+# Standard environments, composable manifests: the "after" picture (see story.md).
+# No motion here. Columns run left to right:
+#   build and deploy (tinted zone, one lane per CI) | the shared platform (mesh) | Manifold | deploy only (tinted zone)
+# Each lane: its environments | its small door | its CI. A lane with one environment has no door and no CI.
+title: Standard environments, composable manifests
+layout: column
+nodes:
+  - id: landscape
+    is: Layout.Column
+    layout: row
+    contains:
+      - id: zone-build
+        is: Layout.Column
+        label: "build and deploy"
+        header: strong
+        zone: tint
+        layout: column
+        contains:
+          - id: lane-platform
+            is: Layout.Column
+            label: platform
+            layout: row
+            contains:
+              - id: envs-platform
+                is: Layout.Column
+                layout: column
+                contains:
+                  - { id: p1, is: Places.Env, view: compact, label: p1, tag: "gateway, identity", owner: platform }
+                  - { id: p2, is: Places.Env, view: compact, label: p2, tag: "messaging", owner: platform }
+              - { id: door-platform, is: Bespoke.Door, state: open, left: 0.6, label: "window", note: "two compete" }
+              - { id: platform-ci, is: Places.Env, view: compact, label: platform CI, tag: "sync point", owner: platform }
+              - { id: idx-platform, is: Artifacts.Manifest, label: "index · platform", owner: platform }
+          - id: lane-payments
+            is: Layout.Column
+            label: payments
+            layout: row
+            contains:
+              - id: envs-payments
+                is: Layout.Column
+                layout: column
+                contains:
+                  - { id: pay1, is: Places.Env, view: compact, label: pay-1, tag: "checkout", owner: app }
+                  - { id: pay2, is: Places.Env, view: compact, label: pay-2, tag: "invoicing", owner: app }
+                  - { id: pay3, is: Places.Env, view: compact, label: pay-3, tag: "checkout", owner: app }
+              - { id: door-payments, is: Bespoke.Door, state: open, left: 0.8, label: "window", note: "three compete" }
+              - { id: payments-ci, is: Places.Env, view: compact, label: payments CI, tag: "sync point", owner: app }
+              - { id: idx-payments, is: Artifacts.Manifest, label: "index · payments", owner: app }
+          - id: lane-catalog
+            is: Layout.Column
+            label: "catalog · one environment, no CI"
+            layout: row
+            contains:
+              - { id: cat1, is: Places.Env, view: compact, label: cat-1, tag: "catalog, search", owner: app }
+              - { id: idx-catalog, is: Artifacts.Manifest, label: "index · catalog", owner: app }
+          - id: lane-shared
+            is: Layout.Column
+            label: "the shared platform"
+            layout: row
+            contains:
+              - id: mesh
+                is: Network.Mesh
+                label: "the mesh"
+                contains:
+                  - { id: platform-svcs, is: Workloads.Group, view: collapsed, label: "platform services", owner: platform }
+      - id: col-resolve
+        is: Layout.Column
+        label: "resolve"
+        layout: column
+        contains:
+          - { id: manifold, is: Generic.Box, label: Manifold }
+          - { id: manifest, is: Artifacts.Manifest, label: "manifest · qa" }
+      - id: zone-deploy
+        is: Layout.Column
+        label: "deploy only"
+        header: strong
+        zone: tint
+        layout: row
+        contains:
+          - { id: col-qa, is: Layout.Column, layout: column, contains: [ { id: qa, is: Places.Env, view: compact, label: QA, certified: "#7" } ] }
+          - id: col-staging
+            is: Layout.Column
+            layout: column
+            contains:
+              - { id: perf, is: Places.Env, view: compact, label: perf, tag: "tag #6" }
+              - { id: dbschema, is: Places.Env, view: compact, label: DB schema, tag: "compatibility" }
+              - { id: staging, is: Places.Env, view: compact, label: staging, tag: "tag #5" }
+          - { id: col-uat, is: Layout.Column, layout: column, contains: [ { id: uat, is: Places.Env, view: compact, label: UAT, tag: "tag #4" } ] }
+          - { id: col-prod, is: Layout.Column, layout: column, contains: [ { id: prod, is: Places.Env, view: compact, label: prod, tag: "tag #3" } ] }
+links:
+  - { from: door-platform, to: platform-ci, kind: promote, label: null }
+  - { from: door-payments, to: payments-ci, kind: promote, label: null }
+  - { from: cat1, to: mesh, kind: request, label: "app environments call the platform" }
+  - { from: platform-ci, to: idx-platform, kind: push, label: null }
+  - { from: payments-ci, to: idx-payments, kind: push, label: null }
+  - { from: cat1, to: idx-catalog, kind: push, label: null }
+  - { from: idx-platform, to: manifold, kind: promote, label: null }
+  - { from: idx-payments, to: manifold, kind: promote, label: null }
+  - { from: idx-catalog, to: manifold, kind: promote, label: null }
+  - { from: manifold, to: manifest, kind: promote, label: null }
+  - { from: manifest, to: qa, kind: promote, label: null }
+  - { from: qa, to: perf, kind: promote, label: null }
+  - { from: qa, to: dbschema, kind: promote, label: null }
+  - { from: qa, to: staging, kind: promote, label: null }
+  - { from: staging, to: uat, kind: promote, label: null }
+  - { from: uat, to: prod, kind: promote, label: null }
