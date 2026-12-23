@@ -1,0 +1,51 @@
+# Slide 9/10 picture (pe-draw). Split from the earlier funnel-channels scene.
+title: 'Flow, not batches: today'
+layout: column
+nodes:
+- id: col-funnel
+  is: Layout.Column
+  label: today
+  header: strong
+  zone: tint
+  layout: row
+  contains:
+  - id: envs-all
+    is: Layout.Column
+    layout: row
+    contains:
+    - id: a1
+      is: Places.Env
+      view: compact
+      label: p1
+      owner: platform
+    - id: a2
+      is: Places.Env
+      view: compact
+      label: p2
+      owner: platform
+    - id: a3
+      is: Places.Env
+      view: compact
+      label: pay-1
+      owner: app
+    - id: a4
+      is: Places.Env
+      view: compact
+      label: pay-2
+      owner: app
+    - id: a5
+      is: Places.Env
+      view: compact
+      label: pay-3
+      owner: app
+    - id: a6
+      is: Places.Env
+      view: compact
+      label: cat-1
+      owner: app
+  - id: one-door
+    is: Bespoke.Door
+    state: open
+    left: 0.3
+    label: one door
+    note: six compete

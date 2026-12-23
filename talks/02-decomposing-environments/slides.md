@@ -163,21 +163,37 @@ And on the right, nothing changed. QA, staging, UAT, prod, exactly as today.
 ---
 layout: figure
 kicker: 02 · After
-figure: /images/funnel-channels.svg
-alt: "Today, six environments share one door. Tomorrow, platform has a door for two, payments a door for three, and catalog needs none."
-caption: "one funnel · many channels"
+figure: /images/flow-today.svg
+alt: "Today: six environments, platform, payments and catalog alike, all compete for one door."
+caption: "today · one door, six compete"
 ---
 
-# From one funnel to many channels
+# Flow, not batches
 
-<!-- picture: scenes/funnel-channels.yaml (pe-draw). Animation later: the one door splits into the channel doors. -->
+<!-- picture: scenes/flow-today.yaml (pe-draw). Animation later: the one door splits into the channel doors. -->
 
 <!--
 Think of it as water.
 
-Today, everything pours into one funnel. The neck is narrow, so the water backs up and waits.
+Today, everything pours into one funnel. Six environments, one door. The neck is narrow, so the water backs up and waits.
+-->
 
-Tomorrow, it runs in many channels, side by side, like the lanes in the picture. Each one carries a little, all the time.
+---
+layout: figure
+kicker: 02 · After
+figure: /images/flow-tomorrow.svg
+alt: "Tomorrow: platform has a door for two, payments a door for three, and catalog needs none."
+caption: "tomorrow · a door per domain"
+---
+
+# Flow, not batches
+
+<!-- picture: scenes/flow-tomorrow.yaml (pe-draw). -->
+
+<!--
+Tomorrow, it runs in many channels, side by side, like the lanes in the picture. A door for platform, a door for payments. Catalog needs none.
+
+Each one carries a little, all the time.
 
 The flow never stops. That's the point: continuous, not in batches.
 -->

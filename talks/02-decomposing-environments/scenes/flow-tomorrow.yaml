@@ -1,0 +1,76 @@
+# Slide 9/10 picture (pe-draw). Split from the earlier funnel-channels scene.
+title: 'Flow, not batches: tomorrow'
+layout: column
+nodes:
+- id: col-channels
+  is: Layout.Column
+  label: tomorrow
+  header: strong
+  zone: tint
+  layout: row
+  contains:
+  - id: ch-platform
+    is: Layout.Column
+    label: platform
+    layout: row
+    contains:
+    - id: ch-platform-envs
+      is: Layout.Column
+      layout: column
+      contains:
+      - id: b1
+        is: Places.Env
+        view: compact
+        label: p1
+        owner: platform
+      - id: b2
+        is: Places.Env
+        view: compact
+        label: p2
+        owner: platform
+    - id: door-p
+      is: Bespoke.Door
+      state: open
+      left: 0.8
+      label: door
+      note: two compete
+  - id: ch-payments
+    is: Layout.Column
+    label: payments
+    layout: row
+    contains:
+    - id: ch-payments-envs
+      is: Layout.Column
+      layout: column
+      contains:
+      - id: b3
+        is: Places.Env
+        view: compact
+        label: pay-1
+        owner: app
+      - id: b4
+        is: Places.Env
+        view: compact
+        label: pay-2
+        owner: app
+      - id: b5
+        is: Places.Env
+        view: compact
+        label: pay-3
+        owner: app
+    - id: door-pay
+      is: Bespoke.Door
+      state: open
+      left: 0.8
+      label: door
+      note: three compete
+  - id: ch-catalog
+    is: Layout.Column
+    label: catalog
+    layout: row
+    contains:
+    - id: b6
+      is: Places.Env
+      view: compact
+      label: cat-1
+      owner: app

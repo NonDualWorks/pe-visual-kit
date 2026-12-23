@@ -91,10 +91,10 @@ How we will know it worked: today versus tomorrow, in numbers. The numbers are t
 24. end: take-away: fewer competitors at each door, so less waiting, and small changes flow all the time
 
 ## Progress
-Content locked (director, 2026-12-23): all 31 slides' words and notes approved. Remaining before episode 02 is locked down: the real pictures and animations.
+Content locked (director, 2026-12-23): all 32 slides (slide 9 later split in two)' words and notes approved. Remaining before episode 02 is locked down: the real pictures and animations.
 1. ~~Clip 02 motion~~ done: clip.ts plays the nine beats with reveal, hide, state and focus (the `view` verb can replace them later). PeClip on slide 8 (`from="doors"`) and slide 18 (`from="resolve"`), one click each.
-2. ~~Slide 9 picture~~ done: scenes/funnel-channels.yaml → public/images/funnel-channels.svg. Animation later: the one door splits into the channel doors.
+2. ~~Slide 9 picture~~ done: "Flow, not batches", split over slides 9 and 10 (scenes/flow-today.yaml, flow-tomorrow.yaml). Animation later: the one door splits into the channel doors.
 3. ~~Tidy clip 02's scene~~ done: with the manifests given lines, the catalog and payments arrows now meet at Manifold rather than crossing a part.
-4. ~~Wrap~~ done (2026-12-23): kolam-timing gives 11:15 over five chapters; all 31 slides rendered and reviewed; `talk:02:export` builds both clip players (export/ is not committed).
+4. ~~Wrap~~ done (2026-12-23): kolam-timing gives 11:22 over five chapters; all 32 slides (slide 9 later split in two) rendered and reviewed; `talk:02:export` builds both clip players (export/ is not committed).
 Episode 02 locked. Later: slide 9's animation (the one door splits into the channel doors), and the `view` verb.
 Deferred: observability (observability-notes.md).
