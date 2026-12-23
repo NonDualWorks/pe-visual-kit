@@ -4,7 +4,7 @@
 
 Dec 22, 2026 · @Phanidhar Kandala
 
-Manifold is one Go CLI with four verbs: fetch, resolve, diff and ready. It resolves indexes into manifests for the proposal [Decomposing environments](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg), designed on 22 Dec 2026 and kept here for implementation.
+Manifold is one Go CLI with six verbs: fetch, ready, resolve, diff, plan and explain. It resolves indexes into manifests for the proposal [Decomposing environments](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg), designed on 22 Dec 2026 and kept here for implementation.
 
 ## Where it sits
 
@@ -60,9 +60,11 @@ One noun, verbs under it, as with git and kubectl; written in Go (Cobra), one sm
 | Command | Input | Output | Network |
 | --- | --- | --- | --- |
 | `manifold fetch <env>...` | any number of environment names | their repos on disk, full history, each repo cloned once | yes: the only verb that goes online |
+| `manifold ready <env> --to <destination>` | the environment, its destination, code repos with full history | ready or not, and exactly why | no |
 | `manifold resolve <env>` | an environment’s index and the indexes it points at | the full manifest, on stdout | no |
 | `manifold diff <env> --to <env>` | the source, and the destination it would land in | what the destination would receive: added, removed, updated | no |
-| `manifold ready <env> --to <destination>` | the environment, its destination, code repos with full history | ready or not, and exactly why | no |
+| `manifold plan <env> --to <env>` | the intent: source, destination, mode, reason | a plan file: exactly what CD will do | no |
+| `manifold explain <env> --to <env>` | the same pair, plus code repos | per moving service, the commits and ticket keys between the two versions | no |
 | `manifold config` | the config files | the config with every default applied | no |
 | `manifold version` |  | the binary’s version and the highest config version it reads | no |
 
@@ -83,6 +85,29 @@ manifold ready payments-env3 --to payments-ci && promote   # a no stops the prom
 manifold resolve qa > out/manifest.yaml                    # hand CD the one full manifest
 manifold diff qa --to staging > out/impact.txt             # the release manager's impact report
 ```
+
+## Plan and explain
+
+Diff is for looking; a plan is a thing you commit to. As with `terraform plan`, the intent goes in (source, destination, mode, reason) and the impact comes out as a plan file. A human approves that exact file, or an automated job takes it straight away, and CD applies it with nothing recomputed. Manifold never applies anything: it decides, and CD (or manif) acts.
+
+```sh
+manifold plan qa --to staging                                    # diff mode: only what changed
+manifold plan qa --to staging --all --reason "rotated DB secret"  # every service
+manifold plan qa --to staging --only checkout --reason "emergency fix"
+manifold explain qa --to staging                                 # why each service moves
+```
+
+- **Modes:** diff is the default; `--all` lists every service, changed or not; `--only` and `--except` name a set. `--all`, `--only` and `--except` require `--reason`, which goes into the plan and into CD’s log; the diff is its own reason.
+- **The plan pins what was approved.** If QA moves between approval and deploy, CD still deploys only the approved plan. This closes the staleness gap.
+- **Two levels.** Diff and plan stop at the service: checkout moves from 7 to 9, invoicing is removed. Explain goes inside the service: the commits between the two versions and the ticket keys in their messages (a convention: every commit message carries its ticket key). Only explain needs the code repos.
+
+The same plan serves three journeys; only the approval differs:
+
+| Who | Runs | Approval |
+| --- | --- | --- |
+| Release manager | plan, then approves the plan file | a person |
+| Scheduled job (for example, every morning QA’s latest to staging) | plan, then CD applies at once | none |
+| SRE or DevOps engineer on a laptop | plan or diff as a dry run, to troubleshoot | nothing is deployed |
 
 ## Fetch
 
@@ -196,6 +221,19 @@ Valid reasons to redeploy when no code changed: a rotated secret or credential; 
 To take from manif into Manifold: the verb records the intent; `--only` and `--except` rather than include or exclude; `--reason`, required on edges that need it; validation that warns rather than fails when a flag has no effect.
 
 Open: one diff core shared by both, as a Go package; whether the two stay separate CLIs or become one; and one syntax for source and target (`qa→stg` in manif, `--to` in Manifold). The names manif and Manifold are close enough to confuse.
+
+## Future vision: two journeys
+
+**The release manager (Pier).** A UI on top of Manifold, for exploring before deciding:
+
+1. **Explore:** pick several environments side by side and see which services run where, at which versions (resolve on each).
+2. **What if:** pick an intent, such as QA’s index from an hour ago onto staging, and see the plan: which services move, which are removed.
+3. **Why:** for each moving service, the stories and bugs it carries (explain), so the release manager can check that everything promised to a client is in, without asking any team.
+4. **Approve:** the plan file is pinned, and CD applies exactly that.
+
+**The product owner.** Never opens Pier. They watch their work order (Jira or Linear) and it tells them where their change is, like a parcel tracker: “now in staging”. No one has to be asked.
+
+This is one process, outside Manifold: after a successful deploy, the pipeline runs its terminal operations, any number of them, such as updating each work order the plan’s explain listed, or posting to Slack. Manifold’s part is only to make the list of tickets available.
 
 ## Later, not now
 
