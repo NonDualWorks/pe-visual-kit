@@ -15,6 +15,7 @@ Domain terms (manifest, overlay, release, feature env, …) are defined in the r
 | **intent, certified** | two facets of an environment, never states of a manifest. Intent: the tag on its way in. Certified: the last tag deployed and passed there. Promotion always reads the source env's certified tag, so it never waits for a deploy in progress | `Places.Env` with `intent: "#8"`, `certified: "#5"`: "certified #5 · deploying #8" |
 | **continuous delivery, deliberate deployment** | every certified manifest is releasable (continuous delivery); deploying it is a human decision (not continuous deployment). A jump from #5 to #8 shows #6 and #7 were skipped on purpose | the gap between an env's tags |
 | **hotfix env** (`hf1`) | a build env kept synced to prod's tag after every successful prod deploy; a fix built there goes straight to prod | an env card, `kind: hotfix`, at the bottom of the build column; its lane runs under QA, staging, UAT into prod |
+| **manifest composer** | the component (codified) that composes the small manifests, platform and each domain's, into the one full manifest before QA, so CD still receives one manifest and one tag. Working name | a `Generic.Box` labelled "manifest composer" until its form is known (episode 02, clip 02) |
 | **back-port** | the hotfix change applied to main too, so the next release doesn't overwrite it. It goes through a feature env and the door like any other change | a dashed link from `hf1` to a feature env |
 
 ## Naming nouns

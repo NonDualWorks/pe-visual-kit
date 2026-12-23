@@ -1,0 +1,19 @@
+{
+  "name": "pe-talk-02-decomposing-environments",
+  "private": true,
+  "type": "module",
+  "description": "Decomposing environments: the proposal. The kolam deck for episode 02, recorded as one video with chapters.",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base ./",
+    "export": "slidev export",
+    "timing": "kolam-timing slides.md"
+  },
+  "dependencies": {
+    "slidev-theme-kolam": "file:../../../kolam/packages/slidev-theme",
+    "@nondualworks/slidev-addon-pe-clips": "*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0"
+  }
+}
