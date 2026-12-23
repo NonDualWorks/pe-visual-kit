@@ -23,9 +23,13 @@
     "clip:01:draw": "npm run draw -w pe-clip-01-promotion-windows",
     "clip:01:slides": "npm run dev -w pe-talk-clips-demo",
     "clip:01:music": "npm run dev -w pe-clip-01-promotion-windows-music",
+    "clip:02:web": "npm run dev -w pe-clip-02-composable-manifests",
+    "clip:02:build": "npm run build -w pe-clip-02-composable-manifests",
+    "clip:02:draw": "npm run draw -w pe-clip-02-composable-manifests",
     "talk:01": "npm run dev -w pe-talk-01-promotion-windows",
     "talk:01:export": "node scripts/export-talk.mjs talks/01-promotion-windows",
-    "talk:02": "npm run dev -w pe-talk-02-decomposing-environments"
+    "talk:02": "npm run dev -w pe-talk-02-decomposing-environments",
+    "talk:02:export": "node scripts/export-talk.mjs talks/02-decomposing-environments"
   },
   "devDependencies": {
     "vitest": "^3.2.0",

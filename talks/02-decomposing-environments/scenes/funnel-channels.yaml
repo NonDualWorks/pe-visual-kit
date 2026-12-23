@@ -1,0 +1,61 @@
+# Slide 9: one funnel becomes many channels (the director's water picture, drawn as clip 02's lanes).
+title: One funnel, many channels
+layout: column
+nodes:
+  - id: col-funnel
+    is: Layout.Column
+    label: "today · one funnel"
+    header: strong
+    zone: tint
+    layout: row
+    contains:
+      - id: envs-all
+        is: Layout.Column
+        layout: row
+        contains:
+          - { id: a1, is: Places.Env, view: compact, label: p1, owner: platform }
+          - { id: a2, is: Places.Env, view: compact, label: p2, owner: platform }
+          - { id: a3, is: Places.Env, view: compact, label: pay-1, owner: app }
+          - { id: a4, is: Places.Env, view: compact, label: pay-2, owner: app }
+          - { id: a5, is: Places.Env, view: compact, label: pay-3, owner: app }
+          - { id: a6, is: Places.Env, view: compact, label: cat-1, owner: app }
+      - { id: one-door, is: Bespoke.Door, state: open, left: 0.3, label: "one door", note: "six compete" }
+  - id: col-channels
+    is: Layout.Column
+    label: "tomorrow · many channels"
+    header: strong
+    zone: tint
+    layout: row
+    contains:
+      - id: ch-platform
+        is: Layout.Column
+        label: platform
+        layout: row
+        contains:
+          - id: ch-platform-envs
+            is: Layout.Column
+            layout: column
+            contains:
+              - { id: b1, is: Places.Env, view: compact, label: p1, owner: platform }
+              - { id: b2, is: Places.Env, view: compact, label: p2, owner: platform }
+          - { id: door-p, is: Bespoke.Door, state: open, left: 0.8, label: "door", note: "two compete" }
+      - id: ch-payments
+        is: Layout.Column
+        label: payments
+        layout: row
+        contains:
+          - id: ch-payments-envs
+            is: Layout.Column
+            layout: column
+            contains:
+              - { id: b3, is: Places.Env, view: compact, label: pay-1, owner: app }
+              - { id: b4, is: Places.Env, view: compact, label: pay-2, owner: app }
+              - { id: b5, is: Places.Env, view: compact, label: pay-3, owner: app }
+          - { id: door-pay, is: Bespoke.Door, state: open, left: 0.8, label: "door", note: "three compete" }
+      - id: ch-catalog
+        is: Layout.Column
+        label: catalog
+        layout: row
+        contains:
+          - { id: b6, is: Places.Env, view: compact, label: cat-1, owner: app }
+# No arrows: the grouping and the door notes carry it (routing six arrows into one door read as noise).

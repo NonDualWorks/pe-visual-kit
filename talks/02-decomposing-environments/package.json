@@ -12,7 +12,8 @@
   "dependencies": {
     "slidev-theme-kolam": "file:../../../kolam/packages/slidev-theme",
     "@nondualworks/slidev-addon-pe-clips": "*",
-    "pe-clip-01-promotion-windows": "*"
+    "pe-clip-01-promotion-windows": "*",
+    "pe-clip-02-composable-manifests": "*"
   },
   "devDependencies": {
     "@slidev/cli": "53.0.0"

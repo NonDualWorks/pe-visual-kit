@@ -92,8 +92,8 @@ How we will know it worked: today versus tomorrow, in numbers. The numbers are t
 
 ## Progress
 Content locked (director, 2026-12-23): all 31 slides' words and notes approved. Remaining before episode 02 is locked down: the real pictures and animations.
-1. Clip 02 motion: the `view` verb in pe-verbs, then clip.ts for the nine beats in story.md; embed with PeClip on slide 8 (recap → many doors) and slide 18 (resolve).
-2. Slide 9 picture: one funnel becoming many channels, matching clip 02's lanes (animation later).
+1. ~~Clip 02 motion~~ done: clip.ts plays the nine beats with reveal, hide, state and focus (the `view` verb can replace them later). PeClip on slide 8 (`from="doors"`) and slide 18 (`from="resolve"`), one click each.
+2. ~~Slide 9 picture~~ done: scenes/funnel-channels.yaml → public/images/funnel-channels.svg. Animation later: the one door splits into the channel doors.
 3. Tidy clip 02's scene: the catalog arrow crossing the payments index.
 4. Wrap: timing, a final rendered review, `talk:02:export`.
 Deferred: observability (observability-notes.md).

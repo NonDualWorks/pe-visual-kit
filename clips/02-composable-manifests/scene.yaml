@@ -2,6 +2,7 @@
 # No motion here. Columns run left to right:
 #   build and deploy (tinted zone, one lane per CI) | Manifold | deploy only (tinted zone)
 # Each environment keeps its own platform copy, as today: no shared platform in this clip (that is episode 03).
+# Before the split (clip beats 1-2): the one door and the shared CI in col-one-door; hidden from beat 2 on.
 # Each lane: its environments | its small door | its CI. A lane with one environment has no door and no CI.
 title: Standard environments, composable manifests
 layout: column
@@ -30,7 +31,7 @@ nodes:
                   - { id: p2, is: Places.Env, view: compact, label: p2, tag: "messaging", owner: platform }
               - { id: door-platform, is: Bespoke.Door, state: open, left: 0.6, label: "window", note: "two compete" }
               - { id: platform-ci, is: Places.Env, view: compact, label: platform CI, tag: "sync point", owner: platform }
-              - { id: idx-platform, is: Artifacts.Manifest, label: "index · platform", owner: platform }
+              - { id: idx-platform, is: Artifacts.Manifest, label: "index · platform", lines: "gateway: 12-21.p1, identity: 12-19.p2", owner: platform }
           - id: lane-payments
             is: Layout.Column
             label: payments
@@ -45,21 +46,28 @@ nodes:
                   - { id: pay3, is: Places.Env, view: compact, label: pay-3, tag: "checkout", owner: app }
               - { id: door-payments, is: Bespoke.Door, state: open, left: 0.8, label: "window", note: "three compete" }
               - { id: payments-ci, is: Places.Env, view: compact, label: payments CI, tag: "sync point", owner: app }
-              - { id: idx-payments, is: Artifacts.Manifest, label: "index · payments", owner: app }
+              - { id: idx-payments, is: Artifacts.Manifest, label: "index · payments", lines: "checkout: 12-21.pay-1, platform: 12-21", owner: app }
           - id: lane-catalog
             is: Layout.Column
             label: "catalog · one environment, no CI"
             layout: row
             contains:
               - { id: cat1, is: Places.Env, view: compact, label: cat-1, tag: "catalog, search", owner: app }
-              - { id: idx-catalog, is: Artifacts.Manifest, label: "index · catalog", owner: app }
+              - { id: idx-catalog, is: Artifacts.Manifest, label: "index · catalog", lines: "catalog: 12-20.cat-1, platform: 12-21", owner: app }
+      - id: col-one-door
+        is: Layout.Column
+        label: "today"
+        layout: column
+        contains:
+          - { id: old-door, is: Bespoke.Door, state: open, left: 0.4, label: "promotion window", note: "everyone competes" }
+          - { id: old-ci, is: Places.Env, view: compact, label: CI, tag: "shared · one for all" }
       - id: col-resolve
         is: Layout.Column
         label: "resolve"
         layout: column
         contains:
           - { id: manifold, is: Automation.Platform, vendor: Manifold, label: resolve }
-          - { id: manifest, is: Artifacts.Manifest, label: "manifest · qa" }
+          - { id: manifest, is: Artifacts.Manifest, label: "manifest · qa", lines: "every service, one tag" }
       - id: zone-deploy
         is: Layout.Column
         label: "deploy only"
@@ -86,6 +94,8 @@ links:
   - { from: idx-platform, to: manifold, kind: promote, label: null }
   - { from: idx-payments, to: manifold, kind: promote, label: null }
   - { from: idx-catalog, to: manifold, kind: promote, label: null }
+  - { from: old-door, to: old-ci, kind: promote, label: null }
+  - { from: old-ci, to: qa, kind: promote, label: null }
   - { from: manifold, to: manifest, kind: promote, label: null }
   - { from: manifest, to: qa, kind: promote, label: null }
   - { from: qa, to: perf, kind: promote, label: null }

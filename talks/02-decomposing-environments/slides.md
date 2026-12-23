@@ -136,19 +136,22 @@ No mechanics yet. That's chapter three. First, the picture.
 -->
 
 ---
-layout: figure
-kicker: 02 · After
-caption: "Each CI has its own small door; a lane with one environment needs none."
-figure: /images/clip02-after.svg
-alt: "The build zone split into three lanes: platform with two environments, a small window and platform CI; payments with three environments, a small window and payments CI; catalog with one environment and no CI. Each lane ends in its index. The indexes flow into Manifold, which produces one manifest for QA. Manifold is drawn as an application. The deploy-only zone, QA to prod, is unchanged."
+clicks: 1
 ---
 
-# One door becomes many
+<!-- clip 02 from its "doors" beat: the one door and the shared CI fade; a small door appears for each CI. Still for reference: public/images/clip02-after.svg -->
+
+<PeClip :clip="clip" :picture="picture" from="doors" />
+
+<script setup>
+import * as clip from "pe-clip-02-composable-manifests"
+import picture from "pe-clip-02-composable-manifests/picture?url"
+</script>
 
 <!--
-Here's the same landscape, after.
+Here's the same landscape, with one door and one shared CI.
 
-The one big door is gone. Instead, each CI has its own small door. Platform has one, payments has one. Catalog has a single environment, so it needs no door at all.
+[click] The one big door is gone. Instead, each CI has its own small door. Platform has one, payments has one. Catalog has a single environment, so it needs no door at all.
 
 Each door is still a promotion window. But at the payments door, three environments compete, not fifty. At the platform door, two.
 
@@ -158,16 +161,16 @@ And on the right, nothing changed. QA, staging, UAT, prod, exactly as today.
 -->
 
 ---
-layout: concept
+layout: figure
 kicker: 02 · After
-items:
-  - { label: "today", title: "One funnel", text: "everything pours into one neck, so it backs up and waits" }
-  - { label: "tomorrow", title: "Many channels", text: "each carries a little, all the time, so the flow never stops" }
+figure: /images/funnel-channels.svg
+alt: "Today, six environments share one door. Tomorrow, platform has a door for two, payments a door for three, and catalog needs none."
+caption: "one funnel · many channels"
 ---
 
 # From one funnel to many channels
 
-<!-- picture to come: a funnel becoming parallel channels, like the lanes in clip 02; animation later -->
+<!-- picture: scenes/funnel-channels.yaml (pe-draw). Animation later: the one door splits into the channel doors. -->
 
 <!--
 Think of it as water.
@@ -336,17 +339,20 @@ The first place the whole product comes together is QA.
 -->
 
 ---
-layout: figure
-kicker: 03 · How we get there
-caption: "Manifold resolves the indexes into the one manifest QA receives."
-figure: /images/clip02-after.svg
-alt: "The same landscape: each lane ends in its index, coloured by owner; the indexes flow into Manifold, which produces one manifest for QA."
+clicks: 1
 ---
 
-# Many indexes, one manifest
+<!-- clip 02 from its "resolve" beat: each CI's index appears, and Manifold resolves them into one manifest for QA -->
+
+<PeClip :clip="clip" :picture="picture" from="resolve" />
+
+<script setup>
+import * as clip from "pe-clip-02-composable-manifests"
+import picture from "pe-clip-02-composable-manifests/picture?url"
+</script>
 
 <!--
-Each CI keeps a small index: its own services and versions, and which platform it was certified with.
+[click] Each CI keeps a small index: its own services and versions, and which platform it was certified with.
 
 Before QA, a small tool we're calling Manifold resolves those indexes into one full manifest.
 
