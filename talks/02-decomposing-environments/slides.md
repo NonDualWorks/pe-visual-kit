@@ -130,7 +130,9 @@ number: 2
 # After: many small doors
 
 <!--
-TODO: speaker notes
+Chapter two: after. What it looks like when the one door becomes many small ones.
+
+No mechanics yet. That's chapter three. First, the picture.
 -->
 
 ---

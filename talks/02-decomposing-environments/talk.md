@@ -53,7 +53,7 @@ A short recap; episode 01 is the full story.
 → land (statement): Everyone waits on everyone, for one door. ✓ (conflict: a prioritisation problem; no conflict: a waiting problem)
 
 ### Chapter 2 · After: many small doors  (~2 min)
-6. section 2: After: many small doors
+6. section 2: After: many small doors ✓
 7. figure (animated clip 02, beats recap → smaller doors): the one door splits into smaller doors, on the same scene
 8. concept: the director's picture: one big hole the water has to flow through becomes many small holes, so the flow is continuous
 9. default: each environment competes with a small subset of others for its own CI
@@ -88,4 +88,4 @@ How we will know it worked: today versus tomorrow, in numbers. The numbers are t
 24. end: take-away: fewer competitors at each door, so less waiting, and small changes flow all the time
 
 ## Progress
-Stage 3 in progress · chapter 1 done (slides 1-6, notes drafted); 32 slides in the skeleton · next: review chapter 1 rendered, then slide 7 (section 2) · decided on 22 Dec and recorded in proposal.md and manifold-design.md: two sync flows, platform certified through QA, when QA goes red, two milestones, the shared CI goes, Manifold (resolve), readiness, windows at zero · open: chapter 5 numbers, slide 13 (no full copies) to confirm
+Stage 3 in progress · chapter 1 done (slides 1-6, notes drafted); 32 slides in the skeleton · next: slide 8 (clip 02: the door splits) · decided on 22 Dec and recorded in proposal.md and manifold-design.md: two sync flows, platform certified through QA, when QA goes red, two milestones, the shared CI goes, Manifold (resolve), readiness, windows at zero · open: chapter 5 numbers, slide 13 (no full copies) to confirm

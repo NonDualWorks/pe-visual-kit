@@ -101,6 +101,8 @@ manifold explain qa --to staging                                 # why each serv
 - **The plan pins what was approved.** If QA moves between approval and deploy, CD still deploys only the approved plan. This closes the staleness gap.
 - **Two levels.** Diff and plan stop at the service: checkout moves from 7 to 9, invoicing is removed. Explain goes inside the service: the commits between the two versions and the ticket keys in their messages (a convention: every commit message carries its ticket key). Only explain needs the code repos.
 
+**Compute once, carry it.** The plan file is the payload handed to CD. It holds what CD strictly needs (the services to deploy and the suites to run, from the team-owned test map) and an optional section with what plan time already computed: the diff, and explain’s commits and ticket keys per service. CD ignores what it does not use; the pipeline’s final steps (update work orders, post to Slack) read that section instead of computing it again. Because a plan is pinned to two exact index tags, its results never go stale, so they can also be cached.
+
 The same plan serves three journeys; only the approval differs:
 
 | Who | Runs | Approval |
@@ -157,6 +159,36 @@ services:                  # code repos; convention: the repo is named like the 
 - **Services follow a convention**: only exceptions are listed, so 100 services may need three lines. If a repo is not found, manifold fails loudly; `manifold config` prints every applied default, so the hidden rules are visible.
 - **Strict parsing:** unknown fields are rejected, so a typo like `toke_env` fails at once, with a hint to upgrade manifold if the key may be newer than the binary.
 - **Versions:** `version` changes only on a breaking change (a renamed, removed or redefined key); a new optional key keeps version 1. The loader reads each old version into its own struct and converts it once to the current shape, so no other code knows about versions. `requires` names the oldest binary that understands the file: whoever adds a key bumps it in the same reviewed commit, and an older binary says plainly that it must be upgraded instead of failing on an unknown field. The binary’s own version (1.4.2, 1.4.3) moves independently of the config version.
+
+## The manifests repo
+
+One repo, one main branch, a folder per place (not a branch per environment, so places can be read side by side). Git is the storage: plain YAML, with review, approval, audit and history for free, so Pier needs no database.
+
+```text
+manifests/
+  manifold.yaml
+  CODEOWNERS                  # who may merge for each folder
+  test-map.yaml               # service → test suites, team-approved
+  ci/                         # sync points: they integrate, they do not run
+    platform/index.yaml
+    payments/index.yaml
+  environments/               # places that run
+    payments-env3/index.yaml  # a working index
+    qa/intent.yaml
+    qa/certified.yaml
+    staging/intent.yaml
+    staging/certified.yaml
+  plans/
+    2026-12-22-qa-to-staging.yaml
+```
+
+- **ci/** holds each CI’s index; CI keeps its name because it continuously integrates the environments of one domain (or the platform). On the command line it is still `payments-ci`.
+- **A build environment** (payments-env3) has one working index, rewritten by its pipeline on every successful deploy.
+- **A deploy-only environment** (QA, staging) has two files: `intent.yaml` (one pointer: what someone wants here) and `certified.yaml` (what last passed here).
+- **plans/** holds approved plan files, never edited after merging.
+- **Versions are Git tags on the manifests repo**, one file per CI plus a tag per version, prefixed by CI: `payments-ci/2026-12-21.env3`. Resolve reads the file at that tag. Service versions stay as tags in each service’s own repo; ready and explain look there.
+
+**Who writes what.** Pipelines write CI indexes, working indexes and certified files, never people. People only write intent, through a pull request that also adds the plan file; merging it is the approval, and CODEOWNERS says who may merge for each folder (production needs a release manager, a domain’s CI its team). CD applies the merged plan and, on success, writes `certified.yaml`. The history of any place is `git log` on its folder.
 
 ## Dependencies between the commands
 
