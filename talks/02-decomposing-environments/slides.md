@@ -138,26 +138,41 @@ No mechanics yet. That's chapter three. First, the picture.
 ---
 layout: figure
 kicker: 02 · After
-caption: "TODO caption"
-figure: /images/TODO-clip-02-doors.svg
-alt: "TODO: clip 02, beats recap to smaller doors; the one door splits into smaller doors on the same scene."
+caption: "Each CI has its own small door; a lane with one environment needs none."
+figure: /images/clip02-after.svg
+alt: "The build zone split into three lanes: platform with two environments, a small window and platform CI; payments with three environments, a small window and payments CI; catalog with one environment and no CI. Each lane ends in its index. The indexes flow into Manifold, which produces one manifest for QA. On the left, the shared platform sits in the mesh; app environments call it. Manifold is drawn as an application. The deploy-only zone, QA to prod, is unchanged."
 ---
 
 # One door becomes many
 
 <!--
-TODO: speaker notes
+Here's the same landscape, after.
+
+The one big door is gone. Instead, each CI has its own small door. Platform has one, payments has one. Catalog has a single environment, so it needs no door at all.
+
+Each door is still a promotion window. But at the payments door, three environments compete, not fifty. At the platform door, two.
+
+[pause]
+
+And on the right, nothing changed. QA, staging, UAT, prod, exactly as today.
 -->
 
 ---
 layout: concept
 kicker: 02 · After
+items:
+  - { label: "today", title: "One big hole", text: "all the water has to flow through one opening, so it queues" }
+  - { label: "tomorrow", title: "Many small holes", text: "each takes a little, all the time, so the flow is continuous" }
 ---
 
-# TODO: one big hole, many small holes
+# One big hole, many small holes
 
 <!--
-TODO: speaker notes
+Think of it as water.
+
+Today there's one big hole, and all the water has to get through it. So it queues, and it waits.
+
+Tomorrow there are many small holes. Each one takes a little, all the time. The flow doesn't stop.
 -->
 
 ---
@@ -167,10 +182,16 @@ kicker: 02 · After
 
 # Compete with a few, not with everyone
 
-- TODO
+- Each environment competes only with the few in its own domain
+- A smaller queue means a shorter wait at each door
+- Changes reach QA in smaller pieces, more often
 
 <!--
-TODO: speaker notes
+Inside a domain, the flow is the one you know. Only one environment promotes into the domain's CI at a time, and the others rebase and queue again.
+
+What changes is how many you compete with. A few, in your own domain. Not everyone.
+
+So the wait at each door is shorter, and changes reach QA in smaller pieces, more often.
 -->
 
 ---
@@ -180,7 +201,13 @@ layout: punch
 # Fewer competitors at each door.
 
 <!--
-LANDING · TODO: speaker notes
+LANDING · end of chapter 2
+
+Fewer competitors at each door.
+
+[pause]
+
+Chapter three: how we get there.
 -->
 
 ---
@@ -191,7 +218,9 @@ number: 3
 # How we get there
 
 <!--
-TODO: speaker notes
+Chapter three: how we get there.
+
+Two moves. First we standardise the environments, so green means the same thing everywhere. Then we compose: split the services into groups, give each group its own small door, and put the pieces back together before QA.
 -->
 
 ---
@@ -205,70 +234,108 @@ rightLabel: tomorrow
 
 ::left::
 
-- TODO
+- Each team chooses which tests run in its environment
+- The enforcement layer is the shared CI
+- Careful teams run everything twice
 
 ::right::
 
-- TODO
+- Every environment runs the same standard set
+- The enforcement moves left, into the environment
+- Green means ready to merge; tests run once
 
 <!--
-TODO: speaker notes
+First, standardise.
+
+Today each team chooses which tests run in its feature environment. The real enforcement is the shared CI, which nobody can touch. So careful teams run everything twice.
+
+Tomorrow every environment runs the same standard set, from one team-owned test map. The enforcement moves left, into the environment itself. When it's green, it's ready to merge. Tests run once.
 -->
 
 ---
-layout: figure
+layout: concept
 kicker: 03 · How we get there
-caption: "TODO caption"
-figure: /images/TODO-split.svg
-alt: "TODO: clip 02 split beat."
+items:
+  - { label: "1", title: "Platform", text: "the services every domain depends on" }
+  - { label: "2", title: "Application", text: "split into domains of services that change together" }
+  - { label: "3", title: "Domains don't call each other", text: "anything shared lives in the platform" }
 ---
 
 # Platform and application, then domains
 
 <!--
-TODO: speaker notes
+Then we split the services.
+
+Platform services on one side, application services on the other. That already matches how our teams are organised.
+
+Then the application services split into domains: services that change together, like payments or catalog.
+
+One rule makes it work: domains don't call each other. Anything shared lives in the platform.
 -->
 
 ---
-layout: figure
+layout: default
 kicker: 03 · How we get there
-caption: "TODO caption"
-figure: /images/TODO-no-copies.svg
-alt: "TODO: clip 02 no-copies beat; application environments call the shared platform over the mesh."
 ---
 
-# TODO (confirm): no more full copies
+# No more full copies
+
+- An app environment holds only its own domain's services
+- It calls the one shared platform through the mesh
+- Like a laptop that no longer clones the whole codebase
 
 <!--
-TODO: speaker notes
+Next, no more full copies.
+
+An application environment holds only its own domain's services. For everything else, it calls the one shared platform, through the mesh.
+
+It's the same move we made on our laptops, when we stopped cloning the whole codebase.
 -->
 
 ---
-layout: figure
+layout: concept
 kicker: 03 · How we get there
-caption: "TODO caption"
-figure: /images/TODO-small-cis.svg
-alt: "TODO: clip 02 smaller-doors beat."
+items:
+  - { label: "several", title: "Environments share one", text: "a small CI and its own window" }
+  - { label: "one", title: "Environment alone", text: "no CI and no window needed" }
+  - { label: "inside", title: "The same flow", text: "one promotes at a time; the others rebase, against a few" }
 ---
 
 # A small CI only where environments share one
 
 <!--
-TODO: speaker notes
+Where several environments in a group share one CI, that CI is a synchronisation point. So it keeps a promotion window, a small one.
+
+A group with only one environment needs neither.
+
+And before anything goes through a door, a readiness check confirms it's green against the latest of where it's going. Not just green.
 -->
 
 ---
-layout: figure
+layout: compare
 kicker: 03 · How we get there
-caption: "TODO caption"
-figure: /images/TODO-two-syncs.svg
-alt: "TODO: clip 02 two-sync-flows beat. Within a domain, environments sync from the domain's CI. Across domains, every domain syncs the platform's last certified tag from QA."
+leftLabel: within a domain
+rightLabel: across domains
 ---
 
 # Two sync flows
 
+::left::
+
+- Environments sync from their domain's CI
+- As today, against a few
+
+::right::
+
+- Every domain syncs the platform from QA
+- To the platform version QA last certified
+
 <!--
-TODO: speaker notes
+Decomposing gives us two sync flows.
+
+Within a domain, environments sync from their domain's CI, as they do today.
+
+Across domains, every domain syncs the platform from QA: the version QA last certified. Otherwise each domain would certify against a different platform, and they'd only meet, for the first time, in QA.
 -->
 
 ---
@@ -278,21 +345,27 @@ layout: statement
 # The shared CI goes away
 
 <!--
-TODO: speaker notes. A full environment is no longer needed.
+And the one shared CI, a full environment, is no longer needed. It goes away.
+
+The first place the whole product comes together is QA.
 -->
 
 ---
 layout: figure
 kicker: 03 · How we get there
-caption: "TODO caption"
-figure: /images/TODO-manifests.svg
-alt: "TODO: clip 02 many-manifests beat."
+caption: "Manifold resolves the indexes into the one manifest QA receives."
+figure: /images/clip02-after.svg
+alt: "The same landscape: each lane ends in its index, coloured by owner; the indexes flow into Manifold, which produces one manifest for QA."
 ---
 
-# Many manifests, one release
+# Many indexes, one manifest
 
 <!--
-TODO: speaker notes
+Each CI keeps a small index: its own services and versions, and which platform it was certified with.
+
+Before QA, a small tool we're calling Manifold resolves those indexes into one full manifest.
+
+So QA, and everything after it, still receives one manifest, with one tag.
 -->
 
 ---
@@ -302,7 +375,9 @@ layout: statement
 # CD never notices
 
 <!--
-TODO: speaker notes
+CD never notices. It still receives a manifest, a tag and a release, exactly as today.
+
+Rollback in QA works as today too.
 -->
 
 ---
@@ -312,7 +387,13 @@ layout: statement
 # More doors, one release.
 
 <!--
-LANDING · TODO: speaker notes
+LANDING · end of chapter 3
+
+More doors, one release.
+
+[pause]
+
+Chapter four: what it costs.
 -->
 
 ---
@@ -323,21 +404,26 @@ number: 4
 # The cost
 
 <!--
-TODO: speaker notes
+Chapter four: the cost. Every proposal has one, and this one has a clear one.
 -->
 
 ---
-layout: figure
+layout: default
 kicker: 04 · The cost
-caption: "TODO caption"
-figure: /images/TODO-cost.svg
-alt: "TODO: clip 02 cost beat."
 ---
 
 # QA meets the full manifest first
 
+- Tests that passed in an environment are trusted, not rerun
+- The whole product is first tested together in QA
+- A deliberate trade: changes reach QA faster
+
 <!--
-TODO: speaker notes
+Decomposing buys speed, but it moves the first full test of the whole product later.
+
+Tests that passed in an environment are trusted. They aren't rerun in the group's CI. So QA is the first place the full manifest is tested end to end.
+
+That's a deliberate trade. Changes reach QA faster, and QA becomes the first place the whole thing is certified.
 -->
 
 ---
@@ -347,10 +433,16 @@ kicker: 04 · The cost
 
 # A leak is caught later, in a QA everyone shares
 
-- TODO
+- If a green environment wasn't really reliable, the feedback arrives in QA
+- QA is shared by everyone, so a red QA affects everyone
+- That's why standard tests come first
 
 <!--
-TODO: speaker notes
+And here's the risk. If a green environment wasn't really reliable, we find out late, in QA.
+
+And QA is shared by everyone. So a red QA isn't one team's problem.
+
+That's why the standard tests come first. Green has to mean the same thing everywhere before we take the shared CI away.
 -->
 
 ---
@@ -360,12 +452,16 @@ kicker: 04 · The cost
 
 # When QA goes red
 
-- Find the piece first: platform, a domain, or a dependency between domains
+- Find the piece first: the platform, a domain, or a dependency between domains
 - Bisect the manifest: put one piece back to its last certified version, rerun
 - Then: hold the changed piece back for a round (default) · send the domains back · go ahead
 
 <!--
-TODO: speaker notes. Rollback, data included, works as today.
+When QA goes red, don't assume who broke it. It could be the new platform, a gap in a domain's readiness, or a dependency nobody knew about.
+
+The good news: the manifest is now made of pieces, so we can bisect it. Compare with QA's last green manifest, put one piece back to its last certified version, and rerun.
+
+Once we know, the default is to hold that piece back for a round. Rollback itself works as today.
 -->
 
 ---
@@ -375,10 +471,16 @@ kicker: 04 · The cost
 
 # Next: winning the confidence back early
 
-- TODO
+- PR sandboxes on a shared baseline test each change against the real platform
+- Contract tests guard the line between platform and domains
+- QA becomes a confirmation, not the first surprise
 
 <!--
-TODO: speaker notes
+Winning that confidence back early is the next episode.
+
+PR sandboxes on a shared baseline test each change against the real platform, before it merges. Contract tests guard the line between the platform and the domains.
+
+Then QA becomes a confirmation, not the first surprise.
 -->
 
 ---
@@ -392,7 +494,17 @@ We trade a check at the door
 for a check in QA.
 
 <!--
-LANDING · TODO: speaker notes
+LANDING · end of chapter 4
+
+We trade a check at the door
+
+[click]
+
+for a check in QA.
+
+[pause]
+
+Chapter five: how we'll know it worked.
 -->
 
 ---
@@ -403,7 +515,9 @@ number: 5
 # Success criteria
 
 <!--
-TODO: speaker notes
+Chapter five: success criteria.
+
+A proposal is only as good as how we'll prove it. So here's what we'll measure.
 -->
 
 ---
@@ -426,7 +540,11 @@ rightLabel: milestone 2
 - The wait drops
 
 <!--
-TODO: speaker notes
+We get there in two milestones, and each one pays off on its own.
+
+Milestone one: green means merge, and the shared CI goes away. Tests run once, not twice. Environments still queue to merge, so the wait barely changes. It's small, but it's on the road, not a detour.
+
+Milestone two: the domains, each with its own small CI. That's where the wait drops.
 -->
 
 ---
@@ -446,22 +564,30 @@ rightLabel: tomorrow
 
 ::right::
 
-- Worst-case wait: TODO
+- Worst-case wait: measured against today's baseline
 - Test runs per change: one
-- One CI failure rolls back: one group
+- One failure rolls back: one domain, or the platform
 
 <!--
-TODO: speaker notes
+Here's how we'll know.
+
+Today, a change that misses a round waits about three hours, more after a conflict. Tomorrow, we measure it against that baseline.
+
+Test runs per change go from two to one. And one failure rolls back one domain, or the platform, not the whole batch.
+
+We'll also watch two numbers from day one: how often readiness says no on the platform, and how many resyncs a promotion takes. If those climb, teams are chasing, and we tune.
 -->
 
 ---
 layout: statement
 ---
 
-# TODO: the question for the meeting
+# Shall we start with milestone one?
 
 <!--
-TODO: speaker notes
+So here's the question for the meeting.
+
+Shall we start with milestone one: standard tests, green means merge, and the shared CI goes away?
 -->
 
 ---
@@ -471,5 +597,7 @@ layout: end
 # Fewer competitors at each door. Small changes, flowing.
 
 <!--
-TODO: speaker notes
+Fewer competitors at each door, so less waiting, and small changes flowing all the time.
+
+The proposal itself is written up, with all the detail. Thanks.
 -->

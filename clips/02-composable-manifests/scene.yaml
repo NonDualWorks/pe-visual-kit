@@ -1,6 +1,6 @@
 # Standard environments, composable manifests: the "after" picture (see story.md).
 # No motion here. Columns run left to right:
-#   build and deploy (tinted zone, one lane per CI) | the shared platform (mesh) | Manifold | deploy only (tinted zone)
+#   the shared platform (mesh) | build and deploy (tinted zone, one lane per CI) | Manifold | deploy only (tinted zone)
 # Each lane: its environments | its small door | its CI. A lane with one environment has no door and no CI.
 title: Standard environments, composable manifests
 layout: column
@@ -9,6 +9,16 @@ nodes:
     is: Layout.Column
     layout: row
     contains:
+      - id: col-shared
+        is: Layout.Column
+        label: "the shared platform"
+        layout: column
+        contains:
+          - id: mesh
+            is: Network.Mesh
+            label: "the mesh"
+            contains:
+              - { id: platform-svcs, is: Workloads.Group, view: collapsed, label: "platform services", owner: platform }
       - id: zone-build
         is: Layout.Column
         label: "build and deploy"
@@ -52,22 +62,12 @@ nodes:
             contains:
               - { id: cat1, is: Places.Env, view: compact, label: cat-1, tag: "catalog, search", owner: app }
               - { id: idx-catalog, is: Artifacts.Manifest, label: "index · catalog", owner: app }
-          - id: lane-shared
-            is: Layout.Column
-            label: "the shared platform"
-            layout: row
-            contains:
-              - id: mesh
-                is: Network.Mesh
-                label: "the mesh"
-                contains:
-                  - { id: platform-svcs, is: Workloads.Group, view: collapsed, label: "platform services", owner: platform }
       - id: col-resolve
         is: Layout.Column
         label: "resolve"
         layout: column
         contains:
-          - { id: manifold, is: Generic.Box, label: Manifold }
+          - { id: manifold, is: Automation.Platform, vendor: Manifold, label: resolve }
           - { id: manifest, is: Artifacts.Manifest, label: "manifest · qa" }
       - id: zone-deploy
         is: Layout.Column
@@ -89,7 +89,8 @@ nodes:
 links:
   - { from: door-platform, to: platform-ci, kind: promote, label: null }
   - { from: door-payments, to: payments-ci, kind: promote, label: null }
-  - { from: cat1, to: mesh, kind: request, label: "app environments call the platform" }
+  - { from: envs-payments, to: mesh, kind: request, label: "calls the platform" }
+  - { from: cat1, to: mesh, kind: request, label: null }
   - { from: platform-ci, to: idx-platform, kind: push, label: null }
   - { from: payments-ci, to: idx-payments, kind: push, label: null }
   - { from: cat1, to: idx-catalog, kind: push, label: null }
