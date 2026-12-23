@@ -91,4 +91,9 @@ How we will know it worked: today versus tomorrow, in numbers. The numbers are t
 24. end: take-away: fewer competitors at each door, so less waiting, and small changes flow all the time
 
 ## Progress
-Stage 3 drafted end to end (2026-12-22, director asked for the full deck in one pass) · 32 slides, notes on every slide, no TODOs · chapter 1 reviewed with the director; chapters 2-5 waiting for his review · clip 02: story.md and the "after" scene drawn (clips/02-composable-manifests); slides 8 and 19 use its still (public/images/clip02-after.svg); motion not built yet (needs the `view` verb in pe-verbs) · Manifold drawn as an application (Automation.Platform, vendor Manifold), not a CLI · deferred: observability for the metrics, in observability-notes.md (for implementation planning) · open: chapter 5 numbers (tomorrow's wait is "measured against today's baseline"), slide 31 question is a draft, one arrow crossing in the clip 02 scene
+Content locked (director, 2026-12-23): all 31 slides' words and notes approved. Remaining before episode 02 is locked down: the real pictures and animations.
+1. Clip 02 motion: the `view` verb in pe-verbs, then clip.ts for the nine beats in story.md; embed with PeClip on slide 8 (recap → many doors) and slide 18 (resolve).
+2. Slide 9 picture: one funnel becoming many channels, matching clip 02's lanes (animation later).
+3. Tidy clip 02's scene: the catalog arrow crossing the payments index.
+4. Wrap: timing, a final rendered review, `talk:02:export`.
+Deferred: observability (observability-notes.md).
