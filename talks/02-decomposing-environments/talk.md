@@ -30,6 +30,7 @@ From the director's words (2026-12-22) and the proposal; nothing added.
 - The shared CI environment, a full environment, is no longer needed and is decommissioned (director).
 - Two milestones (director, agreed): a step is justified only if it delivers value on its own and is not a detour from the end state. Milestone 1: the shared CI goes, green means merge, tests run once. Its only real benefit is not running tests twice; environments still queue one at a time to merge into main, so the wait stays. Milestone 2: the domain split with domain CIs, where the wait time drops.
 - Readiness and tuning (2026-12-22): a readiness check before every promotion, two channels (platform against QA, app services against the destination). Compatibility windows start at zero (strict) to build confidence. Strict risks chasing, worst for the platform; the director: the windows are a knob on both sides, loosening one tightens the other, so they are tuned together. Design detail: `manifold-design.md`.
+- Platform copies stay as today (director, correcting the AD, 2026-12-22): environments are not full copies (there are optimisations), but each still gets its own copy of the platform through today's custom means. No mesh and no shared platform in this episode; that is PR sandboxes on a shared baseline, episode 03.
 - Rollback stays the same as it is today in QA.
 - Competing even without conflicts (director, 2026-12-22): environments that change different repos can all go together, but they still compete for the same departure. Five are ready and want the train to start; another asks "can you please hold off for 15 minutes, I'm almost ready."
 - Conflict means a prioritisation problem ("my change is more important, it carries what the client is waiting on"); no conflict still means a waiting problem ("we already waited 1.5 hours, it's not fair, we want to leave, not even 5 more minutes") (director).
@@ -63,7 +64,7 @@ A short recap; episode 01 is the full story.
 10. section 3: How we get there
 11. compare: green means merge. Today each team chooses which tests run; tomorrow every feature environment runs the same standard set, and green means ready to merge
 12. figure (clip 02, split): services split into platform and application; application services into domains of services that change together
-13. figure (clip 02, no copies): application environments call the shared platform over the mesh instead of copying it (from proposal.md; confirm it stays in)
+13. (removed 2026-12-22) no shared platform in this episode: each environment keeps its own platform copy through today's means; the shared baseline over the mesh is episode 03
 14. figure (clip 02, smaller doors): a small CI per group with several environments; that CI is still a synchronisation point, so it keeps a window; a group with one environment needs neither; inside the domain the others still rebase and queue, as today, but against a few, not everyone
 14b. figure (clip 02, two sync flows): two sync flows. Within a domain, environments sync from the domain's CI, as today. Across domains, every domain syncs the platform from QA, to its last certified tag; otherwise each domain would certify its manifest against a different platform version
 14c. statement: the shared CI goes away: a full environment no longer needed

@@ -1,6 +1,7 @@
 # Standard environments, composable manifests: the "after" picture (see story.md).
 # No motion here. Columns run left to right:
-#   the shared platform (mesh) | build and deploy (tinted zone, one lane per CI) | Manifold | deploy only (tinted zone)
+#   build and deploy (tinted zone, one lane per CI) | Manifold | deploy only (tinted zone)
+# Each environment keeps its own platform copy, as today: no shared platform in this clip (that is episode 03).
 # Each lane: its environments | its small door | its CI. A lane with one environment has no door and no CI.
 title: Standard environments, composable manifests
 layout: column
@@ -9,16 +10,6 @@ nodes:
     is: Layout.Column
     layout: row
     contains:
-      - id: col-shared
-        is: Layout.Column
-        label: "the shared platform"
-        layout: column
-        contains:
-          - id: mesh
-            is: Network.Mesh
-            label: "the mesh"
-            contains:
-              - { id: platform-svcs, is: Workloads.Group, view: collapsed, label: "platform services", owner: platform }
       - id: zone-build
         is: Layout.Column
         label: "build and deploy"
@@ -89,8 +80,6 @@ nodes:
 links:
   - { from: door-platform, to: platform-ci, kind: promote, label: null }
   - { from: door-payments, to: payments-ci, kind: promote, label: null }
-  - { from: envs-payments, to: mesh, kind: request, label: "calls the platform" }
-  - { from: cat1, to: mesh, kind: request, label: null }
   - { from: platform-ci, to: idx-platform, kind: push, label: null }
   - { from: payments-ci, to: idx-payments, kind: push, label: null }
   - { from: cat1, to: idx-catalog, kind: push, label: null }

@@ -6,7 +6,7 @@ Dec 12, 2026 · @Phanidhar Kandala
 
 ## The pitch
 
-Stop giving every feature environment a full copy of the product and stop funnelling everyone through one CI. Split the services into platform services and application services, and the application services into domains. Each group builds in its own environments, gets its own CI only where several environments share one, and produces its own manifest. Application environments call the shared platform over the Istio mesh instead of copying it. Manifold, a small tool, resolves the small manifests into the one full manifest.
+Stop funnelling everyone through one CI. Split the services into platform services and application services, and the application services into domains. Each group builds in its own environments, gets its own CI only where several environments share one, and produces its own manifest. Each environment still gets its own copy of the platform, through today’s means. Manifold, a small tool, resolves the small manifests into the one full manifest.
 
 **CD never notices.** It still receives a manifest, a tag and a release, exactly as today. How the manifest is produced changes; the contract does not.
 
@@ -27,7 +27,7 @@ Clip 1, [Promotion windows: how environments reach CI today](https://claude.ai/a
 1. **Split the services in two.** Platform services and application services are developed in separate sets of environments. This matches the team structure, which already largely follows it (team topologies).
 2. **Split the application services into domains.** Services that change together are clustered into a domain.
 3. **A CI only where an environment is shared.** A group with more than one development environment gets its own CI, and with it its own window, because a shared CI is a shared resource that needs synchronising. A group with one environment needs neither.
-4. **No more full copies.** Application environments call the shared platform over the Istio mesh, instead of each getting its own copy of it, the way a developer machine no longer clones the whole codebase.
+4. **Platform copies stay as today.** Each application environment still gets its own copy of the platform, through today’s custom means (not a full copy of the product). Sharing one platform over the mesh is a later step, with PR sandboxes on a shared baseline (episode 03).
 5. **Each group produces its own manifest.** Platform has one, each domain has one.
 6. **Manifold resolves them** into the one full manifest, tagged as today.
 7. **CD is unchanged.** It still sees a manifest, a tag and a release.
@@ -140,10 +140,10 @@ Clip 2 starts on clip 1's landscape and recomposes it, mostly with the `view` ve
 1. **Recap:** clip 1's landscape; the one big door is highlighted as the bottleneck.
 2. **Two kinds of service:** inside each environment, services are marked platform or application.
 3. **Split:** the build zone separates into a platform lane and application lanes, one per domain.
-4. **No copies:** application environments shrink to their own services and connect to the shared platform through the mesh.
+4. **Platform copies as today:** each environment keeps its own platform copy; no shared platform in this clip.
 5. **Smaller doors:** each lane with more than one environment gets its own small CI and window; single-environment lanes have none.
 6. **Many manifests, one release:** each lane produces a manifest; Manifold resolves them and they come out as one tagged manifest.
 7. **CD unchanged:** the deploy-only zone (QA to prod) is exactly as in clip 1, still receiving one tag.
 8. **The cost:** QA is where the full manifest meets end-to-end tests for the first time, which sets up the sandbox clip.
 
-Nouns to check before building: service kinds (platform or application) on `Workloads.Service`, the mesh boundary, and Manifold, drawn as a plain box until its form is known (`Artifacts` compose may already cover it). In clip 1, environments could be relabelled the same way, with platform and application services instead of example repos.
+Nouns to check before building: service kinds (platform or application) on `Workloads.Service`, and Manifold, drawn as a plain box until its form is known (`Artifacts` compose may already cover it). In clip 1, environments could be relabelled the same way, with platform and application services instead of example repos.

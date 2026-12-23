@@ -140,7 +140,7 @@ layout: figure
 kicker: 02 · After
 caption: "Each CI has its own small door; a lane with one environment needs none."
 figure: /images/clip02-after.svg
-alt: "The build zone split into three lanes: platform with two environments, a small window and platform CI; payments with three environments, a small window and payments CI; catalog with one environment and no CI. Each lane ends in its index. The indexes flow into Manifold, which produces one manifest for QA. On the left, the shared platform sits in the mesh; app environments call it. Manifold is drawn as an application. The deploy-only zone, QA to prod, is unchanged."
+alt: "The build zone split into three lanes: platform with two environments, a small window and platform CI; payments with three environments, a small window and payments CI; catalog with one environment and no CI. Each lane ends in its index. The indexes flow into Manifold, which produces one manifest for QA. Manifold is drawn as an application. The deploy-only zone, QA to prod, is unchanged."
 ---
 
 # One door becomes many
@@ -271,25 +271,6 @@ Platform services on one side, application services on the other. That already m
 Then the application services split into domains: services that change together, like payments or catalog.
 
 One rule makes it work: domains don't call each other. Anything shared lives in the platform.
--->
-
----
-layout: default
-kicker: 03 · How we get there
----
-
-# No more full copies
-
-- An app environment holds only its own domain's services
-- It calls the one shared platform through the mesh
-- Like a laptop that no longer clones the whole codebase
-
-<!--
-Next, no more full copies.
-
-An application environment holds only its own domain's services. For everything else, it calls the one shared platform, through the mesh.
-
-It's the same move we made on our laptops, when we stopped cloning the whole codebase.
 -->
 
 ---
