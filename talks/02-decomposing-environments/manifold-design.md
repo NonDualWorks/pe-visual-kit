@@ -55,13 +55,13 @@ manifests:
 
 ## The commands
 
-One noun, verbs under it, as with git and kubectl; written in Go (Cobra), one small binary dropped into a Concourse task. Every command takes environment names. One rule for the whole tool: the name you give is where you are, `--to` is where it is heading. Exit code 0 means success or ready; anything else stops the pipeline and prints why.
+One noun, verbs under it, as with git and kubectl; written in Go (Cobra), one small binary dropped into a Concourse task. Every command takes environment names. One rule for the whole tool, matching the direction of promotion: the name you give is the source, what would move, and `--to` is the destination it would land in. \`manifold diff qa --to staging\` reads “what staging would receive from QA”: services in QA but not staging are added, services in staging but not QA are removed, services in both at different versions are updated. Exit code 0 means success or ready; anything else stops the pipeline and prints why.
 
 | Command | Input | Output | Network |
 | --- | --- | --- | --- |
 | `manifold fetch <env>...` | any number of environment names | their repos on disk, full history, each repo cloned once | yes: the only verb that goes online |
 | `manifold resolve <env>` | an environment’s index and the indexes it points at | the full manifest, on stdout | no |
-| `manifold diff <env> --to <env>` | where you are, where you are going | the services whose versions would change | no |
+| `manifold diff <env> --to <env>` | the source, and the destination it would land in | what the destination would receive: added, removed, updated | no |
 | `manifold ready <env> --to <destination>` | the environment, its destination, code repos with full history | ready or not, and exactly why | no |
 | `manifold config` | the config files | the config with every default applied | no |
 | `manifold version` |  | the binary’s version and the highest config version it reads | no |
@@ -72,7 +72,7 @@ On a laptop, fetch first, then the command:
 
 ```sh
 manifold fetch payments-env3 payments-ci qa && manifold ready payments-env3 --to payments-ci
-manifold fetch staging qa && manifold diff staging --to qa
+manifold fetch staging qa && manifold diff qa --to staging
 manifold fetch qa && manifold resolve qa > qa.manifest.yaml
 ```
 
@@ -81,7 +81,7 @@ In Concourse, git resources clone with full history, so there is no fetch. The t
 ```sh
 manifold ready payments-env3 --to payments-ci && promote   # a no stops the promotion
 manifold resolve qa > out/manifest.yaml                    # hand CD the one full manifest
-manifold diff staging --to qa > out/impact.txt             # the release manager's impact report
+manifold diff qa --to staging > out/impact.txt             # the release manager's impact report
 ```
 
 ## Fetch
