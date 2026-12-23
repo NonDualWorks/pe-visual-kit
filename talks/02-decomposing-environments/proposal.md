@@ -20,7 +20,7 @@ Clip 1, [Promotion windows: how environments reach CI today](https://claude.ai/a
 - Repo-level conflicts reject later environments, sometimes again and again.
 - Tests are enforced only in CI; in development environments each team chooses which tests to run. Diligent teams run everything twice, once in their own environment and again in CI. One team that skipped tests can break the batch in CI, and the whole batch rolls back. Flaky reruns cost whole windows.
 - A CI-only failure rolls back the whole batch, and CI is down while it recovers.
-- Every feature environment is a full copy, so product-line tags drift and environments become unstable.
+- Each team controls what its environment holds: which services and which platform version it syncs. Product-line tags drift and environments become unstable. Standardised environments replace that with ready-made, pre-configured environments, under a new definition of a product (its own ubiquitous language, still to be written), which also addresses related tech debt.
 
 ## The proposal, step by step
 
@@ -119,7 +119,7 @@ The proposal lands in two steps. Each step pays off on its own and leads toward 
 | 1 · Green means merge | Every development environment runs the same standard tests; green means merge; the shared CI environment, a full environment, is decommissioned | test runs per change, two down to one; one full environment fewer | environments still queue one at a time to merge into main, so the wait barely changes |
 | 2 · Domains | Application services split into domains; a small CI per domain with several environments; the platform syncs and certifies through QA | wait time: each environment competes with a few in its domain, not with everyone | the contract with CD, and rollback as today |
 
-Milestone 1 is small, but it removes the double test run straight away. The wait time drops only with milestone 2.
+Milestone 1 is small, but it removes the double test run straight away. The wait time drops only with milestone 2. A later phase follows, before PR sandboxes: domains stop copying the platform and call one platform over the mesh instead. That one is a baseline running QA’s certified platform, not platform CI (which changes under a test) and not QA itself (which everyone shares). It is the stepping stone to the shared baseline that PR sandboxes build on.
 
 ## The trade-off: integration risk moves to QA
 

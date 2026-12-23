@@ -234,13 +234,13 @@ rightLabel: tomorrow
 
 ::left::
 
-- Each team chooses which tests run in its environment
+- Each team chooses which tests run, and which services and platform its environment syncs
 - The enforcement layer is the shared CI
 - Careful teams run everything twice
 
 ::right::
 
-- Every environment runs the same standard set
+- Ready-made, pre-configured environments, running the same standard tests
 - The enforcement moves left, into the environment
 - Green means ready to merge; tests run once
 
@@ -249,7 +249,7 @@ First, standardise.
 
 Today each team chooses which tests run in its feature environment. The real enforcement is the shared CI, which nobody can touch. So careful teams run everything twice.
 
-Tomorrow every environment runs the same standard set, from one team-owned test map. The enforcement moves left, into the environment itself. When it's green, it's ready to merge. Tests run once.
+Tomorrow environments are ready-made and pre-configured: teams no longer choose which services and platform they sync, or which tests run. Every environment runs the same standard set, from one team-owned test map. That's what we mean by standard environments, and it comes with a clearer definition of a product. The enforcement moves left, into the environment itself. When it's green, it's ready to merge. Tests run once.
 -->
 
 ---
