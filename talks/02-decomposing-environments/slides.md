@@ -13,10 +13,14 @@ routerMode: hash
 
 # The proposal
 
-Decomposing environments
+Standard environments, composable manifests
 
 <!--
-TODO: speaker notes
+This is the proposal: standard environments, composable manifests.
+
+Episode one showed the current state. Forty to fifty environments, one door into CI, and everyone catching up instead of promoting. This episode answers the question it ended on: how do we get changes to QA in smaller pieces, more often?
+
+It comes in five chapters. A short recap of the one door. What it looks like with many small doors. How we get there. What it costs. And how we'll know it worked.
 -->
 
 ---
@@ -30,7 +34,15 @@ One door.
 Let's open more.
 
 <!--
-TODO: speaker notes
+One door.
+
+[click]
+
+Let's open more.
+
+[pause]
+
+That's where episode one ended. This one is about what more doors means, and what it takes to get there.
 -->
 
 ---
@@ -41,46 +53,73 @@ number: 1
 # Before: one door
 
 <!--
-TODO: speaker notes
+Chapter one: before. A short recap of where we are today.
+
+If you watched episode one, you can skip ahead to chapter two.
 -->
 
 ---
-layout: figure
-kicker: 01 · Before
-caption: "TODO caption"
-figure: /images/TODO-one-door.svg
-alt: "TODO: episode 01 still; 40 to 50 feature environments queue at one promotion window into CI."
+clicks: 0
 ---
 
-# Fifty environments, one door
+<!-- clip 01 held where its "batch" beat starts (the end of "queue"): environments queued at the one door, f05 turned away. Chapter 2's clip 02 starts from this frame. -->
+
+<PeClip :clip="clip" :picture="picture" from="batch" />
+
+<script setup>
+import * as clip from "pe-clip-01-promotion-windows"
+import picture from "pe-clip-01-promotion-windows/picture?url"
+</script>
 
 <!--
-TODO: speaker notes
+Here's the picture from episode one.
+
+Forty to fifty environments, and one door into CI: the promotion window. Every environment that's ready queues at it. First come, first served, and a conflict turns an environment away until the next round.
+
+As long as there's no conflict, they all go through together, as a batch. But everybody is competing against everyone else, for the same door.
 -->
 
 ---
 layout: concept
 kicker: 01 · Before
 items:
-  - { label: "1", title: "Catching up", text: "TODO" }
-  - { label: "2", title: "Tests run twice", text: "TODO" }
-  - { label: "3", title: "One failure, whole batch", text: "TODO" }
+  - { label: "1", title: "Catching up", text: "teams keep syncing and rerunning instead of promoting" }
+  - { label: "2", title: "Tests run twice", text: "once in the feature environment, again in CI" }
+  - { label: "3", title: "One failure, whole batch", text: "a CI-only failure rolls back every environment in the batch, and CI is down while it recovers" }
 ---
 
 # What one door costs
 
 <!--
-TODO: speaker notes
+One door costs us three things.
+
+First, catching up. Teams have changes ready, but they spend their time syncing and rerunning, just to stay current, instead of promoting.
+
+Second, tests run twice. A careful team runs everything in its feature environment, and then CI runs it all again.
+
+Third, one failure takes the whole batch with it. If a test fails only in CI, every environment in that batch rolls back, and CI is down while it recovers.
 -->
 
 ---
 layout: statement
 ---
 
-# Everyone competes with everyone, for one door.
+# Everyone waits on everyone, for one door.
 
 <!--
-LANDING · TODO: speaker notes
+LANDING · end of chapter 1
+
+So that's where we are. Forty to fifty environments, one door, and everyone waits on everyone at it.
+
+And the waiting is real, with or without a conflict.
+
+With a conflict, it's a prioritisation problem. Only one of them can go, and someone says: my change matters more, it carries what the client is waiting on.
+
+Without a conflict, they can all ride the same train, as long as they don't change the same repo. But they share one departure time, so it's a waiting problem. A team that's almost ready asks: can you hold off fifteen minutes? And the teams already on board say: we've waited an hour and a half. It's not fair. Not even five more minutes.
+
+[pause]
+
+Chapter two: what it looks like with many small doors.
 -->
 
 ---
@@ -147,7 +186,7 @@ layout: section
 number: 3
 ---
 
-# The bridge: how we get there
+# How we get there
 
 <!--
 TODO: speaker notes
@@ -155,7 +194,7 @@ TODO: speaker notes
 
 ---
 layout: compare
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 leftLabel: today
 rightLabel: tomorrow
 ---
@@ -176,7 +215,7 @@ TODO: speaker notes
 
 ---
 layout: figure
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 caption: "TODO caption"
 figure: /images/TODO-split.svg
 alt: "TODO: clip 02 split beat."
@@ -190,7 +229,7 @@ TODO: speaker notes
 
 ---
 layout: figure
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 caption: "TODO caption"
 figure: /images/TODO-no-copies.svg
 alt: "TODO: clip 02 no-copies beat; application environments call the shared platform over the mesh."
@@ -204,7 +243,7 @@ TODO: speaker notes
 
 ---
 layout: figure
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 caption: "TODO caption"
 figure: /images/TODO-small-cis.svg
 alt: "TODO: clip 02 smaller-doors beat."
@@ -218,7 +257,7 @@ TODO: speaker notes
 
 ---
 layout: figure
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 caption: "TODO caption"
 figure: /images/TODO-two-syncs.svg
 alt: "TODO: clip 02 two-sync-flows beat. Within a domain, environments sync from the domain's CI. Across domains, every domain syncs the platform's last certified tag from QA."
@@ -242,7 +281,7 @@ TODO: speaker notes. A full environment is no longer needed.
 
 ---
 layout: figure
-kicker: 03 · The bridge
+kicker: 03 · How we get there
 caption: "TODO caption"
 figure: /images/TODO-manifests.svg
 alt: "TODO: clip 02 many-manifests beat."

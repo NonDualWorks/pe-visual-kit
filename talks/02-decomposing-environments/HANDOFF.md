@@ -9,10 +9,10 @@ Start here in a new session: read this file, then run the assistant-director ski
 The proposal: decomposing environments. Episode 01 ("Current state", `talks/01-promotion-windows/`) ends on the question *"How do we get changes to QA in smaller pieces, more often?"* and the close *"One door. Let's open more."* Episode 02 answers it.
 
 - The proposal itself: `proposal.md` in this folder, exported from the Claude doc [Decomposing environments: the proposal](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg). Read it first; it is the source of truth for the content. If the doc changes, re-export it here.
-- Main points from it: no choice of tests (green means merge); small CIs per group or domain instead of one door; compose back into one full manifest before QA (the manifest composer); the continuous delivery contract stays intact. The main sell: fewer competitors at each door, so the system rewards pushing small changes. The differ is a separate enhancement, not part of this episode.
+- Main points from it: no choice of tests (green means merge); small CIs per group or domain instead of one door; resolve back into one full manifest before QA (Manifold); the continuous delivery contract stays intact. The main sell: fewer competitors at each door, so the system rewards pushing small changes. The differ is a separate enhancement, not part of this episode.
 - Opening idea already agreed: the one big door from episode 01 splits into smaller doors, on the same scene, so it reads as the same picture changing.
 
-- The manifest composer's design: `manifold-design.md` in this folder, exported from the Claude doc [Manifold: design of the manifest tool](https://claude.ai/artifact/3JQupPhZhaXQdseZaRyFzV) (22 Dec). It is for implementation, not for the slides; the talk keeps the plain name "manifest composer".
+- Manifold's design: `manifold-design.md` in this folder, exported from the Claude doc [Manifold: design of the manifest tool](https://claude.ai/artifact/3JQupPhZhaXQdseZaRyFzV) (22 Dec). It is for implementation, not for the slides; the talk uses the same words (Manifold, resolve, index, manifest).
 
 ## Where it sits in the series
 

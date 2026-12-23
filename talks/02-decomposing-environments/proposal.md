@@ -6,7 +6,7 @@ Dec 12, 2026 · @Phanidhar Kandala
 
 ## The pitch
 
-Stop giving every feature environment a full copy of the product and stop funnelling everyone through one CI. Split the services into platform services and application services, and the application services into domains. Each group builds in its own environments, gets its own CI only where several environments share one, and produces its own manifest. Application environments call the shared platform over the Istio mesh instead of copying it. A manifest composer stitches the small manifests into the one full manifest.
+Stop giving every feature environment a full copy of the product and stop funnelling everyone through one CI. Split the services into platform services and application services, and the application services into domains. Each group builds in its own environments, gets its own CI only where several environments share one, and produces its own manifest. Application environments call the shared platform over the Istio mesh instead of copying it. Manifold, a small tool, resolves the small manifests into the one full manifest.
 
 **CD never notices.** It still receives a manifest, a tag and a release, exactly as today. How the manifest is produced changes; the contract does not.
 
@@ -29,7 +29,7 @@ Clip 1, [Promotion windows: how environments reach CI today](https://claude.ai/a
 3. **A CI only where an environment is shared.** A group with more than one development environment gets its own CI, and with it its own window, because a shared CI is a shared resource that needs synchronising. A group with one environment needs neither.
 4. **No more full copies.** Application environments call the shared platform over the Istio mesh, instead of each getting its own copy of it, the way a developer machine no longer clones the whole codebase.
 5. **Each group produces its own manifest.** Platform has one, each domain has one.
-6. **A manifest composer stitches them together** into the one full manifest, tagged as today.
+6. **Manifold resolves them** into the one full manifest, tagged as today.
 7. **CD is unchanged.** It still sees a manifest, a tag and a release.
 
 ## Two sync flows
@@ -70,7 +70,7 @@ Rollback itself works as it does today, including how much data has to be rolled
 
 ### Indexes and manifests
 
-Every group’s CI keeps an **index**: its own services and versions, plus a pointer (group and tag) to what it was certified with. QA’s index points at one tag of each group. The manifest composer resolves an index into the one full **manifest** and hands CD a one-entry index pointing at it, as today. The multi-entry index is kept beside it as provenance. The design of the composer, a small CLI called Manifold, is in [Manifold: design of the manifest tool](https://claude.ai/artifact/3JQupPhZhaXQdseZaRyFzV).
+Every group’s CI keeps an **index**: its own services and versions, plus a pointer (group and tag) to what it was certified with. QA’s index points at one tag of each group. Manifold resolves an index into the one full **manifest** and hands CD a one-entry index pointing at it, as today. The multi-entry index is kept beside it as provenance. Manifold’s design is in [Manifold: design of the manifest tool](https://claude.ai/artifact/3JQupPhZhaXQdseZaRyFzV).
 
 ### Promotion readiness
 
@@ -104,7 +104,7 @@ The one big CI environment that everyone shares goes away. What remains are smal
 - **No more choosing tests.** The flexibility to pick which tests run in a development environment goes away. Every development environment runs the same, standard set.
 - **Green means merge.** If the development environment is green, the change is merged there. The merge moves earlier, into the development environment.
 - **Small CIs where environments are shared.** Platform services build in their own environments; application services in theirs, clustered into domains. Where a group has several development environments working in parallel, they synchronise through a small shared CI of their own. Fewer people compete for each one, so it is faster.
-- **Compose, then QA.** Each group produces its own small manifest. Before QA, the manifest composer composes them into the one full manifest, so the contract with the CD system stays intact: CD never learns that the manifest was decomposed and composed back.
+- **Compose, then QA.** Each group produces its own small manifest. Before QA, Manifold resolves them into the one full manifest, so the contract with the CD system stays intact: CD never learns that the manifest was decomposed and composed back.
 
 This removes both halves of today's main catch: the double test run for diligent teams, and the batch rollback caused by one team that skipped tests.
 
@@ -142,8 +142,8 @@ Clip 2 starts on clip 1's landscape and recomposes it, mostly with the `view` ve
 3. **Split:** the build zone separates into a platform lane and application lanes, one per domain.
 4. **No copies:** application environments shrink to their own services and connect to the shared platform through the mesh.
 5. **Smaller doors:** each lane with more than one environment gets its own small CI and window; single-environment lanes have none.
-6. **Many manifests, one release:** each lane produces a manifest; they flow into the manifest composer and come out as one tagged manifest.
+6. **Many manifests, one release:** each lane produces a manifest; Manifold resolves them and they come out as one tagged manifest.
 7. **CD unchanged:** the deploy-only zone (QA to prod) is exactly as in clip 1, still receiving one tag.
 8. **The cost:** QA is where the full manifest meets end-to-end tests for the first time, which sets up the sandbox clip.
 
-Nouns to check before building: service kinds (platform or application) on `Workloads.Service`, the mesh boundary, and the manifest composer, drawn as a plain box until its form is known (`Artifacts` compose may already cover it). In clip 1, environments could be relabelled the same way, with platform and application services instead of example repos.
+Nouns to check before building: service kinds (platform or application) on `Workloads.Service`, the mesh boundary, and Manifold, drawn as a plain box until its form is known (`Artifacts` compose may already cover it). In clip 1, environments could be relabelled the same way, with platform and application services instead of example repos.

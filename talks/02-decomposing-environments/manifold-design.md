@@ -4,7 +4,7 @@
 
 Dec 22, 2026 · @Phanidhar Kandala
 
-Manifold is one Go CLI with four verbs: fetch, resolve, diff and ready. It is the codified manifest composer from the proposal [Decomposing environments](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg), designed on 22 Dec 2026 and kept here for implementation.
+Manifold is one Go CLI with four verbs: fetch, resolve, diff and ready. It resolves indexes into manifests for the proposal [Decomposing environments](https://claude.ai/artifact/HcLeZET3Z6hhbvnMhgoyqg), designed on 22 Dec 2026 and kept here for implementation.
 
 ## Where it sits
 
@@ -12,7 +12,7 @@ Manifold sits between the decomposed groups and CD, so CD keeps its contract. Ea
 
 - The multi-entry index is kept beside the manifest: it is the provenance, and the input to diff.
 - The manifest is always generated from the index, never edited by hand.
-- In the talk and the proposal, the plain-English name stays **manifest composer**; the tool is Manifold, and its verbs use the same ubiquitous language (environment, index, manifest, readiness).
+- One ubiquitous language: the talk, the proposal and the tool all say Manifold, resolve, index, manifest and readiness. "Composable" describes the manifests, never names a part.
 
 ## Indexes and manifests
 
@@ -179,5 +179,5 @@ The design was checked against John Ousterhout’s *A Philosophy of Software Des
 - Widen the compatibility window from zero once the system has earned confidence.
 - Fetch deepening step by step instead of full clones, only if full clones get slow.
 - Semantic versioning, so a tag itself says whether a change breaks.
-- The release manager’s flow (intent, impact, approve) on top of diff: the release journey side episode. Approval must pin the exact index tag reviewed, never “whatever is in QA”.
+- The release manager’s flow (intent, impact, approve) on top of diff: the release journey side episode. Approval must pin the exact index tag reviewed, never “whatever is in QA”. Manifold can back that UI: it would need a \`--output json\` flag on diff and ready, and perhaps a verb that maps changed services to test suites and tickets.
 - The name Manifold is a working name.
