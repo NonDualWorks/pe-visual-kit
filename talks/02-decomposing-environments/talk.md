@@ -58,7 +58,7 @@ A short recap; episode 01 is the full story.
 ### Chapter 2 · After: many small doors  (~2 min)
 6. section 2: After: many small doors ✓
 7. figure (animated clip 02, beats recap → smaller doors): the one door splits into smaller doors, on the same scene
-8. concept: the director's picture: one big hole the water has to flow through becomes many small holes, so the flow is continuous
+8. concept: From one funnel to many channels (director's water picture, kept as lanes: one funnel backs up; many channels flow continuously) · to do: a picture of the funnel becoming parallel channels, matching clip 02's lanes; animation later ✓
 9. default: each environment competes with a small subset of others for its own CI
 → land (punch, proposed): Fewer competitors at each door.
 

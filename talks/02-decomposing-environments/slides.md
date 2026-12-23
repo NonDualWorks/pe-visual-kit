@@ -161,18 +161,22 @@ And on the right, nothing changed. QA, staging, UAT, prod, exactly as today.
 layout: concept
 kicker: 02 · After
 items:
-  - { label: "today", title: "One big hole", text: "all the water has to flow through one opening, so it queues" }
-  - { label: "tomorrow", title: "Many small holes", text: "each takes a little, all the time, so the flow is continuous" }
+  - { label: "today", title: "One funnel", text: "everything pours into one neck, so it backs up and waits" }
+  - { label: "tomorrow", title: "Many channels", text: "each carries a little, all the time, so the flow never stops" }
 ---
 
-# One big hole, many small holes
+# From one funnel to many channels
+
+<!-- picture to come: a funnel becoming parallel channels, like the lanes in clip 02; animation later -->
 
 <!--
 Think of it as water.
 
-Today there's one big hole, and all the water has to get through it. So it queues, and it waits.
+Today, everything pours into one funnel. The neck is narrow, so the water backs up and waits.
 
-Tomorrow there are many small holes. Each one takes a little, all the time. The flow doesn't stop.
+Tomorrow, it runs in many channels, side by side, like the lanes in the picture. Each one carries a little, all the time.
+
+The flow never stops. That's the point: continuous, not in batches.
 -->
 
 ---
