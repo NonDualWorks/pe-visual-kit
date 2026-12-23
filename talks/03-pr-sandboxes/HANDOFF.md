@@ -26,3 +26,8 @@ It opens on episode 02's closing picture: the domain doors shrinking down to one
 ## Episode content, once the PoC exists
 
 Use the PoC's own results and screenshots as the evidence. Likely chapters: why full copies and domain doors still cost; one baseline, many sandboxes; how a request finds its sandbox; data and queues; what's proven, and what's next (the laptop).
+
+## Settled in episode 02 (2026-12-22)
+
+- The baseline is QA. There is no separate baseline environment: namespaces per feature come and go, and are all tested against QA. Use "baseline" for QA in this episode's words.
+- Before PR sandboxes there is an intermediate phase: domains stop copying the platform and call QA's platform over the mesh. Episode 02 itself has no mesh; each environment still copies the platform from QA.

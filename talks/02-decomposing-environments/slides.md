@@ -452,14 +452,14 @@ kicker: 04 · The cost
 
 # Next: winning the confidence back early
 
-- PR sandboxes on a shared baseline test each change against the real platform
+- PR sandboxes test each change against QA, the baseline, before it merges
 - Contract tests guard the line between platform and domains
 - QA becomes a confirmation, not the first surprise
 
 <!--
 Winning that confidence back early is the next episode.
 
-PR sandboxes on a shared baseline test each change against the real platform, before it merges. Contract tests guard the line between the platform and the domains.
+PR sandboxes test each change against QA, our baseline, before it merges. Namespaces per feature come and go; QA stays. Contract tests guard the line between the platform and the domains.
 
 Then QA becomes a confirmation, not the first surprise.
 -->
