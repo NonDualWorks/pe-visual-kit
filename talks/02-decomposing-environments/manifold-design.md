@@ -174,6 +174,29 @@ The design was checked against John Ousterhout’s *A Philosophy of Software Des
 | Make it obvious | hidden rules made visible | `manifold config` prints every applied default; ready names the exact service that is behind |
 | Design it twice | two real options before choosing | done for the resolve/diff boundary and for fetch |
 
+## Manifold and manif
+
+manif ([CLI ergonomics](https://claude.ai/artifact/1hyfQBaAKNtC7fdXqrVBnQ)) is the deploy side: it moves a manifest between deploy-only environments. Manifold is the side before QA: it produces, checks and resolves indexes. They complement each other and meet at one point, the diff.
+
+|  | Manifold | manif |
+| --- | --- | --- |
+| Where | build environments, domain CIs, into QA | QA onward: staging, UAT, prod |
+| Verbs | fetch, resolve, diff, ready | promote, rollback, redeploy |
+| Question it answers | is this ready, and what is the full manifest? | what gets deployed, and why? |
+| Diff | computes it | consumes it: promote’s default mode deploys only what changed |
+
+manif’s three deploy modes:
+
+- **diff** (default for promote): only the components whose version changed since the target’s pinned manifest. Not all 100 services, and no Helm run bailing out on them.
+- **all** (redeploy, rollback): every component, with `--reason`. Rollback is always all: a return to a known-good full state, never partial.
+- **manual** (`--only`, `--except`): a named set, such as one urgent fix. A hotfix lane is urgent care; deploying one component now is the emergency.
+
+Valid reasons to redeploy when no code changed: a rotated secret or credential; changed configuration or Helm values; an infrastructure change underneath (cluster or node upgrade, mesh or sidecar upgrade, certificate rotation); repairing drift after a manual change; rebuilding an environment; recovering a stuck or failed Helm release.
+
+To take from manif into Manifold: the verb records the intent; `--only` and `--except` rather than include or exclude; `--reason`, required on edges that need it; validation that warns rather than fails when a flag has no effect.
+
+Open: one diff core shared by both, as a Go package; whether the two stay separate CLIs or become one; and one syntax for source and target (`qa→stg` in manif, `--to` in Manifold). The names manif and Manifold are close enough to confuse.
+
 ## Later, not now
 
 - Widen the compatibility window from zero once the system has earned confidence.
