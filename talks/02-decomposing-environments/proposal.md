@@ -27,7 +27,7 @@ Clip 1, [Promotion windows: how environments reach CI today](https://claude.ai/a
 1. **Split the services in two.** Platform services and application services are developed in separate sets of environments. This matches the team structure, which already largely follows it (team topologies).
 2. **Split the application services into domains.** Services that change together are clustered into a domain.
 3. **A CI only where an environment is shared.** A group with more than one development environment gets its own CI, and with it its own window, because a shared CI is a shared resource that needs synchronising. A group with one environment needs neither.
-4. **Platform copies stay as today.** Each application environment still gets its own copy of the platform, through today’s custom means (not a full copy of the product). Calling QA’s platform over the mesh instead is a later phase, and PR sandboxes against QA come after it (episode 03).
+4. **Platform copies stay as today.** Each application environment still gets its own copy of the platform, through today’s custom means (not a full copy of the product). Calling one baseline platform over the mesh instead is a later phase, and PR sandboxes against that baseline come after it (episode 03).
 5. **Each group produces its own manifest.** Platform has one, each domain has one.
 6. **Manifold resolves them** into the one full manifest, tagged as today.
 7. **CD is unchanged.** It still sees a manifest, a tag and a release.
@@ -119,7 +119,7 @@ The proposal lands in two steps. Each step pays off on its own and leads toward 
 | 1 · Green means merge | Every development environment runs the same standard tests; green means merge; the shared CI environment, a full environment, is decommissioned | test runs per change, two down to one; one full environment fewer | environments still queue one at a time to merge into main, so the wait barely changes |
 | 2 · Domains | Application services split into domains; a small CI per domain with several environments; the platform syncs and certifies through QA | wait time: each environment competes with a few in its domain, not with everyone | the contract with CD, and rollback as today |
 
-Milestone 1 is small, but it removes the double test run straight away. The wait time drops only with milestone 2. A later phase follows, before PR sandboxes: domains stop copying the platform and call QA’s platform over the mesh instead. QA is the baseline: there is no separate baseline environment. It is the stepping stone to PR sandboxes, where namespaces per feature come and go and are all tested against QA.
+Milestone 1 is small, but it removes the double test run straight away. The wait time drops only with milestone 2. A later phase follows, before PR sandboxes: domains stop copying the platform and call one platform over the mesh instead: a separate baseline environment, not QA, which other teams rely on heavily and would become crowded. The baseline runs QA’s certified platform and is highly available: it deploys blue-green, so environments calling it never see a deploy in progress. It is the stepping stone to PR sandboxes, where namespaces per feature come and go and are all tested against the baseline.
 
 ## The trade-off: integration risk moves to QA
 
@@ -131,7 +131,7 @@ The talk is three steps, each a clip, each answering the problem the previous on
 
 1. **The current system** (clip 1): one CI, one window, full copies. It works, at the cost of waits, rejections and double test runs.
 2. **Decompose** (clip 2, this doc): platform and domains build independently, the windows shrink to where CI is still shared, and manifests are composed back into one. The cost: integration risk moves to QA.
-3. **Win the confidence back early** (later clip): PR sandboxes over the mesh test each change against QA, the baseline, and contract tests guard the line between platform and application services. QA becomes a confirmation rather than the first surprise.
+3. **Win the confidence back early** (later clip): PR sandboxes over the mesh test each change against a separate, highly available baseline running QA’s certified platform, and contract tests guard the line between platform and application services. QA becomes a confirmation rather than the first surprise.
 
 ## Clip 2: beats and visuals
 

@@ -29,5 +29,5 @@ Use the PoC's own results and screenshots as the evidence. Likely chapters: why 
 
 ## Settled in episode 02 (2026-12-22)
 
-- The baseline is QA. There is no separate baseline environment: namespaces per feature come and go, and are all tested against QA. Use "baseline" for QA in this episode's words.
-- Before PR sandboxes there is an intermediate phase: domains stop copying the platform and call QA's platform over the mesh. Episode 02 itself has no mesh; each environment still copies the platform from QA.
+- The baseline is a separate environment, not QA: QA would become crowded, and other teams rely heavily on it. It is highly available, deployed blue-green so callers never see a deploy in progress, and runs QA's certified platform. Namespaces per feature come and go, all tested against it.
+- Before PR sandboxes there is an intermediate phase: domains stop copying the platform and call the baseline's platform over the mesh. Episode 02 itself has no mesh; each environment still copies the platform from QA.
