@@ -8,7 +8,8 @@
     "clips/*",
     "talks/clips-demo",
     "talks/01-promotion-windows",
-    "talks/02-decomposing-environments"
+    "talks/02-decomposing-environments",
+    "talks/04-pr-sandboxes"
   ],
   "scripts": {
     "test": "vitest run",
@@ -29,7 +30,8 @@
     "talk:01": "npm run dev -w pe-talk-01-promotion-windows",
     "talk:01:export": "node scripts/export-talk.mjs talks/01-promotion-windows",
     "talk:02": "npm run dev -w pe-talk-02-decomposing-environments",
-    "talk:02:export": "node scripts/export-talk.mjs talks/02-decomposing-environments"
+    "talk:02:export": "node scripts/export-talk.mjs talks/02-decomposing-environments",
+    "talk:04": "npm run dev -w pe-talk-04-pr-sandboxes"
   },
   "devDependencies": {
     "vitest": "^3.2.0",
