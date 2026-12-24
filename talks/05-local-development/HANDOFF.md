@@ -1,12 +1,12 @@
-# Episode 04 · handoff: local development, back again
+# Episode 05 · handoff: local development, back again
 
-Start here only after the sandbox PoC's laptop stage works (stage 4 in `../03-pr-sandboxes/HANDOFF.md`). Then run the assistant-director skill from stage 1.
+Start here only after the sandbox PoC's laptop stage works (stage 4 in `../04-pr-sandboxes/HANDOFF.md`). Then run the assistant-director skill from stage 1.
 
-Read first: `../SERIES.md`, `../03-pr-sandboxes/HANDOFF.md`, and `../02-decomposing-environments/HANDOFF.md` for how the director works.
+Read first: `../SERIES.md`, `../04-pr-sandboxes/HANDOFF.md`, and `../02-decomposing-environments/HANDOFF.md` for how the director works.
 
 ## What it is
 
-Bring back local development, which the team gave up on: with hundreds of microservices, nobody can run the whole system on a laptop. Once a request can carry its own identity and data isolation (episode 03), a laptop is just one more sandbox. Requests tagged with your identity are routed to the service running on your machine, and everything else stays on the shared baseline.
+Bring back local development, which the team gave up on: with hundreds of microservices, nobody can run the whole system on a laptop. Once a request can carry its own identity and data isolation (episode 04), a laptop is just one more sandbox. Requests tagged with your identity are routed to the service running on your machine, and everything else stays on the shared baseline.
 
 ## Settled so far
 

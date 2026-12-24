@@ -18,8 +18,9 @@ The proposal: decomposing environments. Episode 01 ("Current state", `talks/01-p
 
 1. Episode 01 · current state (done, ready to record): the unit of promotion is a whole environment.
 2. Episode 02 · decomposition (this one): the unit shrinks to a domain or group.
-3. Episode 03 · PR sandboxes on a shared baseline: the unit shrinks to one PR. Still a vision; it needs the PoC first (`pr-sandboxes-poc`).
-4. Later · local development against the shared baseline (Telepresence or mirrord), after the sandbox PoC.
+3. Episode 03 · one platform, over the mesh: domains stop copying the platform and call one baseline (`talks/03-mesh-baseline/`).
+4. Episode 04 · PR sandboxes on that baseline: the unit shrinks to one PR (`talks/04-pr-sandboxes/`).
+5. Episode 05 · local development against the baseline (Telepresence or mirrord), after the sandbox PoC.
 - The release journey (`talks/side-release-journey/release-journey.md`, exported from its [doc](https://claude.ai/artifact/HbGm5CwzAPB7b2bVUh4EqN)) is a side episode, not in this line.
 
 ## Read before writing

@@ -478,14 +478,16 @@ kicker: 04 · The cost
 
 # Next: winning the confidence back early
 
-- PR sandboxes test each change against a shared baseline, before it merges
-- Contract tests guard the line between platform and domains
+- One baseline, called over the mesh, instead of a platform copy in every environment
+- PR sandboxes test each change against that baseline, before it merges
 - QA becomes a confirmation, not the first surprise
 
 <!--
-Winning that confidence back early is the next episode.
+Winning that confidence back early is where the series goes next.
 
-PR sandboxes test each change against a shared baseline, before it merges: its own environment, running QA's certified platform, so QA isn't crowded. Namespaces per feature come and go; the baseline stays. Contract tests guard the line between the platform and the domains.
+First, in the next episode, domains stop copying the platform. They call one baseline over the mesh: its own environment, running QA's certified manifest, so QA isn't crowded.
+
+Then PR sandboxes test each change against that same baseline, before it merges. Namespaces per change come and go; the baseline stays. Contract tests guard the line between the platform and the domains.
 
 Then QA becomes a confirmation, not the first surprise.
 -->
