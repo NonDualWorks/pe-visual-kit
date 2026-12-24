@@ -1,0 +1,3319 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "https://excalidraw.com",
+  "elements": [
+    {
+      "id": "text-1e",
+      "type": "text",
+      "x": 0,
+      "y": 16,
+      "width": 9.6,
+      "height": 20,
+      "angle": 0,
+      "strokeColor": "#6f7871",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1707144929,
+      "version": 1,
+      "versionNonce": 202881428,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": " ",
+      "originalText": " ",
+      "fontSize": 16,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "landscape"
+      }
+    },
+    {
+      "id": "rectangle-1f",
+      "type": "rectangle",
+      "x": -20,
+      "y": -8,
+      "width": 270,
+      "height": 176,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#efe9dc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 763980668,
+      "version": 1,
+      "versionNonce": 1521638744,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-qa",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1g",
+      "type": "text",
+      "x": 0,
+      "y": 10,
+      "width": 26.4,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#2c3a34",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 640633283,
+      "version": 1,
+      "versionNonce": 244686893,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "QA",
+      "originalText": "QA",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-qa",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1h",
+      "type": "rectangle",
+      "x": 40,
+      "y": 64,
+      "width": 150,
+      "height": 56,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1k"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 120953503,
+      "version": 1,
+      "versionNonce": 1685990767,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "arrow-38"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-39"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3a"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Env",
+        "name": "qa",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-qa",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1i",
+      "type": "text",
+      "x": 52,
+      "y": 72,
+      "width": 24,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1k"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1272543498,
+      "version": 1,
+      "versionNonce": 324953170,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "QA",
+      "originalText": "QA",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Env",
+        "name": "qa",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-qa",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1j",
+      "type": "text",
+      "x": 52,
+      "y": 97,
+      "width": 93.6,
+      "height": 16.25,
+      "angle": 0,
+      "strokeColor": "#6f7871",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1k"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 593911382,
+      "version": 1,
+      "versionNonce": 1937116719,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "certified #7",
+      "originalText": "certified #7",
+      "fontSize": 13,
+      "fontFamily": 8,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Env",
+        "name": "qa",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-qa",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1l",
+      "type": "rectangle",
+      "x": -20,
+      "y": 200,
+      "width": 1116,
+      "height": 416,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#efe9dc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 828185175,
+      "version": 1,
+      "versionNonce": 1918493520,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-domains",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1m",
+      "type": "text",
+      "x": 0,
+      "y": 218,
+      "width": 250.79999999999998,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#2c3a34",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1663394339,
+      "version": 1,
+      "versionNonce": 1442060186,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "domain environments",
+      "originalText": "domain environments",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-domains",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1n",
+      "type": "rectangle",
+      "x": 40,
+      "y": 272,
+      "width": 300,
+      "height": 296,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1152304548,
+      "version": 1,
+      "versionNonce": 918895561,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-1o"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1o",
+      "type": "text",
+      "x": 52,
+      "y": 282,
+      "width": 108,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1880379893,
+      "version": 1,
+      "versionNonce": 126507254,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ns: pay-1",
+      "originalText": "ns: pay-1",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": "rectangle-1n",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1p",
+      "type": "rectangle",
+      "x": 96,
+      "y": 336,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1t"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1335649413,
+      "version": 1,
+      "versionNonce": 1378764689,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "arrow-38"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1q",
+      "type": "rectangle",
+      "x": 88,
+      "y": 344,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1t"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1684598542,
+      "version": 1,
+      "versionNonce": 640443580,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1r",
+      "type": "rectangle",
+      "x": 80,
+      "y": 352,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1t"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1824951615,
+      "version": 1,
+      "versionNonce": 312724078,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-1s"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1s",
+      "type": "text",
+      "x": 89.8,
+      "y": 372.75,
+      "width": 140.4,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-1t"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 841414375,
+      "version": 1,
+      "versionNonce": 555079914,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "platform copy",
+      "originalText": "platform copy",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-1r",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1u",
+      "type": "rectangle",
+      "x": 80,
+      "y": 464,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 109065075,
+      "version": 1,
+      "versionNonce": 1197816528,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-1v"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3b"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1v",
+      "type": "text",
+      "x": 112,
+      "y": 483.5,
+      "width": 96,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 951911260,
+      "version": 1,
+      "versionNonce": 836601,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "payments",
+      "originalText": "payments",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-1u",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-pay1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1w",
+      "type": "rectangle",
+      "x": 388,
+      "y": 272,
+      "width": 300,
+      "height": 296,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1728861225,
+      "version": 1,
+      "versionNonce": 498185908,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-1x"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-1x",
+      "type": "text",
+      "x": 400,
+      "y": 282,
+      "width": 108,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 410085962,
+      "version": 1,
+      "versionNonce": 1902697303,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ns: pay-2",
+      "originalText": "ns: pay-2",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": "rectangle-1w",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1y",
+      "type": "rectangle",
+      "x": 444,
+      "y": 336,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-22"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1520898217,
+      "version": 1,
+      "versionNonce": 1401876465,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "arrow-39"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-1z",
+      "type": "rectangle",
+      "x": 436,
+      "y": 344,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-22"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 621641398,
+      "version": 1,
+      "versionNonce": 462923327,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-20",
+      "type": "rectangle",
+      "x": 428,
+      "y": 352,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-22"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1204570582,
+      "version": 1,
+      "versionNonce": 559337550,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-21"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-21",
+      "type": "text",
+      "x": 437.8,
+      "y": 372.75,
+      "width": 140.4,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-22"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1618465966,
+      "version": 1,
+      "versionNonce": 1663050573,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "platform copy",
+      "originalText": "platform copy",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-20",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-23",
+      "type": "rectangle",
+      "x": 428,
+      "y": 464,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 2028000776,
+      "version": 1,
+      "versionNonce": 583409801,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-24"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3c"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-24",
+      "type": "text",
+      "x": 460,
+      "y": 483.5,
+      "width": 96,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1821440960,
+      "version": 1,
+      "versionNonce": 501104686,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "payments",
+      "originalText": "payments",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-23",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-pay2",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-pay2",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-25",
+      "type": "rectangle",
+      "x": 736,
+      "y": 272,
+      "width": 300,
+      "height": 296,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1715981745,
+      "version": 1,
+      "versionNonce": 1563064458,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-26"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-26",
+      "type": "text",
+      "x": 748,
+      "y": 282,
+      "width": 108,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 993998420,
+      "version": 1,
+      "versionNonce": 70606899,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ns: cat-1",
+      "originalText": "ns: cat-1",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": "rectangle-25",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "ns-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-27",
+      "type": "rectangle",
+      "x": 792,
+      "y": 336,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2b"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 209073840,
+      "version": 1,
+      "versionNonce": 1177673387,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "arrow-3a"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-28",
+      "type": "rectangle",
+      "x": 784,
+      "y": 344,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2b"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1432444140,
+      "version": 1,
+      "versionNonce": 832615834,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-29",
+      "type": "rectangle",
+      "x": 776,
+      "y": 352,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2b"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1042469409,
+      "version": 1,
+      "versionNonce": 1204025335,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2a"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2a",
+      "type": "text",
+      "x": 785.8,
+      "y": 372.75,
+      "width": 140.4,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2b"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 9523377,
+      "version": 1,
+      "versionNonce": 141430709,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "platform copy",
+      "originalText": "platform copy",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-29",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "copy-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2c",
+      "type": "rectangle",
+      "x": 776,
+      "y": 464,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 151240326,
+      "version": 1,
+      "versionNonce": 1224860193,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2d"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3d"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2d",
+      "type": "text",
+      "x": 814,
+      "y": 483.5,
+      "width": 84,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 706607099,
+      "version": 1,
+      "versionNonce": 148510528,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "catalog",
+      "originalText": "catalog",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-2c",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Service",
+        "name": "svc-cat1",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-domains",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "ns-cat1",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2e",
+      "type": "rectangle",
+      "x": -20,
+      "y": 648,
+      "width": 1650,
+      "height": 304,
+      "angle": 0,
+      "strokeColor": "transparent",
+      "backgroundColor": "#efe9dc",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 0,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 451283402,
+      "version": 1,
+      "versionNonce": 1974466421,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-baseline",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2f",
+      "type": "text",
+      "x": 0,
+      "y": 666,
+      "width": 448.8,
+      "height": 27.5,
+      "angle": 0,
+      "strokeColor": "#2c3a34",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1996870584,
+      "version": 1,
+      "versionNonce": 1136464669,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "baseline · QA's certified manifest",
+      "originalText": "baseline · QA's certified manifest",
+      "fontSize": 22,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": null,
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Layout.Column",
+        "name": "col-baseline",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2g",
+      "type": "rectangle",
+      "x": 40,
+      "y": 720,
+      "width": 480,
+      "height": 184,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 816274684,
+      "version": 1,
+      "versionNonce": 365316208,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2h"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "bl-blue",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2h",
+      "type": "text",
+      "x": 52,
+      "y": 730,
+      "width": 180,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1190450851,
+      "version": 1,
+      "versionNonce": 1885602195,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ns: blue · live",
+      "originalText": "ns: blue · live",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": "rectangle-2g",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "bl-blue",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2i",
+      "type": "rectangle",
+      "x": 96,
+      "y": 784,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2m"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 956660397,
+      "version": 1,
+      "versionNonce": 1613162146,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "arrow",
+          "id": "arrow-3b"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3c"
+        },
+        {
+          "type": "arrow",
+          "id": "arrow-3d"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2j",
+      "type": "rectangle",
+      "x": 88,
+      "y": 792,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2m"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1192909346,
+      "version": 1,
+      "versionNonce": 300530108,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2k",
+      "type": "rectangle",
+      "x": 80,
+      "y": 800,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2m"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 636807783,
+      "version": 1,
+      "versionNonce": 267570035,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2l"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2l",
+      "type": "text",
+      "x": 116.80000000000001,
+      "y": 820.75,
+      "width": 86.39999999999999,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2m"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 906506427,
+      "version": 1,
+      "versionNonce": 844946445,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "platform",
+      "originalText": "platform",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-2k",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2n",
+      "type": "rectangle",
+      "x": 320,
+      "y": 784,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2r"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1400422771,
+      "version": 1,
+      "versionNonce": 1317338675,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2o",
+      "type": "rectangle",
+      "x": 312,
+      "y": 792,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2r"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 116909608,
+      "version": 1,
+      "versionNonce": 1904147099,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2p",
+      "type": "rectangle",
+      "x": 304,
+      "y": 800,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2r"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 637040582,
+      "version": 1,
+      "versionNonce": 767592329,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2q"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2q",
+      "type": "text",
+      "x": 319.2,
+      "y": 820.75,
+      "width": 129.6,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2r"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1913951468,
+      "version": 1,
+      "versionNonce": 1457334241,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "every domain",
+      "originalText": "every domain",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-2p",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-blue",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2s",
+      "type": "rectangle",
+      "x": 568,
+      "y": 720,
+      "width": 750,
+      "height": 184,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "#fcfaf5",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1859322532,
+      "version": 1,
+      "versionNonce": 1573883101,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2t"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "bl-green",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2t",
+      "type": "text",
+      "x": 580,
+      "y": 730,
+      "width": 192,
+      "height": 25,
+      "angle": 0,
+      "strokeColor": "#5c665f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1382188452,
+      "version": 1,
+      "versionNonce": 1596821496,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "ns: green · next",
+      "originalText": "ns: green · next",
+      "fontSize": 20,
+      "fontFamily": 5,
+      "textAlign": "left",
+      "verticalAlign": "top",
+      "containerId": "rectangle-2s",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Places.Namespace",
+        "name": "bl-green",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2u",
+      "type": "rectangle",
+      "x": 624,
+      "y": 784,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2y"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 539891645,
+      "version": 1,
+      "versionNonce": 1395539450,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2v",
+      "type": "rectangle",
+      "x": 616,
+      "y": 792,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2y"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1817751854,
+      "version": 1,
+      "versionNonce": 665411661,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2w",
+      "type": "rectangle",
+      "x": 608,
+      "y": 800,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "#dce6d9",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2y"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 173379952,
+      "version": 1,
+      "versionNonce": 479890633,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-2x"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-2x",
+      "type": "text",
+      "x": 644.8,
+      "y": 820.75,
+      "width": 86.39999999999999,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#2f6b4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-2y"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 2042129001,
+      "version": 1,
+      "versionNonce": 1814642677,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "platform",
+      "originalText": "platform",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-2w",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-platform-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-2z",
+      "type": "rectangle",
+      "x": 848,
+      "y": 784,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-33"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 906183984,
+      "version": 1,
+      "versionNonce": 312685921,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-30",
+      "type": "rectangle",
+      "x": 840,
+      "y": 792,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-33"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1147021475,
+      "version": 1,
+      "versionNonce": 1450232771,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-31",
+      "type": "rectangle",
+      "x": 832,
+      "y": 800,
+      "width": 160,
+      "height": 64,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "#e8e0ef",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-33"
+      ],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 514164035,
+      "version": 1,
+      "versionNonce": 743625106,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-32"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-32",
+      "type": "text",
+      "x": 847.2,
+      "y": 820.75,
+      "width": 129.6,
+      "height": 22.5,
+      "angle": 0,
+      "strokeColor": "#6b4e8c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [
+        "group-33"
+      ],
+      "frameId": null,
+      "roundness": null,
+      "seed": 338332121,
+      "version": 1,
+      "versionNonce": 16677356,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "every domain",
+      "originalText": "every domain",
+      "fontSize": 18,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-31",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Workloads.Group",
+        "name": "bl-apps-next",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-34",
+      "type": "rectangle",
+      "x": 1056,
+      "y": 784,
+      "width": 222,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#a9671c",
+      "backgroundColor": "#f2d48a",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1873767498,
+      "version": 1,
+      "versionNonce": 914651612,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-35"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Annotations.Badge",
+        "name": "next-badge",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-35",
+      "type": "text",
+      "x": 1074.6,
+      "y": 790.25,
+      "width": 184.79999999999998,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#a9671c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 1031664179,
+      "version": 1,
+      "versionNonce": 1463294226,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "next deploy lands here",
+      "originalText": "next deploy lands here",
+      "fontSize": 14,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-34",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Annotations.Badge",
+        "name": "next-badge",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "bl-green",
+            "kit": "Places.Namespace"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rectangle-36",
+      "type": "rectangle",
+      "x": 1366,
+      "y": 797,
+      "width": 204,
+      "height": 30,
+      "angle": 0,
+      "strokeColor": "#3f8f4f",
+      "backgroundColor": "#d3ebcb",
+      "fillStyle": "solid",
+      "strokeWidth": 1,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1790949769,
+      "version": 1,
+      "versionNonce": 1834605767,
+      "isDeleted": false,
+      "boundElements": [
+        {
+          "type": "text",
+          "id": "text-37"
+        }
+      ],
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "customData": {
+        "kit": "Annotations.Badge",
+        "name": "mesh-badge",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "text-37",
+      "type": "text",
+      "x": 1384,
+      "y": 803.25,
+      "width": 168,
+      "height": 17.5,
+      "angle": 0,
+      "strokeColor": "#3f8f4f",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": null,
+      "seed": 324343871,
+      "version": 1,
+      "versionNonce": 1247210411,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "text": "called over the mesh",
+      "originalText": "called over the mesh",
+      "fontSize": 14,
+      "fontFamily": 5,
+      "textAlign": "center",
+      "verticalAlign": "middle",
+      "containerId": "rectangle-36",
+      "lineHeight": 1.25,
+      "autoResize": true,
+      "customData": {
+        "kit": "Annotations.Badge",
+        "name": "mesh-badge",
+        "within": [
+          {
+            "name": "landscape",
+            "kit": "Layout.Column"
+          },
+          {
+            "name": "col-baseline",
+            "kit": "Layout.Column"
+          }
+        ]
+      }
+    },
+    {
+      "id": "arrow-38",
+      "type": "arrow",
+      "x": 115,
+      "y": 130,
+      "width": 53,
+      "height": 196,
+      "angle": 0,
+      "strokeColor": "#a9671c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1537189383,
+      "version": 1,
+      "versionNonce": 1813735649,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          53,
+          196
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-1h",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-1p",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.sync-forced",
+        "name": "qa-copy-pay1"
+      }
+    },
+    {
+      "id": "arrow-39",
+      "type": "arrow",
+      "x": 200,
+      "y": 92,
+      "width": 316,
+      "height": 234,
+      "angle": 0,
+      "strokeColor": "#a9671c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 72708336,
+      "version": 1,
+      "versionNonce": 715807858,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          316,
+          234
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-1h",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-1y",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.sync-forced",
+        "name": "qa-copy-pay2"
+      }
+    },
+    {
+      "id": "arrow-3a",
+      "type": "arrow",
+      "x": 200,
+      "y": 92,
+      "width": 664,
+      "height": 234,
+      "angle": 0,
+      "strokeColor": "#a9671c",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "dashed",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1896716935,
+      "version": 1,
+      "versionNonce": 605363187,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          664,
+          234
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-1h",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-27",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.sync-forced",
+        "name": "qa-copy-cat1"
+      }
+    },
+    {
+      "id": "arrow-3b",
+      "type": "arrow",
+      "x": 160,
+      "y": 538,
+      "width": 8,
+      "height": 236,
+      "angle": 0,
+      "strokeColor": "#6f7871",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 676414948,
+      "version": 1,
+      "versionNonce": 884585920,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          236
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-1u",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-2i",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.request",
+        "name": "svc-pay1-bl-platform"
+      }
+    },
+    {
+      "id": "arrow-3c",
+      "type": "arrow",
+      "x": 418,
+      "y": 496,
+      "width": 152,
+      "height": 328,
+      "angle": 0,
+      "strokeColor": "#6f7871",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1429591019,
+      "version": 1,
+      "versionNonce": 548565451,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -152,
+          328
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-23",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-2i",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.request",
+        "name": "svc-pay2-bl-platform"
+      }
+    },
+    {
+      "id": "arrow-3d",
+      "type": "arrow",
+      "x": 856,
+      "y": 538,
+      "width": 688,
+      "height": 236,
+      "angle": 0,
+      "strokeColor": "#6f7871",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 2
+      },
+      "seed": 1329517711,
+      "version": 1,
+      "versionNonce": 1748120733,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1,
+      "link": null,
+      "locked": false,
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          -688,
+          236
+        ]
+      ],
+      "lastCommittedPoint": null,
+      "startBinding": {
+        "elementId": "rectangle-2c",
+        "focus": 0,
+        "gap": 10
+      },
+      "endBinding": {
+        "elementId": "rectangle-2i",
+        "focus": 0,
+        "gap": 10
+      },
+      "startArrowhead": null,
+      "endArrowhead": "arrow",
+      "elbowed": false,
+      "customData": {
+        "kit": "Links.request",
+        "name": "svc-cat1-bl-platform"
+      }
+    }
+  ],
+  "appState": {
+    "viewBackgroundColor": "#f7f3ea",
+    "gridSize": null
+  },
+  "files": {}
+}

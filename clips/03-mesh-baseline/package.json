@@ -1,0 +1,24 @@
+{
+  "name": "pe-clip-03-mesh-baseline",
+  "private": true,
+  "type": "module",
+  "description": "Clip 03, one platform over the mesh: the platform copies in every domain environment give way to one blue-green baseline, called over the mesh.",
+  "scripts": {
+    "draw": "pe-draw scene.yaml --out out",
+    "dev": "vite",
+    "build": "vite build --base ./"
+  },
+  "dependencies": {
+    "@nondualworks/pe-nouns": "*",
+    "@nondualworks/pe-verbs": "*",
+    "gsap": "^3.13.0"
+  },
+  "exports": {
+    ".": "./clip.ts",
+    "./picture": "./out/scene.svg",
+    "./package.json": "./package.json"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

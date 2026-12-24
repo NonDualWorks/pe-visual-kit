@@ -6,7 +6,7 @@ One story across episodes: **the unit of promotion keeps shrinking**, so changes
 | --- | --- | --- | --- | --- |
 | 01 | Current state | a whole environment | `01-promotion-windows/` | ready to record |
 | 02 | Decomposing environments (the proposal) | a domain or group | `02-decomposing-environments/` | locked; the director proofreads, then records |
-| 03 | One platform, over the mesh | a domain, without its platform copy | `03-mesh-baseline/` | drafted in full for the director's review |
+| 03 | One platform, over the mesh | a domain, without its platform copy | `03-mesh-baseline/` | drafted in full (26 slides, 8:10, clip 03); the director proofreads |
 | 04 | PR sandboxes on a shared baseline | one PR | `04-pr-sandboxes/` | restyled onto kolam from the insiders deck; the PoC's evidence comes later |
 | 05 | Local development, back again | your laptop, as one more sandbox | `05-local-development/` | handoff written; waits on the PoC's laptop stage |
 | side | The release journey | (what gets deployed, not how changes get in) | `side-release-journey/` | handoff written; any time |

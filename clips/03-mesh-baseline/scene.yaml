@@ -1,0 +1,143 @@
+# Clip 03: one platform, over the mesh (episode 03). Starts where clip 02 ends: domain environments,
+# each with its own platform copy synced from QA. The copies go; domains call one baseline instead.
+title: One platform, over the mesh
+layout: column
+nodes:
+- id: landscape
+  is: Layout.Column
+  layout: column
+  contains:
+  - id: col-qa
+    is: Layout.Column
+    label: QA
+    header: strong
+    zone: tint
+    layout: column
+    contains:
+    - id: qa
+      is: Places.Env
+      view: compact
+      label: QA
+      certified: '#7'
+  - id: col-domains
+    is: Layout.Column
+    label: domain environments
+    header: strong
+    zone: tint
+    layout: row
+    contains:
+    - id: ns-pay1
+      is: Places.Namespace
+      label: pay-1
+      layout: column
+      contains:
+      - id: copy-pay1
+        is: Workloads.Group
+        view: collapsed
+        owner: platform
+        label: platform copy
+      - id: svc-pay1
+        is: Workloads.Service
+        owner: app
+        label: payments
+    - id: ns-pay2
+      is: Places.Namespace
+      label: pay-2
+      layout: column
+      contains:
+      - id: copy-pay2
+        is: Workloads.Group
+        view: collapsed
+        owner: platform
+        label: platform copy
+      - id: svc-pay2
+        is: Workloads.Service
+        owner: app
+        label: payments
+    - id: ns-cat1
+      is: Places.Namespace
+      label: cat-1
+      layout: column
+      contains:
+      - id: copy-cat1
+        is: Workloads.Group
+        view: collapsed
+        owner: platform
+        label: platform copy
+      - id: svc-cat1
+        is: Workloads.Service
+        owner: app
+        label: catalog
+  - id: col-baseline
+    is: Layout.Column
+    label: baseline · QA's certified manifest
+    header: strong
+    zone: tint
+    layout: row
+    contains:
+    - id: bl-blue
+      is: Places.Namespace
+      variant: baseline
+      label: blue · live
+      layout: row
+      contains:
+      - id: bl-platform
+        is: Workloads.Group
+        view: collapsed
+        owner: platform
+        label: platform
+      - id: bl-apps
+        is: Workloads.Group
+        view: collapsed
+        owner: app
+        label: every domain
+    - id: bl-green
+      is: Places.Namespace
+      variant: baseline
+      label: green · next
+      layout: row
+      contains:
+      - id: bl-platform-next
+        is: Workloads.Group
+        view: collapsed
+        owner: platform
+        label: platform
+      - id: bl-apps-next
+        is: Workloads.Group
+        view: collapsed
+        owner: app
+        label: every domain
+      - id: next-badge
+        is: Annotations.Badge
+        tone: warn
+        label: next deploy lands here
+    - id: mesh-badge
+      is: Annotations.Badge
+      tone: ok
+      label: called over the mesh
+    align: center
+links:
+- from: qa
+  to: copy-pay1
+  kind: sync-forced
+  label: null
+- from: qa
+  to: copy-pay2
+  kind: sync-forced
+  label: null
+- from: qa
+  to: copy-cat1
+  kind: sync-forced
+  label: null
+- from: svc-pay1
+  to: bl-platform
+  kind: request
+  label: null
+- from: svc-pay2
+  to: bl-platform
+  kind: request
+  label: null
+- from: svc-cat1
+  to: bl-platform
+  kind: request
+  label: null

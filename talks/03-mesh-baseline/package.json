@@ -1,0 +1,20 @@
+{
+  "name": "pe-talk-03-mesh-baseline",
+  "private": true,
+  "type": "module",
+  "description": "One platform, over the mesh. The kolam deck for episode 03, recorded as one video with chapters.",
+  "scripts": {
+    "dev": "slidev --open",
+    "build": "slidev build --base ./",
+    "export": "slidev export",
+    "timing": "kolam-timing slides.md"
+  },
+  "dependencies": {
+    "slidev-theme-kolam": "file:../../../kolam/packages/slidev-theme",
+    "@nondualworks/slidev-addon-pe-clips": "*",
+    "pe-clip-03-mesh-baseline": "*"
+  },
+  "devDependencies": {
+    "@slidev/cli": "53.0.0"
+  }
+}
