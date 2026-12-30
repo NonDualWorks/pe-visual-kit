@@ -1,4 +1,4 @@
-// The catalogue: every part a scene can use, by its dotted id: Category.Type[.Flavour] (see LANGUAGE.md, "Naming nouns").
+// The catalogue: every part a scene can use, by its dotted id: Category.Type[.Flavour] (see GLOSSARY.md, "Naming nouns").
 // It wraps the kit's components with parameters, so one part covers several library items
 // (Workloads.Service draws p01, a04, a04′, with or without envoy).
 // `npm run catalog` writes CATALOG.md from this file, so the docs agents read can never drift.

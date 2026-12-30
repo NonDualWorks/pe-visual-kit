@@ -1,20 +1,58 @@
 # pe-visual-kit
 
-**New here, or back after a break? Read [ARCHITECTURE.md](ARCHITECTURE.md) first:** goals, how the pieces fit, what's where, and the glossary.
+A visual language for platform engineering and software delivery: pictures drawn from text, and animated clips built on those same pictures. One set of shapes and colours, so an environment or a manifest looks the same in every talk, post and clip.
 
-Visual language for platform engineering and software delivery: static diagrams and animated explainers that share one set of shapes and colors.
+**New here, or back after a break?** Read this page, then [`GLOSSARY.md`](GLOSSARY.md) for the words, [`AGENTS.md`](AGENTS.md) for the rules and contracts, and [`docs/adr/`](docs/adr) for why things are the way they are.
 
-| Folder | Status | What |
+## The goal
+
+- **Text in, pictures out.** A picture is a YAML **scene**. Changing a name, a label or a whole layout means editing text and redrawing, never pushing boxes around.
+- **Pictures that move.** Ideas about change over time (a door closing, a lane splitting) get **clips**: the same picture plus a timeline, so the still and the motion always match.
+- **Agents can do the work.** Everything is text with a catalogue and tests, so an agent can draw a scene or edit a clip and prove it worked.
+
+This repo is the **tool**. The talks, clips and stills made with it live in content repos, such as [`pe-talks`](../pe-talks) ([ADR 0001](docs/adr/0001-the-kit-holds-no-talk-content.md)).
+
+## How it fits together
+
+```
+catalogue (the parts you may draw)                       packages/nouns/CATALOG.md
+     │
+scene.yaml ── pe-draw ──▶ picture: SVG, every actor a <g id>   packages/nouns
+                              │
+               ┌──────────────┴───────────────┐
+            a still                     clip.ts: GSAP verbs act on the ids   packages/verbs
+         (on a slide)                         │
+                               ┌──────────────┴──────────────┐
+                          web player                   <PeClip> on a Slidev slide   packages/slidev-addon
+                       (share as a link)
+```
+
+1. **Scene → picture.** `is:` names a part in the catalogue. Every node's `id` becomes `<g id>` in the SVG; arrows get `<from>-<to>`. An unknown part is drawn as a dashed box and reported.
+2. **Picture → clip.** A clip finds actors only by id, never by their words. Change labels freely; change an id and the clip's contract test fails.
+3. **Clip → stage.** A clip exports its `beats` and one paused timeline with a label per beat. The web player and `<PeClip>` only play beats.
+4. **Look.** Colours and fonts come from the sibling kolam repo (`@nondualworks/kolam-tokens`). Never copy them here.
+
+## What's here
+
+| Folder | Package | What |
 |---|---|---|
-| `packages/nouns/` | v0.5 | `@nondualworks/pe-nouns`: the catalogue, the parts, the Excalidraw libraries (sketchy + clean, classic + kolam), and `pe-draw` (scene YAML → SVG with ids) |
-| `packages/verbs/` | v0.1 | `@nondualworks/pe-verbs`: GSAP verbs that act on the nouns' ids, the picture loader, a dev player |
-| `packages/slidev-addon/` | planned | `<Clip>` for Slidev: slide clicks play a clip beat by beat |
-| `clips/` | planned | One folder per animated clip: story, scene, timeline |
-| `learn/` | started | GSAP lessons and examples (practice only) |
-| `skills/storyboard-artist/` | v0.1 | Agent skill: describe a diagram in words, get it drawn with the nouns |
-| `talks/` | started | Slidev decks; `env-strategy-2026/` is the full environments pitch, `pr-sandboxes-insiders/` the long-term design for insiders |
+| `packages/nouns/` | `@nondualworks/pe-nouns` | the catalogue (`CATALOG.md`, with a picture of each part), the parts, `pe-draw` (scene YAML → SVG with ids), Excalidraw libraries |
+| `packages/verbs/` | `@nondualworks/pe-verbs` | GSAP verbs (reveal, hide, focus, frame, state, caption, …), the clip contract (`checkClip`), the web player (`webStage`) |
+| `packages/slidev-addon/` | `@nondualworks/slidev-addon-pe-clips` | `<PeClip>`: a clip on a Slidev slide, one beat per click |
+| `examples/hello-clip/` | — | the smallest complete clip; copy it to start one in a content repo |
+| `skills/storyboard-artist/` | — | an agent skill: describe a picture in words, get a scene drawn |
+| `learn/` | — | GSAP lessons and examples: practice only, nothing imports it |
 
-One `npm install` at the root links the packages (npm workspaces). Everything uses them by package name and command (`@nondualworks/pe-verbs`, `npx pe-draw`), never by folder path, so other projects can depend on them the same way. Colours and fonts come from the sibling kolam repo (`@nondualworks/kolam-tokens`).
+## First hour
+
+```bash
+npm install        # once: links the packages (npm workspaces). Needs kolam cloned beside this repo
+npm test           # pe-draw, the verbs, and the example clip's contract
+npm run catalog    # regenerate CATALOG.md after adding a part (npm run catalog:pictures -w @nondualworks/pe-nouns redraws its pictures)
+npx pe-draw scene.yaml --out out   # draw any scene (needs Google Chrome; set CHROME_PATH if it isn't found)
+```
+
+To see the kit at work, open a content repo: `pe-talks` has the clips and the decks.
 
 ## The storyboard-artist skill
 
@@ -30,25 +68,3 @@ cd ~/projects/pe-visual-kit && npm install
 
 Then type `/storyboard-artist`, or just ask for a drawing. Other agents: point them at `skills/storyboard-artist/SKILL.md`.
 
-## Glossary
-
-**Building blocks**
-- **Component**: one microservice.
-- **Platform services**: components that make up the platform. Developed and versioned like a library (Platform 2.4).
-- **App services**: components that consume the platform.
-- **Product**: platform services + app services. What we sell and ship. Reserve "product" for the whole; never use it for the app-services half.
-
-**Manifests**
-- **Manifest**: a list of components with pinned versions. May contain references and ranges, e.g. `platform: 2.4.x`.
-- **Overlay**: environment- or branch-specific changes on top of a manifest, e.g. `checkout: feat-482`.
-- **Release**: a manifest with every reference resolved, every image pinned by digest, and a protected tag (`product/v5.3.0`). Immutable. Release = resolve + pin + tag.
-
-**Environments**
-- **Feature env**: a full copy, long-lived and reused. `f01…` for app teams, `p01…` for platform teams. The industry calls this a "preview environment."
-- **Hotfix env** (`hf1`): based on the prod release; promotes straight to pre-prod, then back-merges to `master`.
-- **CI env**: shared integration environment; one promotion at a time.
-- **Baseline** (long term): the shared, always-on environment tracking `main`.
-- **Sandbox** (long term, request-routed): only the changed components (an overlay), reached via a routing key.
-- **Routing key**: the header/baggage value that selects a sandbox.
-
-Searching the literature: `request-level isolation`, `shared baseline` + `request routing`, Lyft `staging overrides`, Uber `SLATE`.

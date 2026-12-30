@@ -25,4 +25,4 @@ master.tweenTo("work");   // a stage plays up to a beat, e.g. on a slide click
 ## Contract
 
 `verb(root, id, vars?) → gsap.core.Timeline`: finds its actor by id (unknown id → throws), takes GSAP's own
-option names, never places itself in time, never holds story text. See `AGENTS.md` and `LANGUAGE.md`.
+option names, never places itself in time, never holds story text. See `AGENTS.md` and `GLOSSARY.md`.

@@ -1,24 +1,7 @@
-# Language
+# Glossary: pe-visual-kit
 
-The words this repo uses, and what each one is in the picture. If a word isn't here, add it before using it.
-Domain terms (manifest, overlay, release, feature env, …) are defined in the root `README.md` glossary.
-
-## The delivery landscape
-
-| Word | Means | In the picture |
-|---|---|---|
-| **build environment** | an env where code is built, deployed and tested: the feature envs and the hotfix env | the left column ("build · deploy · test") |
-| **deploy-only environment** | an env that only receives a tag, deploys and tests it; nothing is built there: CI, QA, staging, UAT, prod | every column from CI rightwards ("deploy · test") |
-| **the door** | the promotion window: the only way from a build env into CI. Everything, back-ports included, comes through it | `Bespoke.Door`, the border between the two zones |
-| **tag** | the name of one manifest (or image) version; every manifest gets one the moment it is produced (up to eight a day). Always a label, never a noun of its own | part of the label: `manifest · #7` |
-| **release** | a certified manifest a release manager deliberately deploys into the next environment. A story word, not a noun or a state: the manifest stays plain | the env's tags change: `deploying #8`, then `certified #8` |
-| **intent, certified** | two facets of an environment, never states of a manifest. Intent: the tag on its way in. Certified: the last tag deployed and passed there. Promotion always reads the source env's certified tag, so it never waits for a deploy in progress | `Places.Env` with `intent: "#8"`, `certified: "#5"`: "certified #5 · deploying #8" |
-| **continuous delivery, deliberate deployment** | every certified manifest is releasable (continuous delivery); deploying it is a human decision (not continuous deployment). A jump from #5 to #8 shows #6 and #7 were skipped on purpose | the gap between an env's tags |
-| **hotfix env** (`hf1`) | a build env kept synced to prod's tag after every successful prod deploy; a fix built there goes straight to prod | an env card, `kind: hotfix`, at the bottom of the build column; its lane runs under QA, staging, UAT into prod |
-| **Manifold** (resolve) | the tool that resolves an index (pointers to the platform's and each domain's index) into the one full manifest before QA, so CD still receives one manifest and one tag. One name in the talk, the docs and the CLI; the act is **resolve**. "Composable" describes the manifests, never names a part | a `Generic.Box` labelled "Manifold" until its form is known (episode 02, clip 02) |
-| **baseline** | a separate, full environment running QA's certified manifest, highly available and deployed blue-green; in episode 03 domains call its platform over the mesh, and in episode 04 PR sandboxes come and go against it, hundreds at once. Not QA, which other teams rely on | its own column (to draw) |
-| **index**, **manifest** | an index is what is stored: a group's services and versions plus pointers to other indexes; a manifest is what resolving an index produces, every service and version, flattened | — |
-| **back-port** | the hotfix change applied to main too, so the next release doesn't overwrite it. It goes through a feature env and the door like any other change | a dashed link from `hf1` to a feature env |
+The words the kit uses, and what each one is in a picture or in code. If a word isn't here, add it before using it.
+Domain words (environment, manifest, promotion window, episode, …) belong to the content that uses the kit: see `pe-talks/GLOSSARY.md`.
 
 ## Naming nouns
 
@@ -69,13 +52,10 @@ An object inside a bucket is a property ("12k objects") until it moves on screen
 
 | Word | Means | Lives in |
 |---|---|---|
-| **episode** | one deck, one presentation, and one video if it is recorded. How we introduce one subject (01: the current system). Has chapters; some slides embed animation clips | `talks/<nn>-<name>/` |
-| **chapter** | a segment inside an episode, like a YouTube chapter. Every slide's kicker names its chapter, so viewers know where they are | a section of the episode's `slides.md` |
-| **season, arc, playlist** | loose organising layers above episodes, chosen per series (a season need not be a year; an arc is a storyline; a playlist is how a set of episodes is published). Only episode and chapter are fixed, because they change how a video is made and watched | outside the repo |
-| **clip** (animation clip) | one pre-recorded animated explainer, tied to an episode and embedded in its slides: a story told over one or more scenes. Never a recorded talk | `clips/<nn>-<name>/` |
+| **clip** (animation clip) | one pre-recorded animated explainer: a story told over one or more scenes, that plays on its own (web player, shared link) or embedded in a deck's slides. Never a recorded talk | a content repo's `clips/<nn>-<name>/`; the kit's own example is `examples/hello-clip/` |
 | **beat** | one change in the story, in words ("the window opens") | `story.md`; a label on the clip's master timeline |
 | **scene** | the cast and layout for one shot: who is on stage and where. No motion | `scene.yaml` |
-| **still** | a scene that is never animated: a picture on one talk's slides. Same format and tool as a clip's scene | `talks/<nn>-<name>/stills/<name>.yaml` → `public/images/` |
+| **still** | a scene that is never animated: a picture on one talk's slides. Same format and tool as a clip's scene | a content repo's `talks/<nn>-<name>/stills/` |
 | **shot** | a stretch of a clip with one scene; a new shot = a new layout or the camera going somewhere new | one nested timeline |
 | **stage** | where a clip is shown: dev player, Slidev slide, recording page, shared URL | outside the clip |
 | **noun** | a kind of thing that can be drawn (`Git.Commit`, `Places.Env`) | the catalogue |
@@ -86,7 +66,7 @@ An object inside a bucket is a property ("12k objects") until it moves on screen
 | **verb** | a function that moves an actor from one state or place to another, returning a timeline | `pe-verbs` |
 | **tween** | GSAP's smallest piece: one change on one target. Verbs are built from tweens | — |
 
-Ladder: tweens make verbs, verbs make shots, shots make a clip, clips go into an episode's slides, chapters divide an episode, and episodes are grouped however a series needs.
+Ladder: tweens make verbs, verbs make shots, shots make a clip, and clips go into a deck's slides. Episodes and chapters are content words; they live in the content repo's glossary (pe-talks).
 
 ## Verbs
 
@@ -111,18 +91,3 @@ Ladder: tweens make verbs, verbs make shots, shots make a clip, clips go into an
 Built so far: `caption`, `commit`, `reveal`, `hide`, `travel` (centre to centre), `reject`, `state` (open/closed,
 up/down, or a drawn `<id>--<state>` variant), `rollback` (takes several ids: it undoes a batch), `focus` (+ `frame` for a clip's opening shot).
 The rest arrive as clips need them.
-
-## Domain words in pictures
-
-| Word | Noun | States / views |
-|---|---|---|
-| environment (feature, preview, full copy) | `Places.Env`; expanded: `Places.Namespace` with its services, DB, queues | ready, rejected; compact ↔ expanded |
-| CI environment | `Places.Env` (CI variant), with `Git.Main` under it | green, broken |
-| product line | the services an env's expanded view shows | — |
-| repo conflict | two env cards listing the same repo | — |
-| promotion window | `Bespoke.Door`, labelled "promotion window" | open (clock ring = time left), closed |
-| queue (first come, first served) | `Annotations.Step` numbers on env cards | queued, rejected |
-| batch promotion | `Git.Commit` dots landing together on `Git.Main` | — |
-| regression run | `Testing.Suite` + its result | running, passed, failed |
-| manifest | `Artifacts.Manifest`, plain; envs point to it as intent or certified | produced, crossed out (rolled back) |
-| release managers pick | `Control.Gate` (human), then the next env's intent becomes that tag; CD is an `Automation.Platform` (e.g. `.Jenkins`) | — |

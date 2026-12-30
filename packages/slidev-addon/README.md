@@ -21,7 +21,7 @@ import picture from "pe-clip-01-promotion-windows/picture?url"
 ```
 
 Set `clicks` to the clip's number of beats. → plays the next beat, ← plays back; opening the slide
-mid-way (or in the overview) jumps straight to that beat. The demo deck is `talks/clips-demo`.
+mid-way (or in the overview) jumps straight to that beat. The decks in the `pe-talks` repo use it (`talks/02-decomposing-environments` embeds two clips).
 
 To play only part of a clip, add `from` with the beat to start at. The slide opens where that beat
 begins, and each click plays one more beat. Set `clicks` to how many beats the slide plays:
