@@ -12,6 +12,7 @@ Animated and static explainers for platform engineering, built from one visual l
 | `packages/slidev-addon/` | `@nondualworks/slidev-addon-pe-clips` | `<PeClip>`: the Slidev stage, one beat per click |
 | `clips/<name>/` | — | one clip: `story.md`, `scene.yaml`, `out/scene.svg`, `clip.ts`, `clip.test.ts`, plus `index.html` + `web.ts` (its web stage) |
 | `talks/` | — | Slidev decks; they embed clips (`talks/clips-demo` shows how) |
+| `talks/<nn>-<name>/stills/` | — | a talk's still pictures: scene YAML that never moves, used on one talk's slides. `npm run stills` draws each into `public/images/`. Anything that animates is a clip instead |
 | `skills/` | — | agent skills (storyboard-artist draws a scene from a description) |
 | `learn/` | — | GSAP lessons and examples: practice only, never imported by anything |
 

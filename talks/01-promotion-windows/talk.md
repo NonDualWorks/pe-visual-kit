@@ -36,7 +36,7 @@ From the promotion windows doc and the director's own words in conversation; not
 ## Outline
 Shape: SCQA. Situation (how we build, how changes get into main) → Complication (what it costs) → Question (what the meeting answers). The Answer is the live meeting.
 Episode title: Current state. Four chapters, each ending on a landing; every slide's kicker names its chapter. Minutes are estimates until the notes are written.
-Pictures: chapter 1 uses still pictures drawn from clip 01's own cards and columns (scenes/git-analogy.yaml, scenes/forced-sync.yaml); chapter 2 brings the same picture to life with the animation clip, so the viewer recognises the scene and only the motion is new. Say "sync", never "forced sync": it is by design, not a problem. Stills are pe-draw exports of the clip's own scene, so they always match.
+Pictures: chapter 1 uses still pictures drawn from clip 01's own cards and columns (stills/git-analogy.yaml; forced-sync was dropped); chapter 2 brings the same picture to life with the animation clip, so the viewer recognises the scene and only the motion is new. Say "sync", never "forced sync": it is by design, not a problem. Stills are pe-draw exports of the clip's own scene, so they always match.
 Landing lines marked (proposed) are drafts for the director to replace with their own words.
 
 1. cover: Current state · How we build, and how changes get into main ✓
@@ -46,10 +46,10 @@ Landing lines marked (proposed) are drafts for the director to replace with thei
 Someone who already knows how we build can skip to chapter 2.
 3. section 1: Where we build: feature environments ✓
 4. concept: Build in parallel, keep main releasable (parallel, releasable circled) · Many features at once · Main always green ✓ (was: the two goals: as many features as possible developed in parallel · main (the main line) always green, so it is always releasable (continuous delivery)
-5. figure (full width, scenes/zones.yaml): Build and deploy in one place, deploy only in all the others ("only" underlined) · build and deploy: feature envs, hotfix env · deploy only: CI, QA, staging, UAT, prod ✓
+5. figure (full width, stills/zones.yaml): Build and deploy in one place, deploy only in all the others ("only" underlined) · build and deploy: feature envs, hotfix env · deploy only: CI, QA, staging, UAT, prod ✓
 6. figure (still): The unit of promotion is a whole environment (circled) · caption: A feature environment works like a branch, across many repos ✓ (was: the Git analogy: the unit of abstraction rises from a branch to a whole environment (the director's existing picture; path TODO)
-6b. figure (still, scenes/one-main.yaml): Every feature environment branches from one main · caption: fifty environments, one origin (draft)
-7. figure (still, scenes/main-moves.yaml): When main moves, every environment follows · caption: by design: continuous feedback from main (draft; the test-time hold is background only, not presented as a fix). May later merge with 6b into one slide. Was: up to 50 feature environments, each with its own commit lane, beside main; no motion yet
+6b. figure (still, stills/one-main.yaml): Every feature environment branches from one main · caption: fifty environments, one origin (draft)
+7. figure (still, stills/main-moves.yaml): When main moves, every environment follows · caption: by design: continuous feedback from main (draft; the test-time hold is background only, not presented as a fix). May later merge with 6b into one slide. Was: up to 50 feature environments, each with its own commit lane, beside main; no motion yet
 → land (statement): Many environments in parallel, one main that is always releasable. ✓
 
 ### Chapter 2 · Getting into main: the promotion window  (~3 min)

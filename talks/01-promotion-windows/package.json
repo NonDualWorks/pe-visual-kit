@@ -7,7 +7,8 @@
     "dev": "slidev --open",
     "build": "slidev build --base ./",
     "export": "slidev export",
-    "timing": "kolam-timing slides.md"
+    "timing": "kolam-timing slides.md",
+    "stills": "for f in stills/*.yaml; do pe-draw \"$f\" --out public/images || exit 1; done"
   },
   "dependencies": {
     "slidev-theme-kolam": "file:../../../kolam/packages/slidev-theme",

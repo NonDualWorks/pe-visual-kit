@@ -9,7 +9,7 @@
 - Format: recorded as one video with chapters, shared ahead of the live meeting so people can watch it first; the meeting is the discussion. Slides first: no post, no Draft stage.
 - Opening (agreed): episode 01's one big door splits into many smaller doors, on the same scene, so it reads as the same picture changing.
 - Length: comprehensive, divided into chapters rather than trimmed (as episode 01).
-- Material: `proposal.md`; episode 01's clip and scenes (`clips/01-promotion-windows`, `talks/01-promotion-windows/scenes/`) as the starting picture. Clip 02 does not exist yet; `proposal.md` lists its draft beats.
+- Material: `proposal.md`; episode 01's clip and scenes (`clips/01-promotion-windows`, `talks/01-promotion-windows/stills/`) as the starting picture. Clip 02 does not exist yet; `proposal.md` lists its draft beats.
 - Out of scope: the differ (the release journey side episode).
 
 ## Raw thinking
@@ -93,7 +93,7 @@ How we will know it worked: today versus tomorrow, in numbers. The numbers are t
 ## Progress
 Content locked (director, 2026-12-23): all 32 slides (slide 9 later split in two)' words and notes approved. Remaining before episode 02 is locked down: the real pictures and animations.
 1. ~~Clip 02 motion~~ done: clip.ts plays the nine beats with reveal, hide, state and focus (the `view` verb can replace them later). PeClip on slide 8 (`from="doors"`) and slide 18 (`from="resolve"`), one click each.
-2. ~~Slide 9 picture~~ done: "Flow, not batches", split over slides 9 and 10 (scenes/flow-today.yaml, flow-tomorrow.yaml). Animation later: the one door splits into the channel doors.
+2. ~~Slide 9 picture~~ done: "Flow, not batches", split over slides 9 and 10 (stills/flow-today.yaml, flow-tomorrow.yaml). Animation later: the one door splits into the channel doors.
 3. ~~Tidy clip 02's scene~~ done: with the manifests given lines, the catalog and payments arrows now meet at Manifold rather than crossing a part.
 4. ~~Wrap~~ done (2026-12-23): kolam-timing gives 11:22 over five chapters; all 32 slides (slide 9 later split in two) rendered and reviewed; `talk:02:export` builds both clip players (export/ is not committed).
 Episode 02 locked. Later: slide 9's animation (the one door splits into the channel doors), and the `view` verb.

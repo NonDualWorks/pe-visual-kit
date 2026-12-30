@@ -75,6 +75,7 @@ An object inside a bucket is a property ("12k objects") until it moves on screen
 | **clip** (animation clip) | one pre-recorded animated explainer, tied to an episode and embedded in its slides: a story told over one or more scenes. Never a recorded talk | `clips/<nn>-<name>/` |
 | **beat** | one change in the story, in words ("the window opens") | `story.md`; a label on the clip's master timeline |
 | **scene** | the cast and layout for one shot: who is on stage and where. No motion | `scene.yaml` |
+| **still** | a scene that is never animated: a picture on one talk's slides. Same format and tool as a clip's scene | `talks/<nn>-<name>/stills/<name>.yaml` → `public/images/` |
 | **shot** | a stretch of a clip with one scene; a new shot = a new layout or the camera going somewhere new | one nested timeline |
 | **stage** | where a clip is shown: dev player, Slidev slide, recording page, shared URL | outside the clip |
 | **noun** | a kind of thing that can be drawn (`Git.Commit`, `Places.Env`) | the catalogue |

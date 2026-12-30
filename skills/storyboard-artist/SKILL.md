@@ -25,7 +25,7 @@ You never draw shapes by hand and never write coordinates. You describe **what**
 - The kit: `$PE_VISUAL_KIT`, or `~/projects/pe-visual-kit`. Draw with `npx pe-draw <scene.yaml> --out <dir>` from the repo root (or any project that depends on `@nondualworks/pe-nouns`).
 - The parts you may use: `packages/nouns/CATALOG.md`. **Read it every session.** Never use an id that isn't there.
 - Defaults: style `sketchy`, palette `kolam`. Use `--style clean` or `--palette classic` only when asked.
-- Output: a talk's `public/figures/` when drawing for a talk; otherwise `excalidraw-kit/dist/scenes/`. Keep the YAML next to the output, same name.
+- Output: for a talk, the YAML goes in the talk's `stills/` and `npm run stills` draws it into `public/images/`; for a clip, the clip's own `scene.yaml`; otherwise `packages/nouns/dist/scenes/`. Same name for the YAML and the picture.
 - First run on a machine builds the exporter (a minute) and uses the installed Google Chrome. If Chrome isn't found, set `CHROME_PATH`.
 
 ## How to talk with the director

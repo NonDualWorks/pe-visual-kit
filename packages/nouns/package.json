@@ -20,7 +20,8 @@
     "examples:kolam": "PALETTE=kolam tsx src/examples.ts",
     "preview": "tsx src/preview.ts",
     "draw": "tsx src/scene/draw.ts",
-    "catalog": "tsx src/scene/catalog-md.ts"
+    "catalog": "tsx src/scene/catalog-md.ts",
+    "catalog:pictures": "tsx src/scene/catalog-pictures.ts"
   },
   "dependencies": {
     "tsx": "^4.19.2",

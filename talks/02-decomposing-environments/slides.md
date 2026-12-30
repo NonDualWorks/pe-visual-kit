@@ -170,7 +170,7 @@ caption: "today · one door, six compete"
 
 # Flow, not batches
 
-<!-- picture: scenes/flow-today.yaml (pe-draw). Animation later: the one door splits into the channel doors. -->
+<!-- picture: stills/flow-today.yaml (npm run stills). Animation later: the one door splits into the channel doors. -->
 
 <!--
 Think of it as water.
@@ -188,7 +188,7 @@ caption: "tomorrow · a door per domain"
 
 # Flow, not batches
 
-<!-- picture: scenes/flow-tomorrow.yaml (pe-draw). -->
+<!-- picture: stills/flow-tomorrow.yaml (npm run stills). -->
 
 <!--
 Tomorrow, it runs in many channels, side by side, like the lanes in the picture. A door for platform, a door for payments. Catalog needs none.

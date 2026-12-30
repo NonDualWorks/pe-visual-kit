@@ -1,5 +1,7 @@
 # pe-visual-kit
 
+**New here, or back after a break? Read [ARCHITECTURE.md](ARCHITECTURE.md) first:** goals, how the pieces fit, what's where, and the glossary.
+
 Visual language for platform engineering and software delivery: static diagrams and animated explainers that share one set of shapes and colors.
 
 | Folder | Status | What |
